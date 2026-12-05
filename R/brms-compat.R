@@ -307,9 +307,8 @@
 #'
 #' Replaces the family specific parts of the `brms` internals
 #' `log_lik_<family>()` and `posterior_predict_<family>()` for the delay
-#' families `brms` provides and `epidist` supports. `brms` gives `mu` as the
-#' mean of the gamma, Weibull and exponential families and as the mean of the
-#' log delay for the lognormal family.
+#' families `brms` provides and `epidist` supports, using
+#' [epidist_delay_dist()].
 #'
 #' @param family The name of a `brms` family, for example `"lognormal"`.
 #'
@@ -320,26 +319,11 @@
 #'
 #' @keywords internal
 .brms_family_dist <- function(family, prep, i) {
-  mu <- brms::get_dpar(prep, "mu", i = i)
-  out <- switch(family,
-    lognormal = list(
-      dist = "lnorm",
-      args = list(meanlog = mu, sdlog = brms::get_dpar(prep, "sigma", i = i))
-    ),
-    gamma = {
-      shape <- brms::get_dpar(prep, "shape", i = i)
-      list(dist = "gamma", args = list(shape = shape, scale = mu / shape))
-    },
-    weibull = {
-      shape <- brms::get_dpar(prep, "shape", i = i)
-      list(
-        dist = "weibull",
-        args = list(shape = shape, scale = mu / gamma(1 + 1 / shape))
-      )
-    },
-    exponential = list(dist = "exp", args = list(rate = 1 / mu))
-  )
-  return(out)
+  spec <- epidist_delay_dist(family)
+  dpars <- lapply(stats::setNames(nm = spec$dpars), function(dpar) {
+    return(brms::get_dpar(prep, dpar, i = i))
+  })
+  return(list(dist = sub("^p", "", spec$dist), args = spec$native(dpars)))
 }
 
 #' The delay families whose `brms` post-processing `epidist` replaces

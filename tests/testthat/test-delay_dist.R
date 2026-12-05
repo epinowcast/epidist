@@ -11,7 +11,7 @@ test_that("epidist_delay_dist maps brms parameters to stats functions", {
 
   gam <- epidist_delay_dist(brms::brmsfamily("gamma", link = "log"))
   args <- gam$native(list(mu = 4, shape = 2))
-  expect_identical(do.call(gam$d, c(list(x), args)), dgamma(x, 2, rate = 0.5))
+  expect_identical(do.call(gam$d, c(list(x), args)), dgamma(x, 2, scale = 2))
 
   wb <- epidist_delay_dist(brms::weibull())
   args <- wb$native(list(mu = 4, shape = 2))

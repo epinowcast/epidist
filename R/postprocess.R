@@ -651,13 +651,8 @@ add_summaries <- function(
 #'
 #' @keywords internal
 .analytic_delay_summaries <- function(name) {
-  return(switch(name,
-    lognormal = .analytic_family(
-      dpars = c("mu", "sigma"),
-      dist = "plnorm",
-      natural = function(d) {
-        return(list(meanlog = d$mu, sdlog = d$sigma))
-      },
+  moments <- switch(name,
+    lognormal = list(
       mean = function(d) {
         return(exp(d$mu + d$sigma^2 / 2))
       },
@@ -665,12 +660,7 @@ add_summaries <- function(
         return(exp(d$mu + d$sigma^2 / 2) * sqrt(exp(d$sigma^2) - 1))
       }
     ),
-    gamma = .analytic_family(
-      dpars = c("mu", "shape"),
-      dist = "pgamma",
-      natural = function(d) {
-        return(list(shape = d$shape, rate = d$shape / d$mu))
-      },
+    gamma = list(
       mean = function(d) {
         return(d$mu)
       },
@@ -678,12 +668,7 @@ add_summaries <- function(
         return(d$mu / sqrt(d$shape))
       }
     ),
-    weibull = .analytic_family(
-      dpars = c("mu", "shape"),
-      dist = "pweibull",
-      natural = function(d) {
-        return(list(shape = d$shape, scale = d$mu / gamma(1 + 1 / d$shape)))
-      },
+    weibull = list(
       mean = function(d) {
         return(d$mu)
       },
@@ -693,12 +678,7 @@ add_summaries <- function(
         )
       }
     ),
-    gengamma = .analytic_family(
-      dpars = c("mu", "sigma", "Q"),
-      dist = "pgengamma.orig",
-      natural = function(d) {
-        return(.gengamma_stacy(d$mu, d$sigma, d$Q))
-      },
+    gengamma = list(
       mean = function(d) {
         s <- .gengamma_stacy(d$mu, d$sigma, d$Q)
         return(.gengamma_mean(s$scale, s$shape, s$k))
@@ -709,6 +689,17 @@ add_summaries <- function(
       }
     ),
     NULL
+  )
+  if (is.null(moments)) {
+    return(NULL)
+  }
+  spec <- epidist_delay_dist(name)
+  return(.analytic_family(
+    dpars = spec$dpars,
+    dist = spec$dist,
+    natural = spec$native,
+    mean = moments$mean,
+    sd = moments$sd
   ))
 }
 

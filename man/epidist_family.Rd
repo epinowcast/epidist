@@ -4,10 +4,11 @@
 \alias{epidist_family}
 \title{Define \code{epidist} family}
 \usage{
-epidist_family(data, family = lognormal(), ...)
+epidist_family(data = NULL, family = lognormal(), ...)
 }
 \arguments{
-\item{data}{An object with class corresponding to an implemented model.}
+\item{data}{An object with an \code{epidist} model class, or \code{NULL} to resolve
+the family without a model.}
 
 \item{family}{A description of the response distribution and link function to
 be used in the model. Every family function has a link argument allowing
@@ -32,6 +33,12 @@ be transparent about what happens inside of a call to \code{\link[=epidist]{epid
 The family may be any \code{brms} family of a positive response, such as
 \code{\link[brms:lognormal]{brms::lognormal()}}, \code{Gamma(link = "log")} or \code{\link[brms:weibull]{brms::weibull()}}, or a
 family \code{epidist} defines itself, such as \code{\link[=gengamma]{gengamma()}}.
+
+With \code{data = NULL} the family is resolved without a model. It has the
+distributional parameters, links and Stan parameterisation of the delay
+distribution, but none of the changes a model makes to it through
+\code{\link[=epidist_family_model]{epidist_family_model()}}. Packages that build their own models on the
+\code{epidist} families can use this.
 }
 \examples{
 data <- sierra_leone_ebola_data |>
@@ -43,9 +50,13 @@ data <- sierra_leone_ebola_data |>
   as_epidist_marginal_model()
 family <- epidist_family(data, family = lognormal())
 family
+
+# Without a model
+epidist_family(family = lognormal())$dpars
 }
 \seealso{
 Other family:
+\code{\link[=epidist_delay_dist]{epidist_delay_dist()}},
 \code{\link[=epidist_family_model]{epidist_family_model()}},
 \code{\link[=epidist_family_model.default]{epidist_family_model.default()}},
 \code{\link[=epidist_family_param]{epidist_family_param()}},
