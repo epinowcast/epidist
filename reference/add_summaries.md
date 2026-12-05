@@ -3,8 +3,7 @@
 Adds the mean and standard deviation of the delay distribution implied
 by each draw of the distributional parameters, and quantiles of that
 distribution if `probs` is given. Analytic solutions are used for the
-families that have one. The exponential family is summarised by
-simulating delays from it.
+lognormal, gamma, Weibull, exponential and generalised gamma families.
 
 ## Usage
 

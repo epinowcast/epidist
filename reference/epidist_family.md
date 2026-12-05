@@ -11,14 +11,15 @@ happens inside of a call to
 ## Usage
 
 ``` r
-epidist_family(data, family = lognormal(), ...)
+epidist_family(data = NULL, family = lognormal(), ...)
 ```
 
 ## Arguments
 
 - data:
 
-  An object with class corresponding to an implemented model.
+  An object with an `epidist` model class, or `NULL` to resolve the
+  family without a model.
 
 - family:
 
@@ -48,6 +49,13 @@ The family may be any `brms` family of a positive response, such as
 [`brms::weibull()`](https://paulbuerkner.com/brms/reference/brmsfamily.html),
 or a family `epidist` defines itself, such as
 [`gengamma()`](https://epidist.epinowcast.org/reference/gengamma.md).
+
+With `data = NULL` the family is resolved without a model. It has the
+distributional parameters, links and Stan parameterisation of the delay
+distribution, but none of the changes a model makes to it through
+[`epidist_family_model()`](https://epidist.epinowcast.org/reference/epidist_family_model.md).
+Packages that build their own models on the `epidist` families can use
+this.
 
 ## See also
 
@@ -88,4 +96,8 @@ family
 #> Link function: identity 
 #> Parameters: mu, sigma 
 #> 
+
+# Without a model
+epidist_family(family = lognormal())$dpars
+#> [1] "mu"    "sigma"
 ```

@@ -1,5 +1,17 @@
 # Changelog
 
+## epidist (development version)
+
+### New features
+
+- [`epidist_family()`](https://epidist.epinowcast.org/reference/epidist_family.md)
+  takes `data = NULL` to resolve a family’s distributional parameters,
+  links and Stan parameterisation without a model, for packages that
+  build their own models on the `epidist` families.
+- [`add_summaries()`](https://epidist.epinowcast.org/reference/add_summaries.md)
+  summarises the exponential family analytically rather than by
+  simulation.
+
 ## epidist 1.0.0
 
 CRAN release: 2026-10-13

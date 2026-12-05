@@ -71,7 +71,7 @@ be transparent about what happens inside of a call to <code><a href="epidist.htm
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">epidist_family</span><span class="op">(</span><span class="va">data</span>, family <span class="op">=</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html" class="external-link">lognormal</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">epidist_family</span><span class="op">(</span>data <span class="op">=</span> <span class="cn">NULL</span>, family <span class="op">=</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html" class="external-link">lognormal</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -79,7 +79,8 @@ be transparent about what happens inside of a call to <code><a href="epidist.htm
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>An object with class corresponding to an implemented model.</p></dd>
+<dd><p>An object with an <code>epidist</code> model class, or <code>NULL</code> to resolve
+the family without a model.</p></dd>
 
 
 <dt id="arg-family">family<a class="anchor" aria-label="anchor" href="#arg-family"></a></dt>
@@ -105,6 +106,11 @@ reexported as part of <code>epidist</code>.</p></dd>
     <p>The family may be any <code>brms</code> family of a positive response, such as
 <code><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html" class="external-link">brms::lognormal()</a></code>, <code>Gamma(link = "log")</code> or <code><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html" class="external-link">brms::weibull()</a></code>, or a
 family <code>epidist</code> defines itself, such as <code><a href="gengamma.html">gengamma()</a></code>.</p>
+<p>With <code>data = NULL</code> the family is resolved without a model. It has the
+distributional parameters, links and Stan parameterisation of the delay
+distribution, but none of the changes a model makes to it through
+<code><a href="epidist_family_model.html">epidist_family_model()</a></code>. Packages that build their own models on the
+<code>epidist</code> families can use this.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -145,6 +151,10 @@ family <code>epidist</code> defines itself, such as <code><a href="gengamma.html
 <span class="r-out co"><span class="r-pr">#&gt;</span> Link function: identity </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Parameters: mu, sigma </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Without a model</span></span></span>
+<span class="r-in"><span><span class="fu">epidist_family</span><span class="op">(</span>family <span class="op">=</span> <span class="fu"><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html" class="external-link">lognormal</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">dpars</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "mu"    "sigma"</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
