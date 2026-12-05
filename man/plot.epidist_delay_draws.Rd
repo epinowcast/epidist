@@ -110,6 +110,7 @@ plot(draws, type = "delay", ndraws = 50)
 draws, and \code{\link[=plot_events]{plot_events()}} to plot the data.
 
 Other plot:
+\code{\link{epidist_plot_style}},
 \code{\link[=plot_delays]{plot_delays()}},
 \code{\link[=plot_delays.default]{plot_delays.default()}},
 \code{\link[=plot_delays.epidist_fit]{plot_delays.epidist_fit()}},

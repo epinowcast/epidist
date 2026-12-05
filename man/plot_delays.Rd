@@ -57,6 +57,7 @@ plot_delays(list(All = linelist, Early = head(linelist, 500)))
 and \code{\link[=plot.epidist_delay_draws]{plot.epidist_delay_draws()}} to plot a fitted delay distribution.
 
 Other plot:
+\code{\link{epidist_plot_style}},
 \code{\link[=plot.epidist_delay_draws]{plot.epidist_delay_draws()}},
 \code{\link[=plot_delays.default]{plot_delays.default()}},
 \code{\link[=plot_delays.epidist_fit]{plot_delays.epidist_fit()}},

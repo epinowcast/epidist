@@ -47,6 +47,7 @@ Plot the observed delays of a dataset
 }
 \seealso{
 Other plot:
+\code{\link{epidist_plot_style}},
 \code{\link[=plot.epidist_delay_draws]{plot.epidist_delay_draws()}},
 \code{\link[=plot_delays]{plot_delays()}},
 \code{\link[=plot_delays.default]{plot_delays.default()}},

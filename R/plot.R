@@ -124,8 +124,8 @@ plot_events <- function(data, obs_time = NULL, by = NULL, n = 200) {
       ) +
       ggplot2::scale_colour_manual(
         values = c(
-          primary = .epidist_palette()[1],
-          secondary = .epidist_palette()[2]
+          primary = epidist_palette()[1],
+          secondary = epidist_palette()[2]
         ),
         labels = c(primary = "Primary", secondary = "Secondary")
       ) +
@@ -143,7 +143,7 @@ plot_events <- function(data, obs_time = NULL, by = NULL, n = 200) {
         linewidth = 1.5,
         lineend = "round"
       ) +
-      .epidist_colour_scale(nlevels(cases[[by]])) +
+      scale_colour_epidist() +
       ggplot2::labs(colour = by)
   }
   if (!is.null(obs_time)) {
@@ -159,7 +159,7 @@ plot_events <- function(data, obs_time = NULL, by = NULL, n = 200) {
       x = ifelse(use_dates, "Event date", "Event time"),
       y = "Case"
     ) +
-    .epidist_plot_theme()
+    theme_epidist()
   return(p)
 }
 
@@ -181,54 +181,71 @@ plot_events <- function(data, obs_time = NULL, by = NULL, n = 200) {
   return(invisible(NULL))
 }
 
-#' The colour palette the package plots use
+#' The colour palette, colour scale and theme of the package plots
 #'
-#' The Okabe-Ito palette, ordered so that the first two colours are the blue
-#' and green the vignettes use for the primary and secondary events. It is
-#' colour blind friendly and holds eight colours.
+#' @description
+#' The package plots share a palette, a discrete colour scale and a theme.
+#' They are exported so that packages extending `epidist` can draw plots in
+#' the same style.
 #'
-#' @returns A character vector of colours.
+#' `epidist_palette()` gives the Okabe-Ito palette, ordered so that the first
+#' two colours are the blue and green the vignettes use for the primary and
+#' secondary events. It is colour blind friendly and holds eight colours.
 #'
-#' @keywords internal
-.epidist_palette <- function() {
+#' `scale_colour_epidist()` uses the palette when it holds enough colours and
+#' the viridis palette otherwise. By default it covers both the `colour` and
+#' the `fill` aesthetic, so that a variable mapped to each gets one legend.
+#'
+#' `theme_epidist()` is [ggplot2::theme_minimal()] with the legend below the
+#' plot, no minor grid lines and bold facet labels.
+#'
+#' @param ... Passed to [ggplot2::discrete_scale()].
+#'
+#' @param aesthetics The aesthetics the scale covers.
+#'
+#' @returns A character vector of colours from `epidist_palette()`, a
+#'  `ggplot2` scale from `scale_colour_epidist()` and a `ggplot2` theme from
+#'  `theme_epidist()`.
+#'
+#' @family plot
+#' @name epidist_plot_style
+#' @export
+#' @examplesIf requireNamespace("ggplot2", quietly = TRUE)
+#' epidist_palette()
+#'
+#' df <- data.frame(x = 1:3, y = 1:3, group = c("a", "b", "c"))
+#' ggplot2::ggplot(df, ggplot2::aes(x, y, colour = group)) +
+#'   ggplot2::geom_point() +
+#'   scale_colour_epidist() +
+#'   theme_epidist()
+epidist_palette <- function() {
   return(c(
     "#56B4E9", "#009E73", "#E69F00", "#CC79A7",
     "#0072B2", "#D55E00", "#F0E442", "#999999"
   ))
 }
 
-#' The discrete colour scale the package plots use
-#'
-#' Uses `.epidist_palette()` when it holds enough colours and the viridis
-#' scale otherwise. The scale covers both the `colour` and the `fill`
-#' aesthetic, so that a variable mapped to each gets one legend.
-#'
-#' @param n The number of levels to colour.
-#'
-#' @returns A `ggplot2` scale.
-#'
-#' @keywords internal
-.epidist_colour_scale <- function(n) {
-  aesthetics <- c("colour", "fill")
-  values <- .epidist_palette()
-  if (n <= length(values)) {
-    return(ggplot2::scale_colour_manual(
-      values = unname(values),
-      aesthetics = aesthetics
-    ))
+#' @rdname epidist_plot_style
+#' @export
+scale_colour_epidist <- function(..., aesthetics = c("colour", "fill")) {
+  .check_ggplot2()
+  epidist_pal <- function(n) {
+    if (n <= length(epidist_palette())) {
+      return(epidist_palette()[seq_len(n)])
+    }
+    return(scales::pal_viridis(end = 0.9)(n))
   }
-  return(ggplot2::scale_colour_viridis_d(end = 0.9, aesthetics = aesthetics))
+  return(ggplot2::discrete_scale(aesthetics, palette = epidist_pal, ...))
 }
 
-#' The theme the package plots use
-#'
-#' [ggplot2::theme_minimal()] with the legend below the plot, as the package
-#' documentation draws its plots.
-#'
-#' @returns A `ggplot2` theme.
-#'
-#' @keywords internal
-.epidist_plot_theme <- function() {
+#' @rdname epidist_plot_style
+#' @export
+scale_color_epidist <- scale_colour_epidist
+
+#' @rdname epidist_plot_style
+#' @export
+theme_epidist <- function() {
+  .check_ggplot2()
   return(
     ggplot2::theme_minimal() +
       ggplot2::theme(
@@ -436,8 +453,8 @@ autoplot.epidist_delay_draws <- function(
   if (is.null(strata$by)) {
     p <- p +
       ggplot2::geom_density(
-        fill = .epidist_palette()[1],
-        colour = .epidist_palette()[1],
+        fill = epidist_palette()[1],
+        colour = epidist_palette()[1],
         alpha = 0.5,
         linewidth = 0.4
       )
@@ -448,7 +465,7 @@ autoplot.epidist_delay_draws <- function(
         alpha = 0.5,
         linewidth = 0.4
       ) +
-      .epidist_colour_scale(nlevels(long$.stratum)) +
+      scale_colour_epidist() +
       ggplot2::labs(fill = strata$legend, colour = strata$legend)
   }
   if (!is.null(true_values)) {
@@ -467,7 +484,7 @@ autoplot.epidist_delay_draws <- function(
   p <- p +
     ggplot2::facet_wrap(ggplot2::vars(.data$parameter), scales = "free") +
     ggplot2::labs(x = NULL, y = "Posterior density") +
-    .epidist_plot_theme()
+    theme_epidist()
   return(p)
 }
 
@@ -538,12 +555,12 @@ autoplot.epidist_delay_draws <- function(
     p <- p +
       ggplot2::geom_ribbon(
         ggplot2::aes(ymin = .data$lower, ymax = .data$upper),
-        fill = .epidist_palette()[1],
+        fill = epidist_palette()[1],
         alpha = 0.3
       ) +
       ggplot2::geom_line(
         ggplot2::aes(y = .data$density),
-        colour = .epidist_palette()[1],
+        colour = epidist_palette()[1],
         linewidth = 0.8
       )
   } else if (is.null(ndraws)) {
@@ -560,13 +577,13 @@ autoplot.epidist_delay_draws <- function(
         ggplot2::aes(y = .data$density, colour = .data$.stratum),
         linewidth = 0.8
       ) +
-      .epidist_colour_scale(nlevels(plot_data$.stratum)) +
+      scale_colour_epidist() +
       ggplot2::labs(colour = strata$legend, fill = strata$legend)
   } else if (is.null(strata$by)) {
     p <- p +
       ggplot2::geom_line(
         ggplot2::aes(y = .data$density, group = .data$.line),
-        colour = .epidist_palette()[1],
+        colour = epidist_palette()[1],
         alpha = 0.2
       )
   } else {
@@ -579,7 +596,7 @@ autoplot.epidist_delay_draws <- function(
         ),
         alpha = 0.2
       ) +
-      .epidist_colour_scale(nlevels(plot_data$.stratum)) +
+      scale_colour_epidist() +
       ggplot2::guides(
         colour = ggplot2::guide_legend(override.aes = list(alpha = 1))
       ) +
@@ -587,7 +604,7 @@ autoplot.epidist_delay_draws <- function(
   }
   p <- p +
     ggplot2::labs(x = "Delay", y = "Density") +
-    .epidist_plot_theme()
+    theme_epidist()
   return(p)
 }
 

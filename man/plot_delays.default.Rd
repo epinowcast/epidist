@@ -21,6 +21,7 @@ Default method for plotting observed delays
 }
 \seealso{
 Other plot:
+\code{\link{epidist_plot_style}},
 \code{\link[=plot.epidist_delay_draws]{plot.epidist_delay_draws()}},
 \code{\link[=plot_delays]{plot_delays()}},
 \code{\link[=plot_delays.epidist_fit]{plot_delays.epidist_fit()}},
