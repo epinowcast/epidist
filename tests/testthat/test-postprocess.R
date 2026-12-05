@@ -48,6 +48,7 @@ test_that("add_summaries by simulation agrees with the analytic solution", {
 })
 
 test_that("add_summaries simulates for a family with no analytic solution", {
+  local_mocked_bindings(.analytic_delay_summaries = function(name) NULL)
   withr::local_seed(1)
   draws <- data.frame(mu = c(2, 4))
   out <- add_summaries(draws, family = "exponential", nsim = 20000)
@@ -57,6 +58,7 @@ test_that("add_summaries simulates for a family with no analytic solution", {
 })
 
 test_that("add_summaries errors when asked for an unavailable analytic solution", { # nolint: line_length_linter.
+  local_mocked_bindings(.analytic_delay_summaries = function(name) NULL)
   draws <- data.frame(mu = c(2, 4))
   expect_error(
     add_summaries(draws, family = "exponential", method = "analytic"),
@@ -182,7 +184,20 @@ test_that(".analytic_delay_summaries gives the quantile and density", {
     )$value
     expect_equal(total, 1, tolerance = 1e-6)
   }
-  expect_null(.analytic_delay_summaries("exponential"))
+  expect_null(.analytic_delay_summaries("not_a_family"))
+})
+
+test_that("add_summaries summarises the exponential analytically", {
+  draws <- data.frame(mu = c(2, 4))
+  out <- add_summaries(
+    draws,
+    family = "exponential",
+    probs = 0.5,
+    method = "analytic"
+  )
+  expect_identical(out$mean, draws$mu)
+  expect_identical(out$sd, draws$mu)
+  expect_equal(out$q50, draws$mu * log(2), tolerance = 1e-12)
 })
 
 test_that(".analytic_delay_summaries gives the gengamma quantile and density", { # nolint: line_length_linter.

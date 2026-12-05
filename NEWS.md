@@ -3,6 +3,7 @@
 ## New features
 
 - `epidist_family()` takes `data = NULL` to resolve a family's distributional parameters, links and Stan parameterisation without a model, for packages that build their own models on the `epidist` families.
+- `add_summaries()` summarises the exponential family analytically rather than by simulation.
 
 # epidist 1.0.0
 

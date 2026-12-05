@@ -434,8 +434,7 @@ epidist_strata <- function(object, vars = NULL) {
 #' Adds the mean and standard deviation of the delay distribution implied by
 #' each draw of the distributional parameters, and quantiles of that
 #' distribution if `probs` is given. Analytic solutions are used for the
-#' families that have one. The exponential family is summarised by
-#' simulating delays from it.
+#' lognormal, gamma, Weibull, exponential and generalised gamma families.
 #'
 #' @details
 #' The summaries describe the delay distribution, not the posterior. A row of
@@ -691,6 +690,19 @@ add_summaries <- function(
         return(
           d$mu * sqrt(gamma(1 + 2 / d$shape) / gamma(1 + 1 / d$shape)^2 - 1)
         )
+      }
+    ),
+    exponential = .analytic_family(
+      dpars = "mu",
+      dist = "pexp",
+      natural = function(d) {
+        return(list(rate = 1 / d$mu))
+      },
+      mean = function(d) {
+        return(d$mu)
+      },
+      sd = function(d) {
+        return(d$mu)
       }
     ),
     gengamma = .analytic_family(
