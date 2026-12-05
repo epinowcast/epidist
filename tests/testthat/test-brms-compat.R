@@ -382,8 +382,11 @@ test_that("epidist's log_lik functions match brms for every delay family", {
           weights = setting$weights
         )
         for (i in seq_len(prep$nobs)) {
-          expect_identical(
+          # With `brms` 2.24.0 the lognormal log densities differ in the last
+          # bits, so they are compared to rounding error (#828)
+          expect_equal(
             ours(i = i, prep = prep), theirs(i = i, prep = prep),
+            tolerance = 1e-12,
             info = paste(family, s, i, aux_matrix)
           )
         }
