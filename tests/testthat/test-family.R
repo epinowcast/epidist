@@ -193,3 +193,19 @@ test_that("the gengamma family is looked up by name where brms would be", {
   expect_identical(.pdist("pgengamma.orig"), flexsurv::pgengamma.orig)
   expect_true("pgengamma.orig" %in% .get_supported_dists())
 })
+
+test_that("epidist_family resolves a family without data", {
+  family <- epidist_family(family = brms::lognormal())
+  expect_s3_class(family, "brmsfamily")
+  expect_identical(family$dpars, c("mu", "sigma"))
+  expect_identical(family$param, "mu, sigma")
+  expect_identical(family, epidist_family(NULL, family = "lognormal"))
+  gamma <- epidist_family(NULL, family = Gamma(link = "log"))
+  expect_identical(gamma$dpars, c("mu", "shape"))
+  expect_type(gamma$param, "character")
+  # The family matches the one a model builds before its model specific part
+  skip_if_not_installed("flexsurv")
+  family <- epidist_family(family = gengamma())
+  expect_identical(family$dpars, c("mu", "sigma", "Q"))
+  expect_false(is.null(family$param))
+})
