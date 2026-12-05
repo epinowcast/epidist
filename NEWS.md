@@ -1,3 +1,12 @@
+# epidist (development version)
+
+## New features
+
+- `epidist_family()` takes `data = NULL` to resolve a family's distributional parameters, links and Stan parameterisation without a model, for packages that build their own models on the `epidist` families.
+- `epidist_delay_dist()` is an S3 generic that gives the `stats` functions of a delay family, a map from its distributional parameters to their arguments, and a map from a mean and standard deviation to the distributional parameters where one exists.
+It has methods for the lognormal, gamma, Weibull, exponential and generalised gamma families, and other packages can add methods for their own.
+The log likelihood, posterior predictions and summaries of the delay families use it.
+
 # epidist 1.0.0
 
 This is the first release of `epidist` on CRAN.

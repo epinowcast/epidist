@@ -27,6 +27,7 @@ the Stacy form \code{primarycensored} takes.
 }
 \seealso{
 Other family:
+\code{\link[=epidist_delay_dist]{epidist_delay_dist()}},
 \code{\link[=epidist_family]{epidist_family()}},
 \code{\link[=epidist_family_model]{epidist_family_model()}},
 \code{\link[=epidist_family_model.default]{epidist_family_model.default()}},

@@ -9,6 +9,15 @@
 #' [brms::lognormal()], `Gamma(link = "log")` or [brms::weibull()], or a
 #' family `epidist` defines itself, such as [gengamma()].
 #'
+#' With `data = NULL` the family is resolved without a model. It has the
+#' distributional parameters, links and Stan parameterisation of the delay
+#' distribution, but none of the changes a model makes to it through
+#' [epidist_family_model()]. Packages that build their own models on the
+#' `epidist` families can use this.
+#'
+#' @param data An object with an `epidist` model class, or `NULL` to resolve
+#'  the family without a model.
+#'
 #' @inheritParams epidist
 #' @family family
 #' @returns A `brms` custom family object.
@@ -24,8 +33,13 @@
 #'   as_epidist_marginal_model()
 #' family <- epidist_family(data, family = lognormal())
 #' family
-epidist_family <- function(data, family = lognormal(), ...) {
-  assert_epidist(data)
+#'
+#' # Without a model
+#' epidist_family(family = lognormal())$dpars
+epidist_family <- function(data = NULL, family = lognormal(), ...) {
+  if (!is.null(data)) {
+    assert_epidist(data)
+  }
   family <- .validate_family(family)
   class(family) <- c(.family_name(family), class(family))
   family <- .add_dpar_info(family)
