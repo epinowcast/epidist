@@ -65,7 +65,7 @@ test_that("plot_events uses the package theme and palette", {
   expect_identical(p$theme$legend.position, "bottom")
   expect_identical(
     unname(p$scales$get_scales("colour")$palette(2))[1:2],
-    .epidist_palette()[1:2]
+    epidist_palette()[1:2]
   )
   # A stratum with more levels than the palette falls back to viridis
   many <- sim_obs
@@ -390,8 +390,25 @@ test_that("plot.epidist_delay_draws uses the package theme and palette", {
     expect_identical(p$theme$legend.position, "bottom")
     expect_identical(
       unname(p$scales$get_scales("colour")$palette(2))[1:2],
-      .epidist_palette()[1:2]
+      epidist_palette()[1:2]
     )
   }
   expect_identical(plot(fake_delay_draws())$theme$legend.position, "bottom")
+})
+
+test_that("the package theme, palette and colour scale are exported", {
+  skip_if_not_installed("ggplot2")
+  expect_length(epidist_palette(), 8)
+  expect_identical(epidist_palette()[1:2], c("#56B4E9", "#009E73"))
+  expect_identical(theme_epidist()$legend.position, "bottom")
+  scale <- scale_colour_epidist()
+  expect_identical(scale$aesthetics, c("colour", "fill"))
+  expect_identical(unname(scale$palette(3)), epidist_palette()[1:3])
+  # More levels than the palette holds fall back to viridis
+  expect_length(unique(scale$palette(10)), 10)
+  expect_identical(
+    scale_colour_epidist(aesthetics = "colour")$aesthetics,
+    "colour"
+  )
+  expect_identical(scale_color_epidist, scale_colour_epidist)
 })

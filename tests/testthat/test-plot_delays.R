@@ -125,11 +125,11 @@ test_that("plot_delays uses the package theme and palette", {
   skip_if_not_installed("ggplot2")
   p <- plot_delays(sim_obs)
   expect_identical(p$theme$legend.position, "bottom")
-  expect_identical(p$layers[[1]]$aes_params$fill, .epidist_palette()[1])
+  expect_identical(p$layers[[1]]$aes_params$fill, epidist_palette()[1])
   p_sex <- plot_delays(sim_obs_sex, by = "sex")
   expect_identical(
     unname(p_sex$scales$get_scales("fill")$palette(2))[1:2],
-    .epidist_palette()[1:2]
+    epidist_palette()[1:2]
   )
 })
 
