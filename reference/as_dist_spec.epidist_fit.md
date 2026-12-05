@@ -146,23 +146,6 @@ if (requireNamespace("distspec", quietly = TRUE)) {
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Compiling Stan program...
-#> Start sampling
-#> - lognormal distribution
-#> Returning NA: this distribution has uncertain parameters.
-#> ℹ Resolve the uncertainty first with `fix_parameters()`.
-#> This message is displayed once every 8 hours.
-#>  (max: 60):
-#>   meanlog:
-#>     - normal distribution:
-#>       mean:
-#>         1.6
-#>       sd:
-#>         0.0065
-#>   sdlog:
-#>     - normal distribution:
-#>       mean:
-#>         0.59
-#>       sd:
-#>         0.0046
+#> Error in .fun(model_code = .x1): Boost not found; call install.packages('BH')
 # }
 ```

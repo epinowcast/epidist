@@ -451,7 +451,7 @@ in standard R functions for some common likelihood families.
 | [`Gamma()`](https://rdrr.io/r/stats/family.html) | `shape` | `shape` |
 | [`weibull()`](https://paulbuerkner.com/brms/reference/brmsfamily.html) | `mu` | `scale * gamma(1 + 1 / shape)` |
 | [`weibull()`](https://paulbuerkner.com/brms/reference/brmsfamily.html) | `shape` | `shape` |
-| [`gengamma()`](https://epidist.epinowcast.org/reference/gengamma.md) | `mu` | `mu` of [`flexsurv::dgengamma()`](http://chjackson.github.io/flexsurv-dev/reference/GenGamma.md) |
+| [`gengamma()`](https://epidist.epinowcast.org/reference/gengamma.md) | `mu` | `mu` of [`flexsurv::dgengamma()`](https://chjackson.github.io/flexsurv/reference/GenGamma.html) |
 | [`gengamma()`](https://epidist.epinowcast.org/reference/gengamma.md) | `sigma` | `sigma` |
 | [`gengamma()`](https://epidist.epinowcast.org/reference/gengamma.md) | `Q` | `Q` |
 

@@ -16,7 +16,7 @@ From the raw moments \\E\[T^r\] = scale^r \Gamma(k + r / shape) /
 - scale, shape, k:
 
   Parameters of
-  [`flexsurv::dgengamma.orig()`](http://chjackson.github.io/flexsurv-dev/reference/GenGamma.orig.md).
+  [`flexsurv::dgengamma.orig()`](https://chjackson.github.io/flexsurv/reference/GenGamma.orig.html).
 
 ## Value
 

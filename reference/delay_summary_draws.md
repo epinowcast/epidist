@@ -126,26 +126,9 @@ fit <- sierra_leone_ebola_data |>
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Compiling Stan program...
-#> Start sampling
+#> Error in .fun(model_code = .x1): Boost not found; call install.packages('BH')
 
 delay_summary_draws(fit, probs = c(0.05, 0.95))
-#> # A tibble: 2,000 × 17
-#> # Groups:   delay_lwr, relative_obs_time, pwindow, swindow, delay_upr,
-#> #   delay_min, n, .row [1]
-#>    delay_lwr relative_obs_time pwindow swindow delay_upr delay_min     n  .row
-#>        <dbl>             <dbl>   <dbl>   <dbl>     <dbl>     <dbl> <int> <int>
-#>  1         5               Inf       1       1         6         0    50     1
-#>  2         5               Inf       1       1         6         0    50     1
-#>  3         5               Inf       1       1         6         0    50     1
-#>  4         5               Inf       1       1         6         0    50     1
-#>  5         5               Inf       1       1         6         0    50     1
-#>  6         5               Inf       1       1         6         0    50     1
-#>  7         5               Inf       1       1         6         0    50     1
-#>  8         5               Inf       1       1         6         0    50     1
-#>  9         5               Inf       1       1         6         0    50     1
-#> 10         5               Inf       1       1         6         0    50     1
-#> # ℹ 1,990 more rows
-#> # ℹ 9 more variables: .chain <int>, .iteration <int>, .draw <int>, mu <dbl>,
-#> #   sigma <dbl>, mean <dbl>, sd <dbl>, q5 <dbl>, q95 <dbl>
+#> Error: object 'fit' not found
 # }
 ```

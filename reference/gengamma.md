@@ -2,7 +2,7 @@
 
 A `brms` custom family for the generalised gamma distribution in the
 Prentice (1974) parameterisation of
-[`flexsurv::dgengamma()`](http://chjackson.github.io/flexsurv-dev/reference/GenGamma.md).
+[`flexsurv::dgengamma()`](https://chjackson.github.io/flexsurv/reference/GenGamma.html).
 `mu` and `sigma` are the location and scale of the log delay and `Q` is
 a positive shape. The Weibull (`Q = 1`) and gamma (`Q = sigma`) families
 are special cases and the lognormal is the limit as `Q` goes to zero. It

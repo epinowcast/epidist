@@ -170,23 +170,10 @@ fit <- epidist(
   chains = 2, cores = 2, refresh = ifelse(interactive(), 250, 0)
 )
 #> Compiling Stan program...
-#> Start sampling
+#> Error in .fun(model_code = .x1): Boost not found; call install.packages('BH')
 
 # The formula does not use study, so pass the model data
 epidist_meta_leave_one_out(fit, data = meta, refresh = 0)
-#> Start sampling
-#> Start sampling
-#> Start sampling
-#> # A tibble: 6 × 12
-#>   study  .row summary estimate lower upper full_estimate full_lower full_upper
-#>   <chr> <int> <chr>      <dbl> <dbl> <dbl>         <dbl>      <dbl>      <dbl>
-#> 1 A         1 mean        7.72  7.25  8.35          7.74       7.33       8.27
-#> 2 A         1 sd          4.02  3.43  5.10          4.08       3.53       4.95
-#> 3 B         1 mean        8.03  7.55  8.66          7.74       7.33       8.27
-#> 4 B         1 sd          4.20  3.59  5.31          4.08       3.53       4.95
-#> 5 C         1 mean        7.26  6.74  8.01          7.74       7.33       8.27
-#> 6 C         1 sd          3.84  3.16  4.82          4.08       3.53       4.95
-#> # ℹ 3 more variables: difference <dbl>, difference_lower <dbl>,
-#> #   difference_upper <dbl>
+#> Error: object 'fit' not found
 # }
 ```

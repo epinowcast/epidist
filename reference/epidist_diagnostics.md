@@ -77,13 +77,8 @@ fit <- sierra_leone_ebola_data |>
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Compiling Stan program...
-#> Start sampling
+#> Error in .fun(model_code = .x1): Boost not found; call install.packages('BH')
 epidist_diagnostics(fit)
-#> # A tibble: 1 × 8
-#>    time samples max_rhat divergent_transitions per_divergent_transitions
-#>   <dbl>   <dbl>    <dbl>                 <dbl>                     <dbl>
-#> 1  14.8    2000     1.00                     0                         0
-#> # ℹ 3 more variables: max_treedepth <dbl>, no_at_max_treedepth <int>,
-#> #   per_at_max_treedepth <dbl>
+#> Error: object 'fit' not found
 # }
 ```

@@ -86,12 +86,9 @@ fit <- sierra_leone_ebola_data |>
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Compiling Stan program...
-#> Start sampling
+#> Error in .fun(model_code = .x1): Boost not found; call install.packages('BH')
 
 epidist_strata(fit)
-#> # A tibble: 1 × 7
-#>   delay_lwr relative_obs_time pwindow swindow delay_upr delay_min     n
-#>       <dbl>             <dbl>   <dbl>   <dbl>     <dbl>     <dbl> <int>
-#> 1         5               Inf       1       1         6         0    50
+#> Error: object 'fit' not found
 # }
 ```

@@ -8,10 +8,9 @@ takes, and returns the `epidist_estimates_data` object it builds.
 `epireview` collates the parameter estimates gathered by the Pathogen
 Epidemiology Review Group. It is not on CRAN, and is installed from the
 [mrc-ide r-universe](https://mrc-ide.r-universe.dev). Filter the
-`params` table of
-[`epireview::load_epidata()`](https://mrc-ide.github.io/epireview/reference/load_epidata.html)
-to one delay before passing it here, because the rows of one object all
-describe the same delay.
+`params` table of `epireview::load_epidata()` to one delay before
+passing it here, because the rows of one object all describe the same
+delay.
 
 ## Usage
 
@@ -31,12 +30,11 @@ epidist_estimates_epireview(
 - data:
 
   A `data.frame` of `epireview` delay estimates, such as the `params`
-  element of
-  [`epireview::load_epidata()`](https://mrc-ide.github.io/epireview/reference/load_epidata.html)
-  filtered to one delay. It needs the `parameter_value`,
-  `parameter_value_type` and `population_sample_size` columns and the
-  column named by `study`. The other `parameter_*` and `distribution_*`
-  columns are used where present.
+  element of `epireview::load_epidata()` filtered to one delay. It needs
+  the `parameter_value`, `parameter_value_type` and
+  `population_sample_size` columns and the column named by `study`. The
+  other `parameter_*` and `distribution_*` columns are used where
+  present.
 
 - study:
 

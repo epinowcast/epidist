@@ -28,7 +28,7 @@ change.
 - Added
   [`gengamma()`](https://epidist.epinowcast.org/reference/gengamma.md),
   a generalised gamma delay family in the Prentice parameterisation of
-  [`flexsurv::dgengamma()`](http://chjackson.github.io/flexsurv-dev/reference/GenGamma.md),
+  [`flexsurv::dgengamma()`](https://chjackson.github.io/flexsurv/reference/GenGamma.html),
   for the naive, latent, marginal and meta models. The Weibull and gamma
   are special cases and the lognormal is its limit. Closes
   [\#644](https://github.com/epinowcast/epidist/issues/644).
