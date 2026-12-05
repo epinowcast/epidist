@@ -20,7 +20,8 @@ A list with the \code{stats} distribution name \code{dist}, for example
 \description{
 Replaces the family specific parts of the \code{brms} internals
 \verb{log_lik_<family>()} and \verb{posterior_predict_<family>()} for the delay
-families \code{brms} provides and \code{epidist} supports, using
-\code{\link[=epidist_delay_dist]{epidist_delay_dist()}}.
+families \code{brms} provides and \code{epidist} supports. \code{brms} gives \code{mu} as the
+mean of the gamma, Weibull and exponential families and as the mean of the
+log delay for the lognormal family.
 }
 \keyword{internal}

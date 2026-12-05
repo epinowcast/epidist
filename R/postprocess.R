@@ -434,7 +434,8 @@ epidist_strata <- function(object, vars = NULL) {
 #' Adds the mean and standard deviation of the delay distribution implied by
 #' each draw of the distributional parameters, and quantiles of that
 #' distribution if `probs` is given. Analytic solutions are used for the
-#' lognormal, gamma, Weibull, exponential and generalised gamma families.
+#' families that have one. The exponential family is summarised by
+#' simulating delays from it.
 #'
 #' @details
 #' The summaries describe the delay distribution, not the posterior. A row of
@@ -650,8 +651,13 @@ add_summaries <- function(
 #'
 #' @keywords internal
 .analytic_delay_summaries <- function(name) {
-  moments <- switch(name,
-    lognormal = list(
+  return(switch(name,
+    lognormal = .analytic_family(
+      dpars = c("mu", "sigma"),
+      dist = "plnorm",
+      natural = function(d) {
+        return(list(meanlog = d$mu, sdlog = d$sigma))
+      },
       mean = function(d) {
         return(exp(d$mu + d$sigma^2 / 2))
       },
@@ -659,7 +665,12 @@ add_summaries <- function(
         return(exp(d$mu + d$sigma^2 / 2) * sqrt(exp(d$sigma^2) - 1))
       }
     ),
-    gamma = list(
+    gamma = .analytic_family(
+      dpars = c("mu", "shape"),
+      dist = "pgamma",
+      natural = function(d) {
+        return(list(shape = d$shape, rate = d$shape / d$mu))
+      },
       mean = function(d) {
         return(d$mu)
       },
@@ -667,7 +678,12 @@ add_summaries <- function(
         return(d$mu / sqrt(d$shape))
       }
     ),
-    weibull = list(
+    weibull = .analytic_family(
+      dpars = c("mu", "shape"),
+      dist = "pweibull",
+      natural = function(d) {
+        return(list(shape = d$shape, scale = d$mu / gamma(1 + 1 / d$shape)))
+      },
       mean = function(d) {
         return(d$mu)
       },
@@ -677,15 +693,12 @@ add_summaries <- function(
         )
       }
     ),
-    exponential = list(
-      mean = function(d) {
-        return(d$mu)
+    gengamma = .analytic_family(
+      dpars = c("mu", "sigma", "Q"),
+      dist = "pgengamma.orig",
+      natural = function(d) {
+        return(.gengamma_stacy(d$mu, d$sigma, d$Q))
       },
-      sd = function(d) {
-        return(d$mu)
-      }
-    ),
-    gengamma = list(
       mean = function(d) {
         s <- .gengamma_stacy(d$mu, d$sigma, d$Q)
         return(.gengamma_mean(s$scale, s$shape, s$k))
@@ -696,17 +709,6 @@ add_summaries <- function(
       }
     ),
     NULL
-  )
-  if (is.null(moments)) {
-    return(NULL)
-  }
-  spec <- epidist_delay_dist(name)
-  return(.analytic_family(
-    dpars = spec$dpars,
-    dist = spec$dist,
-    natural = spec$native,
-    mean = moments$mean,
-    sd = moments$sd
   ))
 }
 
