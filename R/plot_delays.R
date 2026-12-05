@@ -544,7 +544,7 @@ plot_delays.epidist_fit <- function(
   )
   if (is.null(legend) && nlevels(plot_data$.stratum) == 1) {
     return(
-      p + ggplot2::geom_col(fill = .epidist_palette()[1], width = binwidth)
+      p + ggplot2::geom_col(fill = epidist_palette()[1], width = binwidth)
     )
   }
   return(
@@ -554,7 +554,7 @@ plot_delays.epidist_fit <- function(
         position = ggplot2::position_dodge2(preserve = "single"),
         width = binwidth
       ) +
-      .epidist_colour_scale(nlevels(plot_data$.stratum)) +
+      scale_colour_epidist() +
       ggplot2::labs(fill = legend)
   )
 }
@@ -659,6 +659,6 @@ plot_delays.epidist_fit <- function(
   return(
     p +
       ggplot2::labs(x = "Delay", y = "Density") +
-      .epidist_plot_theme()
+      theme_epidist()
   )
 }

@@ -68,7 +68,7 @@ Suggests:
     priorsense,
     reformulas,
     roxyglobals,
-    scales,
+    scales (>= 1.3.0),
     spelling,
     testthat (>= 3.0.0),
     tidybayes,
