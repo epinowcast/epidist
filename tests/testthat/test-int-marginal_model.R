@@ -8,6 +8,19 @@ test_that("epidist.epidist_marginal_model Stan code has no syntax errors in the 
   expect_no_error(rstan::stanc(model_code = stancode))
 })
 
+test_that("epidist.epidist_marginal_model compiles and fits with cmdstanr", { # nolint: line_length_linter.
+  skip_on_cran()
+  skip_if_not_installed("cmdstanr")
+  cmdstan_path <- getExportedValue("cmdstanr", "cmdstan_path")
+  skip_if(is.null(tryCatch(cmdstan_path(), error = function(e) NULL)))
+  fit <- suppressMessages(epidist(
+    data = prep_marginal_obs, backend = "cmdstanr", chains = 1,
+    iter = 200, refresh = 0, seed = 1, silent = 2
+  ))
+  expect_s3_class(fit, "epidist_fit")
+  expect_identical(dim(brms::log_lik(fit)), c(100L, nrow(fit$data)))
+})
+
 test_that("epidist.epidist_marginal_model fits and the MCMC converges in the default case", { # nolint: line_length_linter.
   # Note: this test is stochastic. See note at the top of this script
   skip_on_cran()
