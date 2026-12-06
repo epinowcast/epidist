@@ -709,3 +709,29 @@ test_that("epidist_draw_index matches the draws of delay_parameter_draws", {
   expect_identical(subset$.draw, 1:10)
   expect_true(all(is.na(subset$.chain)))
 })
+
+test_that("epidist_delay_family() strips epidist's model prefixes", {
+  fam <- brms::custom_family(
+    "latent_lognormal",
+    dpars = c("mu", "sigma"), links = c("identity", "log")
+  )
+  expect_identical(epidist_delay_family(fam)$name, "lognormal")
+  expect_identical(epidist_delay_family(fam)$dpars, c("mu", "sigma"))
+  expect_identical(epidist_delay_family(brms::lognormal())$name, "lognormal")
+})
+
+test_that("extension families can set their delay family with a method", {
+  fam <- brms::custom_family(
+    "ext_cure",
+    dpars = c("mu", "sigma"), links = c("identity", "log")
+  )
+  class(fam) <- c("ext_family", class(fam))
+  registerS3method(
+    "epidist_delay_family", "ext_family",
+    function(family, ...) {
+      return(list(name = "lognormal", dpars = c("mu", "sigma")))
+    },
+    envir = asNamespace("epidist")
+  )
+  expect_identical(.delay_family(fam)$name, "lognormal")
+})

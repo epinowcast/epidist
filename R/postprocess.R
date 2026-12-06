@@ -795,20 +795,37 @@ add_summaries <- function(
   return(paste0("q", format(prob * 100, trim = TRUE, scientific = FALSE)))
 }
 
-#' The delay distribution family of a fitted model
+#' The delay distribution family of a model's family
 #'
-#' The families `epidist` builds are `brms` custom families named after the
-#' model and the delay distribution, such as `latent_lognormal`. This returns
-#' the delay distribution part, which is what the summaries and the simulation
-#' need.
+#' The summaries, plots and simulations of delay draws need the delay
+#' distribution behind a model's family. The families `epidist` builds are
+#' `brms` custom families named after the model and the delay distribution,
+#' such as `latent_lognormal`, and the default method returns the delay
+#' distribution part of that name.
+#'
+#' Packages that build their own models on `epidist` with a custom family can
+#' add a class to that family and a method for it, so that
+#' [delay_summary_draws()] and [add_summaries()] work on their fits without a
+#' `family` argument.
 #'
 #' @param family A `brms` family.
 #'
-#' @returns A list with the delay distribution `name` and its distributional
-#'  parameters `dpars`.
+#' @param ... Additional arguments passed to methods.
 #'
-#' @keywords internal
-.delay_family <- function(family) {
+#' @returns A list with the delay distribution `name`, such as `"lognormal"`,
+#'  and its distributional parameters `dpars`.
+#'
+#' @family postprocess
+#' @export
+#' @examples
+#' epidist_delay_family(brms::lognormal())
+epidist_delay_family <- function(family, ...) {
+  UseMethod("epidist_delay_family")
+}
+
+#' @rdname epidist_delay_family
+#' @export
+epidist_delay_family.default <- function(family, ...) {
   name <- family$name
   if (is.null(name)) {
     name <- family$family
@@ -818,6 +835,17 @@ add_summaries <- function(
   # contains an underscore intact
   name <- sub("^(latent|marginal|meta)_", "", name)
   return(list(name = name, dpars = family$dpars))
+}
+
+#' The delay distribution family of a fitted model
+#'
+#' @inheritParams epidist_delay_family
+#'
+#' @returns The value of [epidist_delay_family()].
+#'
+#' @keywords internal
+.delay_family <- function(family) {
+  return(epidist_delay_family(family))
 }
 
 #' Resolve the delay distribution family of a `data.frame` of draws
