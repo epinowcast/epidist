@@ -27,3 +27,8 @@ conditional mean `mu`.
 ## Value
 
 The family with `other_links` and `other_bounds` elements added.
+
+## Details
+
+A family given as a name or a `stats` family records no link for these
+parameters, so the `brms` default link of each is used.

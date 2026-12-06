@@ -45,6 +45,12 @@
 
 ### Bug fixes
 
+- [`epidist_family()`](https://epidist.epinowcast.org/dev/reference/epidist_family.md)
+  keeps the `brms` default link of `sigma` and `shape` when the family
+  is given as a name, such as `"lognormal"`, or as a `stats` family,
+  such as `Gamma(link = "log")`. Before, these took the link of `mu`, so
+  `family = "lognormal"` fitted `sigma` on the identity scale. Closes
+  [\#831](https://github.com/epinowcast/epidist/issues/831).
 - The marginal, meta and latent models compile against `primarycensored`
   1.6.0.1000 again, and the marginal and meta models compile with its
   C++ header on both backends through
