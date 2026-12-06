@@ -18,8 +18,9 @@ arguments of the distribution's R functions.}
 the standard deviation.}
 }
 \value{
-A list with \code{dpars} and the functions \code{mean(d)}, \code{sd(d)},
-\code{quantile(d, p)} and \code{density(d, x)} of the \code{brms} parameters \code{d}.
+A list with \code{dpars}, \code{dist}, \code{natural} and the functions
+\code{mean(d)}, \code{sd(d)}, \code{quantile(d, p)} and \code{density(d, x)} of the \code{brms}
+parameters \code{d}.
 }
 \description{
 Build the analytic delay summaries of a family

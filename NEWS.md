@@ -8,10 +8,12 @@
 - `epidist_primary()` and `epidist_primary_stancode()` describe the supported primary event distributions, and `epidist_draw_index()` numbers posterior draws by chain and iteration as `delay_parameter_draws()` does, for packages that build their own models on `epidist`.
 - `epidist_delay_family()` returns the delay distribution behind a model's family, or behind a family name such as `"lognormal"`.
 Packages with their own custom family can add a method for it, so that `delay_summary_draws()` and `add_summaries()` work on their fits without a `family` argument (#837).
+- `epidist_family_dist()` gives the R distribution, density, quantile and random generation functions of a delay family, and maps its `brms` distributional parameters to their arguments, so packages extending `epidist` need not keep their own copies (#832).
 
 ## Bug fixes
 
 - `update()` on an `epidist` fit keeps the `primarycensored` C++ header when it recompiles with `rstan`, so the refit runs as fast as the original. `epidist_fit` is now the first class of a fit, so its methods come before those of `brmsfit`. See epinowcast/primarycensored#456.
+- `epidist_family()` keeps the `brms` default link of `sigma` and `shape` when the family is given as a name, such as `"lognormal"`, or as a `stats` family, such as `Gamma(link = "log")`. Before, these took the link of `mu`, so `family = "lognormal"` fitted `sigma` on the identity scale. Closes #831.
 - The marginal, meta and latent models compile against `primarycensored` 1.6.0.1000 again, and the marginal and meta models compile with its C++ header on both backends through `primarycensored::pcd_stan_compile_args()`, which halves the time per gradient (#830).
   The Stan bodies are kept, so `brms::expose_functions()` and `update(fit, recompile = TRUE)` still work.
 

@@ -261,7 +261,7 @@ epidist_gen_log_lik <- function(family) {
 #' @param dist A `primarycensored` distribution function name, for example
 #'  `"plnorm"`.
 #'
-#' @param type One of `"p"`, `"d"` or `"q"`.
+#' @param type One of `"p"`, `"d"`, `"q"` or `"r"`.
 #'
 #' @returns The function of that name from the package that provides the
 #'  distribution.

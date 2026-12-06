@@ -773,13 +773,16 @@ add_summaries <- function(
 #' @param mean,sd Functions of the `brms` parameters returning the mean and
 #'  the standard deviation.
 #'
-#' @returns A list with `dpars` and the functions `mean(d)`, `sd(d)`,
-#'  `quantile(d, p)` and `density(d, x)` of the `brms` parameters `d`.
+#' @returns A list with `dpars`, `dist`, `natural` and the functions
+#'  `mean(d)`, `sd(d)`, `quantile(d, p)` and `density(d, x)` of the `brms`
+#'  parameters `d`.
 #'
 #' @keywords internal
 .analytic_family <- function(dpars, dist, natural, mean, sd) {
   return(list(
     dpars = dpars,
+    dist = dist,
+    natural = natural,
     mean = mean,
     sd = sd,
     quantile = function(d, p) {
@@ -843,6 +846,68 @@ epidist_delay_family.default <- function(family, ...) {
   # contains an underscore intact
   name <- sub("^(latent|marginal|meta)_", "", name)
   return(list(name = name, dpars = family$dpars))
+}
+
+#' The R distribution functions of a delay family
+#'
+#' Gives the distribution, density, quantile and random generation functions
+#' of a delay family, and maps its `brms` distributional parameters to the
+#' arguments of those functions. `brms` gives `mu` as the mean of the gamma,
+#' Weibull and exponential families and as the mean of the log delay for the
+#' lognormal, so for example the gamma `mu` and `shape` become the `shape`
+#' and `rate` of [stats::pgamma()]. The generalised gamma family,
+#' [gengamma()], uses the Stacy form of `flexsurv::pgengamma.orig()`.
+#'
+#' Packages that build their own models on `epidist` can use this to work
+#' with the delay distribution of a fit, for example to build daily
+#' probability mass functions with [primarycensored::dpcens()].
+#'
+#' @param family A model fit with [epidist()], a `brms` family, an `epidist`
+#'  family such as [gengamma()], or the name of one. The delay distribution
+#'  is found with [epidist_delay_family()].
+#'
+#' @returns A list with:
+#'  - `name`: the name of the delay distribution, such as `"lognormal"`.
+#'  - `dpars`: its `brms` distributional parameters, in order.
+#'  - `dist`: the `primarycensored` name of its distribution function, such
+#'    as `"plnorm"`.
+#'  - `p`, `d`, `q` and `r`: the distribution, density, quantile and random
+#'    generation functions.
+#'  - `args`: a function of a named list of the `brms` parameters returning
+#'    the named list of arguments `p`, `d`, `q` and `r` take.
+#'
+#' @family postprocess
+#' @export
+#' @examples
+#' dist <- epidist_family_dist("lognormal")
+#' args <- dist$args(list(mu = 1.5, sigma = 0.4))
+#' do.call(dist$d, c(list(c(1, 5, 10)), args))
+#'
+#' # The gamma takes the rate as its second argument
+#' epidist_family_dist(Gamma(link = "log"))$args(list(mu = 4, shape = 2))
+epidist_family_dist <- function(family) {
+  if (inherits(family, "brmsfit")) {
+    family <- family$family
+  }
+  delay <- epidist_delay_family(family)
+  analytic <- .analytic_delay_summaries(delay$name)
+  if (is.null(analytic)) {
+    cli_abort(c(
+      "No R distribution functions are available for {.val {delay$name}}.",
+      i = "Supported families are {.val {c(.brms_delay_families(),
+        names(.epidist_families()))}}."
+    ))
+  }
+  return(list(
+    name = delay$name,
+    dpars = analytic$dpars,
+    dist = analytic$dist,
+    p = .dist_fn(analytic$dist, "p"),
+    d = .dist_fn(analytic$dist, "d"),
+    q = .dist_fn(analytic$dist, "q"),
+    r = .dist_fn(analytic$dist, "r"),
+    args = analytic$natural
+  ))
 }
 
 #' Resolve the delay distribution family of a `data.frame` of draws

@@ -19,7 +19,7 @@
 \item{dist}{A \code{primarycensored} distribution function name, for example
 \code{"plnorm"}.}
 
-\item{type}{One of \code{"p"}, \code{"d"} or \code{"q"}.}
+\item{type}{One of \code{"p"}, \code{"d"}, \code{"q"} or \code{"r"}.}
 }
 \value{
 The function of that name from the package that provides the
