@@ -338,6 +338,7 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-restore_epidist_class.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-revalidate_epidist.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-sample_summaries.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/dot-set_compile_args.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-simulate_delays.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-stan_chunk.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-stratum_names.html</loc></url>
@@ -451,6 +452,7 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/simulate_secondary.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/simulate_study.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/simulate_uniform_cases.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/update.epidist_fit.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/vcov.epidist_multivariate.html</loc></url>
 </urlset>
 

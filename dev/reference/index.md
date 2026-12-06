@@ -412,6 +412,11 @@ Functions for fitting delay distribution models using `brms`
 
   Fit epidemiological delay distributions using a `brms` interface
 
+- [`update(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/update.epidist_fit.md)
+  :
+
+  Update a fitted `epidist` model
+
 ### Prediction data
 
 Functions for building `newdata` to predict from

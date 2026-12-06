@@ -82,6 +82,11 @@ epidist(
 
 A fitted model of class `epidist_fit`.
 
+## See also
+
+Other fit:
+[`update.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/update.epidist_fit.md)
+
 ## Examples
 
 ``` r

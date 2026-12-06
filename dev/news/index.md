@@ -45,6 +45,11 @@
 
 ### Bug fixes
 
+- [`update()`](https://rdrr.io/r/stats/update.html) on an `epidist` fit
+  keeps the `primarycensored` C++ header when it recompiles with
+  `rstan`, so the refit runs as fast as the original. `epidist_fit` is
+  now the first class of a fit, so its methods come before those of
+  `brmsfit`. See epinowcast/primarycensored#456.
 - [`epidist_family()`](https://epidist.epinowcast.org/dev/reference/epidist_family.md)
   keeps the `brms` default link of `sigma` and `shape` when the family
   is given as a name, such as `"lognormal"`, or as a `stats` family,
@@ -59,8 +64,7 @@
   ([\#830](https://github.com/epinowcast/epidist/issues/830)). The Stan
   bodies are kept, so
   [`brms::expose_functions()`](https://paulbuerkner.com/brms/reference/expose_functions.brmsfit.html)
-  and `update(fit, recompile = TRUE)` still work, though a recompile
-  with `rstan` does not use the header.
+  and `update(fit, recompile = TRUE)` still work.
 
 ## epidist 1.0.0
 
