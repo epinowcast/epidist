@@ -719,6 +719,9 @@ Functions for postprocessing model output
 
   Keep the `epidist_delay_draws` class through `dplyr` verbs
 
+- [`epidist_delay_family()`](https://epidist.epinowcast.org/dev/reference/epidist_delay_family.md)
+  : The delay distribution family of a model's family
+
 - [`epidist_draw_index()`](https://epidist.epinowcast.org/dev/reference/epidist_draw_index.md)
   : Chain, iteration and draw of each posterior draw
 

@@ -53,6 +53,7 @@ Other postprocess:
 [`delay_parameter_draws()`](https://epidist.epinowcast.org/dev/reference/delay_parameter_draws.md),
 [`delay_summary_draws()`](https://epidist.epinowcast.org/dev/reference/delay_summary_draws.md),
 [`epidist_delay_draws`](https://epidist.epinowcast.org/dev/reference/epidist_delay_draws.md),
+[`epidist_delay_family()`](https://epidist.epinowcast.org/dev/reference/epidist_delay_family.md),
 [`epidist_draw_index()`](https://epidist.epinowcast.org/dev/reference/epidist_draw_index.md)
 
 ## Examples

@@ -27,6 +27,14 @@
   numbers posterior draws by chain and iteration as
   [`delay_parameter_draws()`](https://epidist.epinowcast.org/dev/reference/delay_parameter_draws.md)
   does, for packages that build their own models on `epidist`.
+- [`epidist_delay_family()`](https://epidist.epinowcast.org/dev/reference/epidist_delay_family.md)
+  returns the delay distribution behind a model’s family. Packages with
+  their own custom family can add a method for it, so that
+  [`delay_summary_draws()`](https://epidist.epinowcast.org/dev/reference/delay_summary_draws.md)
+  and
+  [`add_summaries()`](https://epidist.epinowcast.org/dev/reference/add_summaries.md)
+  work on their fits without a `family` argument
+  ([\#837](https://github.com/epinowcast/epidist/issues/837)).
 
 ## epidist 1.0.0
 

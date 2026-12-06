@@ -67,6 +67,8 @@
 <code><a href="../reference/epidist_plot_style.html">theme_epidist()</a></code>, <code><a href="../reference/epidist_plot_style.html">epidist_palette()</a></code> and <code><a href="../reference/epidist_plot_style.html">scale_colour_epidist()</a></code> (or <code><a href="../reference/epidist_plot_style.html">scale_color_epidist()</a></code>) export the theme, palette and colour scale the package plots use, so packages extending <code>epidist</code> can draw plots in the same style.</li>
 <li>
 <code><a href="../reference/epidist_primary.html">epidist_primary()</a></code> and <code><a href="../reference/epidist_primary_stancode.html">epidist_primary_stancode()</a></code> describe the supported primary event distributions, and <code><a href="../reference/epidist_draw_index.html">epidist_draw_index()</a></code> numbers posterior draws by chain and iteration as <code><a href="../reference/delay_parameter_draws.html">delay_parameter_draws()</a></code> does, for packages that build their own models on <code>epidist</code>.</li>
+<li>
+<code><a href="../reference/epidist_delay_family.html">epidist_delay_family()</a></code> returns the delay distribution behind a model’s family. Packages with their own custom family can add a method for it, so that <code><a href="../reference/delay_summary_draws.html">delay_summary_draws()</a></code> and <code><a href="../reference/add_summaries.html">add_summaries()</a></code> work on their fits without a <code>family</code> argument (<a href="https://github.com/epinowcast/epidist/issues/837" class="external-link">#837</a>).</li>
 </ul></div>
 </div>
     <div class="section level2">

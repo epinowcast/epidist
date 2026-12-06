@@ -1,9 +1,6 @@
 # The delay distribution family of a fitted model
 
-The families `epidist` builds are `brms` custom families named after the
-model and the delay distribution, such as `latent_lognormal`. This
-returns the delay distribution part, which is what the summaries and the
-simulation need.
+The delay distribution family of a fitted model
 
 ## Usage
 
@@ -19,5 +16,5 @@ simulation need.
 
 ## Value
 
-A list with the delay distribution `name` and its distributional
-parameters `dpars`.
+The value of
+[`epidist_delay_family()`](https://epidist.epinowcast.org/dev/reference/epidist_delay_family.md).
