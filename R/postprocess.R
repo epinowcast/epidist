@@ -64,7 +64,8 @@
 #'   add_summaries(probs = c(0.05, 0.95))
 #' }
 delay_parameter_draws <- function(object, newdata = NULL, ...) {
-  draws <- .dpar_draws(object, newdata = newdata, ...)
+  delays <- epidist_delays(object)
+  draws <- .split_delays(.dpar_draws(object, newdata = newdata, ...), delays)
   pred_data <- newdata
   if (is.null(pred_data)) {
     pred_data <- object$data
@@ -79,38 +80,166 @@ delay_parameter_draws <- function(object, newdata = NULL, ...) {
     },
     logical(1)
   )
-  group_cols <- c(names(pred_data)[vector_cols], ".row")
+  group_cols <- c(
+    names(pred_data)[vector_cols],
+    ".row",
+    intersect("delay", names(draws))
+  )
   out <- dplyr::group_by(out, dplyr::across(dplyr::all_of(group_cols)))
   vars <- NULL
   if (!is.null(object$formula)) {
-    vars <- intersect(.extract_dpar_terms(object$formula), names(pred_data))
+    vars <- intersect(
+      .extract_dpar_terms(object$formula, .delay_dpars(delays)),
+      names(pred_data)
+    )
   }
-  return(.new_delay_draws(out, .delay_family(object$family), vars))
+  return(.new_delay_draws(out, delays, vars))
+}
+
+#' The delays of a fitted model
+#'
+#' @description
+#' Describes the delay distributions a fitted model holds, for the
+#' post-processing functions: [delay_parameter_draws()], [add_summaries()],
+#' [epidist_strata()] and [plot()][plot.epidist_delay_draws].
+#'
+#' The models `epidist` provides hold one delay, whose parameters are the
+#' distributional parameters of the fit. Packages that build models on
+#' `epidist` with a custom family, or with several delays in one model, write
+#' a method for the class their fits carry. [epidist()] names that class
+#' after the model type, as `epidist_<type>_fit`.
+#'
+#' @param object A model fit with [epidist()].
+#'
+#' @param ... Additional arguments passed to methods.
+#'
+#' @family postprocess
+#' @returns A `tibble` with one row per delay and the columns:
+#'  * `delay`: the name of the delay, or `NA` for the single delay of a model
+#'    with one. Draws of a named delay carry its name in a `delay` column.
+#'  * `family`: a list column holding, for each delay, a list with the name
+#'    of its delay distribution, such as `"lognormal"`, as `name`, and its
+#'    distributional parameters, such as `c("mu", "sigma")`, as `dpars`.
+#'  * `dpars`: a list column holding, for each delay, the names of the
+#'    distributional parameters of the fit that are its `family$dpars`, in
+#'    the same order.
+#'
+#' @export
+#' @examples
+#' \dontrun{
+#' fit <- sierra_leone_ebola_data |>
+#'   as_epidist_linelist_data(
+#'     pdate_lwr = "date_of_symptom_onset",
+#'     sdate_lwr = "date_of_sample_tested"
+#'   ) |>
+#'   as_epidist_aggregate_data() |>
+#'   as_epidist_marginal_model() |>
+#'   epidist(chains = 2, cores = 2, refresh = ifelse(interactive(), 250, 0))
+#'
+#' epidist_delays(fit)
+#' }
+epidist_delays <- function(object, ...) {
+  UseMethod("epidist_delays")
+}
+
+#' @rdname epidist_delays
+#' @export
+epidist_delays.default <- function(object, ...) {
+  return(.single_delay(.delay_family(object$family)))
+}
+
+#' The table of delays of a model with one delay
+#'
+#' @param family A list with the delay distribution `name` and its
+#'  distributional parameters `dpars`, as returned by `.delay_family()`.
+#'
+#' @returns A `tibble` with one unnamed delay whose parameters are the
+#'  distributional parameters of the fit, as described in [epidist_delays()].
+#'
+#' @keywords internal
+.single_delay <- function(family) {
+  return(.new_delays(NA_character_, list(family), list(family$dpars)))
+}
+
+#' Build the table of delays `epidist_delays()` returns
+#'
+#' @param delay The names of the delays.
+#'
+#' @param family A list holding the delay family of each delay, as returned by
+#'  `.delay_family()`.
+#'
+#' @param dpars A list holding the names of the distributional parameters of
+#'  the fit that hold each delay's parameters.
+#'
+#' @returns A `tibble`, as described in [epidist_delays()].
+#'
+#' @keywords internal
+.new_delays <- function(delay, family, dpars) {
+  return(tibble::tibble(delay = delay, family = family, dpars = dpars))
+}
+
+#' The distributional parameters of the fit that hold the delays
+#'
+#' @param delays A `tibble` of delays, as returned by [epidist_delays()].
+#'
+#' @returns A character vector.
+#'
+#' @keywords internal
+.delay_dpars <- function(delays) {
+  return(unique(unlist(delays$dpars)))
+}
+
+#' Split draws of the distributional parameters into draws of each delay
+#'
+#' Takes the distributional parameters of each delay and renames them to the
+#' parameters of its family, so a delay whose `mu` the fit holds as `mu2`
+#' gets a `mu` column. The draws of each delay are stacked, with the name of
+#' the delay in a `delay` column when it has one.
+#'
+#' @param draws A `tibble` of draws as returned by `.dpar_draws()`.
+#'
+#' @param delays A `tibble` of delays, as returned by [epidist_delays()].
+#'
+#' @returns A `tibble` with columns `.row`, `.chain`, `.iteration`, `.draw`,
+#'  `delay` when the delays are named, and the parameters of each delay's
+#'  family. A parameter that a delay's family does not have is `NA` for it.
+#'
+#' @keywords internal
+.split_delays <- function(draws, delays) {
+  ids <- c(".row", ".chain", ".iteration", ".draw")
+  cols <- c("delay", "family", "dpars")
+  out <- purrr::pmap(delays[cols], function(delay, family, dpars) {
+    one <- draws[c(ids, dpars)]
+    names(one) <- c(ids, family$dpars)
+    if (!is.na(delay)) {
+      one <- tibble::add_column(one, delay = delay, .after = ".draw")
+    }
+    return(one)
+  })
+  return(dplyr::bind_rows(out))
 }
 
 #' Class constructor for `epidist_delay_draws` objects
 #'
-#' Records the delay distribution family, and the variables that define the
-#' strata, on a `data.frame` of draws of the distributional parameters, and
-#' adds the `epidist_delay_draws` class in front of its existing classes. The
-#' class gives the draws a [plot()][plot.epidist_delay_draws] method. Most
-#' `dplyr` verbs rebuild their input and so drop the class and what it
-#' records.
+#' Records the delays, and the variables that define the strata, on a
+#' `data.frame` of draws of the distributional parameters, and adds the
+#' `epidist_delay_draws` class in front of its existing classes. The class
+#' gives the draws a [plot()][plot.epidist_delay_draws] method. Most `dplyr`
+#' verbs rebuild their input and so drop the class and what it records.
 #'
 #' @inheritParams add_summaries
 #'
-#' @param family A list with the delay distribution `name` and its
-#'  distributional parameters `dpars`, as returned by `.delay_family()`.
+#' @param delays A `tibble` of delays, as returned by [epidist_delays()].
 #'
 #' @param vars A character vector of the columns of `data` that define the
 #'  strata, or `NULL` when there are none.
 #'
 #' @returns `data` with the `epidist_delay_draws` class and the
-#'  `epidist_family` and `epidist_vars` attributes.
+#'  `epidist_delays` and `epidist_vars` attributes.
 #'
 #' @keywords internal
-.new_delay_draws <- function(data, family, vars = NULL) {
-  attr(data, "epidist_family") <- family
+.new_delay_draws <- function(data, delays, vars = NULL) {
+  attr(data, "epidist_delays") <- delays
   attr(data, "epidist_vars") <- vars
   class(data) <- c(
     "epidist_delay_draws",
@@ -442,7 +571,11 @@ epidist_strata <- function(object, vars = NULL) {
   }
   model_data <- tibble::as_tibble(model_data)
   if (is.null(vars)) {
-    vars <- intersect(.extract_dpar_terms(object$formula), names(model_data))
+    dpars <- .delay_dpars(epidist_delays(object))
+    vars <- intersect(
+      .extract_dpar_terms(object$formula, dpars),
+      names(model_data)
+    )
   } else {
     assert_character(vars, any.missing = FALSE)
     assert_names(names(model_data), must.include = vars)
@@ -488,8 +621,9 @@ epidist_strata <- function(object, vars = NULL) {
 #'
 #' @param family A model fit with [epidist::epidist()], a `brms` family, an
 #'  `epidist` family such as [gengamma()], or
-#'  the name of one, giving the delay distribution. If `NULL`, the default,
-#'  the family is taken from `data`, which [delay_parameter_draws()] records
+#'  the name of one, giving the delay distribution. A fit gives the family of
+#'  each of its delays, from [epidist_delays()]. If `NULL`, the default,
+#'  the delays are taken from `data`, which [delay_parameter_draws()] records
 #'  on it. Some `dplyr` verbs drop that record, so pass the fit or the family
 #'  if `data` has been through one of them.
 #'
@@ -529,7 +663,67 @@ add_summaries <- function(
     null.ok = TRUE
   )
   assert_numeric(nsim, lower = 1, len = 1, any.missing = FALSE)
-  family <- .resolve_delay_family(data, family)
+  delays <- .resolve_delays(data, family)
+  out <- data
+  for (k in seq_len(nrow(delays))) {
+    rows <- .delay_rows(data, delays$delay[k])
+    summaries <- .delay_summaries(
+      as.data.frame(data)[rows, , drop = FALSE],
+      delays$family[[k]],
+      probs = probs,
+      method = method,
+      nsim = nsim
+    )
+    for (col in names(summaries)) {
+      if (is.null(out[[col]])) {
+        out[[col]] <- rep(NA_real_, nrow(out))
+      }
+      out[[col]][rows] <- summaries[[col]]
+    }
+  }
+  # Adding columns to a grouped tibble rebuilds it, dropping the class
+  return(.new_delay_draws(out, delays, attr(data, "epidist_vars")))
+}
+
+#' The rows of a `data.frame` of draws that hold one delay
+#'
+#' @inheritParams add_summaries
+#'
+#' @param delay The name of the delay, or `NA` for the single delay of a
+#'  model with one, which every row holds.
+#'
+#' @returns An integer vector of rows.
+#'
+#' @keywords internal
+.delay_rows <- function(data, delay) {
+  if (is.na(delay)) {
+    return(seq_len(nrow(data)))
+  }
+  if (is.null(data[["delay"]])) {
+    cli_abort(c(
+      "{.arg data} has no {.field delay} column to find the draws of the
+       delay {.val {delay}} in.",
+      i = "{.fn delay_parameter_draws} names the delay of each draw."
+    ))
+  }
+  return(which(data[["delay"]] == delay))
+}
+
+#' Summaries of one delay distribution
+#'
+#' @inheritParams add_summaries
+#'
+#' @param data A `data.frame` of draws of one delay.
+#'
+#' @param family A list with the delay distribution `name` and its
+#'  distributional parameters `dpars`, as returned by `.delay_family()`.
+#'
+#' @returns A `data.frame` with a `mean` and an `sd` column, and one column per
+#'  element of `probs`, with one row per row of `data`.
+#'
+#' @keywords internal
+.delay_summaries <- function(data, family, probs = NULL,
+                             method = "auto", nsim = 1000) {
   analytic <- .analytic_delay_summaries(family$name)
   has_analytic <- !is.null(analytic) && all(analytic$dpars %in% names(data))
   if (identical(method, "analytic") && !has_analytic) {
@@ -546,8 +740,7 @@ add_summaries <- function(
   } else {
     out <- .sample_summaries(data, family, probs, nsim)
   }
-  # Adding columns to a grouped tibble rebuilds it, dropping the class
-  return(.new_delay_draws(out, family, attr(data, "epidist_vars")))
+  return(out[setdiff(names(out), names(data))])
 }
 
 #' Add summaries from an analytic solution
@@ -627,8 +820,8 @@ add_summaries <- function(
 #' @inheritParams add_summaries
 #'
 #' @param family A delay distribution family as returned by
-#'  [.resolve_delay_family()], a list with the family `name` and its
-#'  distributional parameters `dpars`.
+#'  `.delay_family()`, a list with the family `name` and its distributional
+#'  parameters `dpars`.
 #'
 #' @param dpars A named list of distributional parameter vectors.
 #'
@@ -820,22 +1013,25 @@ add_summaries <- function(
   return(list(name = name, dpars = family$dpars))
 }
 
-#' Resolve the delay distribution family of a `data.frame` of draws
+#' Resolve the delays of a `data.frame` of draws
+#'
+#' A fit gives its delays through [epidist_delays()]. A family gives a single
+#' delay. Without either, the delays [delay_parameter_draws()] records on
+#' `data` are used.
 #'
 #' @inheritParams add_summaries
 #'
-#' @returns A list with the delay distribution `name` and its distributional
-#'  parameters `dpars`.
+#' @returns A `tibble` of delays, as returned by [epidist_delays()].
 #'
 #' @keywords internal
-.resolve_delay_family <- function(data, family = NULL) {
+.resolve_delays <- function(data, family = NULL) {
   if (inherits(family, "brmsfit")) {
-    family <- family$family
+    return(epidist_delays(family))
   }
   if (!is.null(family)) {
-    return(.delay_family(.validate_family(family)))
+    return(.single_delay(.delay_family(.validate_family(family))))
   }
-  recorded <- attr(data, "epidist_family")
+  recorded <- attr(data, "epidist_delays")
   if (!is.null(recorded)) {
     return(recorded)
   }

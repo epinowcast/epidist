@@ -323,7 +323,10 @@ theme_epidist <- function() {
 #'
 #' @param family A model fit with [epidist::epidist()], a `brms` family, or
 #'  the name of one, giving the delay distribution. If `NULL`, the default,
-#'  the family recorded on `object` is used.
+#'  the delays recorded on `object` are used. Draws of several named delays,
+#'  from a model with one [epidist_delays()] row per delay, are drawn in a
+#'  panel per delay. The plot data holds the delay in a `delay_name` column,
+#'  so added layers can be drawn in the panel of their delay.
 #'
 #' @param ... Passed from `plot()` to `autoplot()`. Unused otherwise.
 #'
@@ -366,12 +369,47 @@ autoplot.epidist_delay_draws <- function(
 ) {
   .check_ggplot2()
   type <- match.arg(type)
-  family <- .resolve_delay_family(object, family)
+  delays <- .resolve_delays(object, family)
   strata <- .draw_strata(object, by)
   if (identical(type, "parameters")) {
-    return(.plot_parameter_draws(strata, family, pars, true_values))
+    return(.plot_parameter_draws(strata, delays, pars, true_values))
   }
-  return(.plot_delay_draws(strata, family, ndraws, probs, max_delay))
+  return(.plot_delay_draws(strata, delays, ndraws, probs, max_delay))
+}
+
+#' Facet a plot of delay draws by delay when the delays are named
+#'
+#' @param delays A `tibble` of delays, as returned by [epidist_delays()].
+#'
+#' @param ... Variables to facet by after the delay, passed to
+#'  [ggplot2::vars()].
+#'
+#' @returns A `ggplot2` facet.
+#'
+#' @keywords internal
+.delay_facets <- function(delays, ...) {
+  facets <- ggplot2::vars(...)
+  if (!anyNA(delays$delay)) {
+    facets <- c(ggplot2::vars(.data$delay_name), facets)
+  }
+  return(ggplot2::facet_wrap(facets, scales = "free"))
+}
+
+#' The name of the delay of each draw, for faceting
+#'
+#' @param draws A `tibble` of draws.
+#'
+#' @param delays A `tibble` of delays, as returned by [epidist_delays()].
+#'
+#' @returns A factor with the delays in the order of `delays`, or `NA` for
+#'  the single delay of a model with one.
+#'
+#' @keywords internal
+.delay_label <- function(draws, delays) {
+  if (anyNA(delays$delay)) {
+    return(factor(rep(NA_character_, nrow(draws))))
+  }
+  return(factor(draws[["delay"]], levels = delays$delay))
 }
 
 #' Label the strata of a `data.frame` of draws
@@ -411,26 +449,28 @@ autoplot.epidist_delay_draws <- function(
 #'
 #' @param strata A list as returned by `.draw_strata()`.
 #'
-#' @param family A list with the delay distribution `name` and its
-#'  distributional parameters `dpars`, as returned by `.delay_family()`.
+#' @param delays A `tibble` of delays, as returned by [epidist_delays()].
 #'
 #' @returns A `ggplot` object.
 #'
 #' @autoglobal
 #' @keywords internal
-.plot_parameter_draws <- function(strata, family, pars = NULL,
+.plot_parameter_draws <- function(strata, delays, pars = NULL,
                                   true_values = NULL) {
   draws <- strata$data
+  draws$delay_name <- .delay_label(draws, delays)
   if (is.null(pars)) {
+    dpars <- unique(unlist(purrr::map(delays$family, "dpars")))
     quantile_cols <- grep("^q[0-9.]+$", names(draws), value = TRUE)
     pars <- intersect(
-      c(family$dpars, "mean", "sd", quantile_cols),
+      c(dpars, "mean", "sd", quantile_cols),
       names(draws)
     )
     if (length(pars) == 0) {
+      family_names <- purrr::map_chr(delays$family, "name")
       cli_abort(
-        "{.arg object} has none of the parameters of the {.val {family$name}}
-         family: {.val {family$dpars}}."
+        "{.arg object} has none of the parameters of the {.val {family_names}}
+         famil{?y/ies}: {.val {dpars}}."
       )
     }
   } else {
@@ -442,11 +482,13 @@ autoplot.epidist_delay_draws <- function(
     assert_names(names(true_values), subset.of = pars)
   }
   long <- tidyr::pivot_longer(
-    draws[c(strata$by, ".stratum", pars)],
+    draws[c(strata$by, ".stratum", "delay_name", pars)],
     cols = dplyr::all_of(pars),
     names_to = "parameter",
     values_to = "value"
   )
+  # A parameter that the family of a delay does not have is missing for it
+  long <- long[!(is.na(long$value) & !is.na(long$delay_name)), ]
   long$parameter <- factor(long$parameter, levels = pars)
 
   p <- ggplot2::ggplot(long, ggplot2::aes(x = .data$value))
@@ -482,7 +524,7 @@ autoplot.epidist_delay_draws <- function(
       )
   }
   p <- p +
-    ggplot2::facet_wrap(ggplot2::vars(.data$parameter), scales = "free") +
+    .delay_facets(delays, .data$parameter) +
     ggplot2::labs(x = NULL, y = "Posterior density") +
     theme_epidist()
   return(p)
@@ -496,7 +538,7 @@ autoplot.epidist_delay_draws <- function(
 #'
 #' @autoglobal
 #' @keywords internal
-.plot_delay_draws <- function(strata, family, ndraws = NULL,
+.plot_delay_draws <- function(strata, delays, ndraws = NULL,
                               probs = c(0.05, 0.95), max_delay = NULL) {
   assert_count(ndraws, positive = TRUE, null.ok = TRUE)
   assert_numeric(
@@ -509,42 +551,20 @@ autoplot.epidist_delay_draws <- function(
   )
   assert_number(max_delay, lower = 0, null.ok = TRUE)
   draws <- strata$data
-  .assert_dpars(draws, family$name, family$dpars)
-  dens <- .delay_density_grid(
-    family,
-    as.list(draws)[family$dpars],
-    max_delay = max_delay
-  )
-  draw_id <- draws[[".draw"]]
-  if (is.null(draw_id)) {
-    draw_id <- seq_len(nrow(draws))
-  }
-  keep_cols <- c(strata$by, ".stratum")
-  plot_data <- purrr::map(
-    split(seq_len(nrow(draws)), draws$.stratum),
-    function(rows) {
-      if (is.null(ndraws)) {
-        values <- dens$density[rows, , drop = FALSE]
-        out <- tibble::tibble(
-          delay = dens$delays,
-          density = apply(values, 2, stats::median),
-          lower = apply(values, 2, stats::quantile, probs[1], names = FALSE),
-          upper = apply(values, 2, stats::quantile, probs[2], names = FALSE)
-        )
-      } else {
-        rows <- rows[sample.int(length(rows), min(ndraws, length(rows)))]
-        values <- dens$density[rows, , drop = FALSE]
-        out <- tibble::tibble(
-          .draw = rep(draw_id[rows], times = ncol(values)),
-          # One line per row of the draws, as a draw is not unique to a row
-          .line = rep(rows, times = ncol(values)),
-          delay = rep(dens$delays, each = nrow(values)),
-          density = as.vector(values)
-        )
-      }
-      return(dplyr::bind_cols(
-        out,
-        draws[rep(rows[1], nrow(out)), keep_cols, drop = FALSE]
+  draws$delay_name <- .delay_label(draws, delays)
+  keep_cols <- c(strata$by, ".stratum", "delay_name")
+  plot_data <- purrr::map2(
+    delays$delay,
+    delays$family,
+    function(delay, family) {
+      rows <- .delay_rows(draws, delay)
+      return(.delay_density_data(
+        draws[rows, , drop = FALSE],
+        family,
+        keep_cols,
+        ndraws = ndraws,
+        probs = probs,
+        max_delay = max_delay
       ))
     }
   ) |>
@@ -602,10 +622,75 @@ autoplot.epidist_delay_draws <- function(
       ) +
       ggplot2::labs(colour = strata$legend)
   }
+  if (!anyNA(delays$delay)) {
+    p <- p + .delay_facets(delays)
+  }
   p <- p +
     ggplot2::labs(x = "Delay", y = "Density") +
     theme_epidist()
   return(p)
+}
+
+#' The density of one delay distribution over a grid, by stratum
+#'
+#' @inheritParams .plot_delay_draws
+#'
+#' @param draws A `tibble` of the draws of one delay, with a `.stratum`
+#'  column.
+#'
+#' @param family A list with the delay distribution `name` and its
+#'  distributional parameters `dpars`, as returned by `.delay_family()`.
+#'
+#' @param keep_cols The columns of `draws` to keep in the result.
+#'
+#' @returns A `tibble` with the `delay` and its `density` for each stratum,
+#'  as the posterior median with `lower` and `upper` quantiles, or for each
+#'  of `ndraws` draws, with a `.draw` and a `.line` column, when `ndraws` is
+#'  given.
+#'
+#' @keywords internal
+.delay_density_data <- function(draws, family, keep_cols, ndraws = NULL,
+                                probs = c(0.05, 0.95), max_delay = NULL) {
+  .assert_dpars(draws, family$name, family$dpars)
+  dens <- .delay_density_grid(
+    family,
+    as.list(draws)[family$dpars],
+    max_delay = max_delay
+  )
+  draw_id <- draws[[".draw"]]
+  if (is.null(draw_id)) {
+    draw_id <- seq_len(nrow(draws))
+  }
+  plot_data <- purrr::map(
+    split(seq_len(nrow(draws)), draws$.stratum, drop = TRUE),
+    function(rows) {
+      if (is.null(ndraws)) {
+        values <- dens$density[rows, , drop = FALSE]
+        out <- tibble::tibble(
+          delay = dens$delays,
+          density = apply(values, 2, stats::median),
+          lower = apply(values, 2, stats::quantile, probs[1], names = FALSE),
+          upper = apply(values, 2, stats::quantile, probs[2], names = FALSE)
+        )
+      } else {
+        rows <- rows[sample.int(length(rows), min(ndraws, length(rows)))]
+        values <- dens$density[rows, , drop = FALSE]
+        out <- tibble::tibble(
+          .draw = rep(draw_id[rows], times = ncol(values)),
+          # One line per row of the draws, as a draw is not unique to a row
+          .line = rep(rows, times = ncol(values)),
+          delay = rep(dens$delays, each = nrow(values)),
+          density = as.vector(values)
+        )
+      }
+      return(dplyr::bind_cols(
+        out,
+        draws[rep(rows[1], nrow(out)), keep_cols, drop = FALSE]
+      ))
+    }
+  ) |>
+    purrr::list_rbind()
+  return(plot_data)
 }
 
 #' Evaluate the density of the delay distribution at each draw

@@ -79,6 +79,7 @@ Other postprocess:
 \code{\link[=as_dist_spec.epidist_fit]{as_dist_spec.epidist_fit()}},
 \code{\link[=delay_summary_draws]{delay_summary_draws()}},
 \code{\link{epidist_delay_draws}},
+\code{\link[=epidist_delays]{epidist_delays()}},
 \code{\link[=epidist_draw_index]{epidist_draw_index()}},
 \code{\link[=epidist_strata]{epidist_strata()}}
 }

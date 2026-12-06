@@ -6,6 +6,12 @@
 - `add_summaries()` summarises the exponential family analytically rather than by simulation.
 - `theme_epidist()`, `epidist_palette()` and `scale_colour_epidist()` (or `scale_color_epidist()`) export the theme, palette and colour scale the package plots use, so packages extending `epidist` can draw plots in the same style.
 - `epidist_primary()` and `epidist_primary_stancode()` describe the supported primary event distributions, and `epidist_draw_index()` numbers posterior draws by chain and iteration as `delay_parameter_draws()` does, for packages that build their own models on `epidist`.
+- `epidist_delays()` is a new S3 generic that describes the delays a fit holds: each delay's name, its delay family and the distributional parameters of the fit that hold it.
+`delay_parameter_draws()`, `add_summaries()`, `delay_summary_draws()`, `epidist_strata()` and the `plot()` method for delay draws use it.
+A package that builds a model on `epidist` with a custom family, or with several delays in one model, gets these functions by writing one method.
+Draws of several delays carry a `delay` column, each delay is summarised with its own family, and plots draw a panel per delay.
+Fits also carry a class named after their model type, such as `epidist_marginal_fit`, for these methods to dispatch on.
+Closes #837 and fixes `delay_summary_draws()` for custom families such as those of `cfrnow` (epiforecasts/cfrnow#83).
 
 # epidist 1.0.0
 

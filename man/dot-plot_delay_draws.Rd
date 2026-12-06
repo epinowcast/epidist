@@ -6,7 +6,7 @@
 \usage{
 .plot_delay_draws(
   strata,
-  family,
+  delays,
   ndraws = NULL,
   probs = c(0.05, 0.95),
   max_delay = NULL
@@ -15,8 +15,7 @@
 \arguments{
 \item{strata}{A list as returned by \code{.draw_strata()}.}
 
-\item{family}{A list with the delay distribution \code{name} and its
-distributional parameters \code{dpars}, as returned by \code{.delay_family()}.}
+\item{delays}{A \code{tibble} of delays, as returned by \code{\link[=epidist_delays]{epidist_delays()}}.}
 }
 \value{
 A \code{ggplot} object.

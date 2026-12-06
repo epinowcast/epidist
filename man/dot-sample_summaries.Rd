@@ -12,8 +12,9 @@ returned by \code{\link[=delay_parameter_draws]{delay_parameter_draws()}}.}
 
 \item{family}{A model fit with \code{\link[=epidist]{epidist()}}, a \code{brms} family, an
 \code{epidist} family such as \code{\link[=gengamma]{gengamma()}}, or
-the name of one, giving the delay distribution. If \code{NULL}, the default,
-the family is taken from \code{data}, which \code{\link[=delay_parameter_draws]{delay_parameter_draws()}} records
+the name of one, giving the delay distribution. A fit gives the family of
+each of its delays, from \code{\link[=epidist_delays]{epidist_delays()}}. If \code{NULL}, the default,
+the delays are taken from \code{data}, which \code{\link[=delay_parameter_draws]{delay_parameter_draws()}} records
 on it. Some \code{dplyr} verbs drop that record, so pass the fit or the family
 if \code{data} has been through one of them.}
 

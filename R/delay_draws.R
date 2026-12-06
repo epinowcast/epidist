@@ -147,7 +147,7 @@ ungroup.epidist_delay_draws <- function(x, ...) {
   }
   return(.new_delay_draws(
     data,
-    attr(template, "epidist_family"),
+    attr(template, "epidist_delays"),
     attr(template, "epidist_vars")
   ))
 }

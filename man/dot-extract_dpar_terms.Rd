@@ -4,10 +4,14 @@
 \alias{.extract_dpar_terms}
 \title{Extract distributional parameter terms from a brms formula}
 \usage{
-.extract_dpar_terms(formula)
+.extract_dpar_terms(formula, dpars = NULL)
 }
 \arguments{
 \item{formula}{A \code{brms} formula object.}
+
+\item{dpars}{A character vector of the distributional parameters to take
+the terms of. If \code{NULL}, the default, every distributional parameter is
+used.}
 }
 \value{
 A character vector of unique terms.

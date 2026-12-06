@@ -4,13 +4,12 @@
 \alias{.plot_parameter_draws}
 \title{Plot the posterior density of each parameter}
 \usage{
-.plot_parameter_draws(strata, family, pars = NULL, true_values = NULL)
+.plot_parameter_draws(strata, delays, pars = NULL, true_values = NULL)
 }
 \arguments{
 \item{strata}{A list as returned by \code{.draw_strata()}.}
 
-\item{family}{A list with the delay distribution \code{name} and its
-distributional parameters \code{dpars}, as returned by \code{.delay_family()}.}
+\item{delays}{A \code{tibble} of delays, as returned by \code{\link[=epidist_delays]{epidist_delays()}}.}
 
 \item{pars}{A character vector of the columns to plot when
 \code{type = "parameters"}. If \code{NULL}, the default, the distributional

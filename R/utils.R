@@ -316,11 +316,20 @@
 #'
 #' @param formula A `brms` formula object.
 #'
+#' @param dpars A character vector of the distributional parameters to take
+#'  the terms of. If `NULL`, the default, every distributional parameter is
+#'  used.
+#'
 #' @returns A character vector of unique terms.
 #'
 #' @keywords internal
-.extract_dpar_terms <- function(formula) {
+.extract_dpar_terms <- function(formula, dpars = NULL) {
   formula_terms <- brms::brmsterms(formula)
+  if (!is.null(dpars)) {
+    formula_terms$dpars <- formula_terms$dpars[
+      intersect(names(formula_terms$dpars), dpars)
+    ]
+  }
   # Extract all terms from the right hand side of all dpars
   dpar_terms <- purrr::map(formula_terms$dpars, \(x) all.vars(x$allvars))
   dpar_terms <- unique(unlist(dpar_terms))

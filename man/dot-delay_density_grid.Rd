@@ -8,8 +8,8 @@
 }
 \arguments{
 \item{family}{A delay distribution family as returned by
-\code{\link[=.resolve_delay_family]{.resolve_delay_family()}}, a list with the family \code{name} and its
-distributional parameters \code{dpars}.}
+\code{.delay_family()}, a list with the family \code{name} and its distributional
+parameters \code{dpars}.}
 
 \item{dpars}{A named list of distributional parameter vectors.}
 

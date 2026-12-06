@@ -36,7 +36,9 @@
 #' @param ... Additional arguments passed to `fn` method.
 #'
 #' @family fit
-#' @returns A fitted model of class `epidist_fit`.
+#' @returns A fitted model of class `epidist_fit`. It also has a class named
+#'  after the model type, such as `epidist_marginal_fit`, for packages that
+#'  extend `epidist` to write methods for.
 #'
 #' @export
 #' @examples
@@ -95,6 +97,21 @@ epidist <- function(
     data = transformed_data,
     ...
   )
-  class(fit) <- c(class(fit), "epidist_fit")
+  class(fit) <- c(class(fit), .fit_class(data), "epidist_fit")
   return(fit)
+}
+
+#' The class of a fit named after its model type
+#'
+#' A fit of an `epidist_marginal_model` is an `epidist_marginal_fit`, for
+#' example. Packages that build models on `epidist` write methods for this
+#' class, such as for [epidist_delays()] or [plot_delays()].
+#'
+#' @inheritParams epidist
+#'
+#' @returns A string.
+#'
+#' @keywords internal
+.fit_class <- function(data) {
+  return(paste0(sub("_model$", "", class(data)[1]), "_fit"))
 }

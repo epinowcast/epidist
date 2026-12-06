@@ -57,7 +57,10 @@ when \code{type = "delay"}. If \code{NULL}, the default, the posterior median of
 
 \item{family}{A model fit with \code{\link[=epidist]{epidist()}}, a \code{brms} family, or
 the name of one, giving the delay distribution. If \code{NULL}, the default,
-the family recorded on \code{object} is used.}
+the delays recorded on \code{object} are used. Draws of several named delays,
+from a model with one \code{\link[=epidist_delays]{epidist_delays()}} row per delay, are drawn in a
+panel per delay. The plot data holds the delay in a \code{delay_name} column,
+so added layers can be drawn in the panel of their delay.}
 }
 \value{
 A \code{ggplot} object.
