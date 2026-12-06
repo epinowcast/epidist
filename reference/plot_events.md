@@ -62,6 +62,7 @@ can be faceted by it.
 ## See also
 
 Other plot:
+[`epidist_plot_style`](https://epidist.epinowcast.org/reference/epidist_plot_style.md),
 [`plot.epidist_delay_draws()`](https://epidist.epinowcast.org/reference/plot.epidist_delay_draws.md),
 [`plot_delays()`](https://epidist.epinowcast.org/reference/plot_delays.md),
 [`plot_delays.default()`](https://epidist.epinowcast.org/reference/plot_delays.default.md),

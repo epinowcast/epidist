@@ -107,10 +107,7 @@
 <url><loc>https://epidist.epinowcast.org/reference/dot-drop_epidist_class.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/reference/dot-drop_study.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/reference/dot-epidist_classes.html</loc></url>
-<url><loc>https://epidist.epinowcast.org/reference/dot-epidist_colour_scale.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/reference/dot-epidist_families.html</loc></url>
-<url><loc>https://epidist.epinowcast.org/reference/dot-epidist_palette.html</loc></url>
-<url><loc>https://epidist.epinowcast.org/reference/dot-epidist_plot_theme.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/reference/dot-epireview_column.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/reference/dot-epireview_default.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/reference/dot-epireview_family.html</loc></url>
@@ -404,6 +401,7 @@
 <url><loc>https://epidist.epinowcast.org/reference/epidist_newdata.epidist_meta_model.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/reference/epidist_newdata.epidist_naive_model.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/reference/epidist_newdata.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/reference/epidist_plot_style.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/reference/epidist_prior.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/reference/epidist_stancode.default.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/reference/epidist_stancode.epidist_naive_model.html</loc></url>

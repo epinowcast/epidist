@@ -145,6 +145,7 @@ for the draws, and
 to plot the data.
 
 Other plot:
+[`epidist_plot_style`](https://epidist.epinowcast.org/reference/epidist_plot_style.md),
 [`plot_delays()`](https://epidist.epinowcast.org/reference/plot_delays.md),
 [`plot_delays.default()`](https://epidist.epinowcast.org/reference/plot_delays.default.md),
 [`plot_delays.epidist_fit()`](https://epidist.epinowcast.org/reference/plot_delays.epidist_fit.md),

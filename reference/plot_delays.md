@@ -57,6 +57,7 @@ to plot the event windows the delays come from, and
 to plot a fitted delay distribution.
 
 Other plot:
+[`epidist_plot_style`](https://epidist.epinowcast.org/reference/epidist_plot_style.md),
 [`plot.epidist_delay_draws()`](https://epidist.epinowcast.org/reference/plot.epidist_delay_draws.md),
 [`plot_delays.default()`](https://epidist.epinowcast.org/reference/plot_delays.default.md),
 [`plot_delays.epidist_fit()`](https://epidist.epinowcast.org/reference/plot_delays.epidist_fit.md),

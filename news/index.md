@@ -11,6 +11,14 @@
 - [`add_summaries()`](https://epidist.epinowcast.org/reference/add_summaries.md)
   summarises the exponential family analytically rather than by
   simulation.
+- [`theme_epidist()`](https://epidist.epinowcast.org/reference/epidist_plot_style.md),
+  [`epidist_palette()`](https://epidist.epinowcast.org/reference/epidist_plot_style.md)
+  and
+  [`scale_colour_epidist()`](https://epidist.epinowcast.org/reference/epidist_plot_style.md)
+  (or
+  [`scale_color_epidist()`](https://epidist.epinowcast.org/reference/epidist_plot_style.md))
+  export the theme, palette and colour scale the package plots use, so
+  packages extending `epidist` can draw plots in the same style.
 
 ## epidist 1.0.0
 
