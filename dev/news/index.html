@@ -70,6 +70,10 @@
 <li>
 <code><a href="../reference/epidist_delay_family.html">epidist_delay_family()</a></code> returns the delay distribution behind a model’s family, or behind a family name such as <code>"lognormal"</code>. Packages with their own custom family can add a method for it, so that <code><a href="../reference/delay_summary_draws.html">delay_summary_draws()</a></code> and <code><a href="../reference/add_summaries.html">add_summaries()</a></code> work on their fits without a <code>family</code> argument (<a href="https://github.com/epinowcast/epidist/issues/837" class="external-link">#837</a>).</li>
 </ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<ul><li>The marginal, meta and latent models compile against <code>primarycensored</code> 1.6.0.1000 again, and the marginal and meta models compile with its C++ header on both backends through <code><a href="https://primarycensored.epinowcast.org/reference/pcd_stan_compile_args.html" class="external-link">primarycensored::pcd_stan_compile_args()</a></code>, which halves the time per gradient (<a href="https://github.com/epinowcast/epidist/issues/830" class="external-link">#830</a>). The Stan bodies are kept, so <code><a href="https://paulbuerkner.com/brms/reference/expose_functions.brmsfit.html" class="external-link">brms::expose_functions()</a></code> and <code>update(fit, recompile = TRUE)</code> still work, though a recompile with <code>rstan</code> does not use the header.</li>
+</ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="epidist-100">epidist 1.0.0<a class="anchor" aria-label="anchor" href="#epidist-100"></a></h2><p class="text-muted">CRAN release: 2026-10-13</p>

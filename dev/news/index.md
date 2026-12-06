@@ -37,6 +37,19 @@
   work on their fits without a `family` argument
   ([\#837](https://github.com/epinowcast/epidist/issues/837)).
 
+### Bug fixes
+
+- The marginal, meta and latent models compile against `primarycensored`
+  1.6.0.1000 again, and the marginal and meta models compile with its
+  C++ header on both backends through
+  [`primarycensored::pcd_stan_compile_args()`](https://primarycensored.epinowcast.org/reference/pcd_stan_compile_args.html),
+  which halves the time per gradient
+  ([\#830](https://github.com/epinowcast/epidist/issues/830)). The Stan
+  bodies are kept, so
+  [`brms::expose_functions()`](https://paulbuerkner.com/brms/reference/expose_functions.brmsfit.html)
+  and `update(fit, recompile = TRUE)` still work, though a recompile
+  with `rstan` does not use the header.
+
 ## epidist 1.0.0
 
 CRAN release: 2026-10-13

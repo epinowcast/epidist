@@ -170,7 +170,7 @@ fit <- epidist(
   chains = 2, cores = 2, refresh = ifelse(interactive(), 250, 0)
 )
 #> Compiling Stan program...
-#> Error in .fun(model_code = .x1): Boost not found; call install.packages('BH')
+#> Error in .fun(allow_undefined = .x1, model_code = .x2): Boost not found; call install.packages('BH')
 
 # The formula does not use study, so pass the model data
 epidist_meta_leave_one_out(fit, data = meta, refresh = 0)

@@ -220,7 +220,7 @@ The two fits share most of their data, so their draws are not differenced.</p>
 <span class="r-in"><span>  chains <span class="op">=</span> <span class="fl">2</span>, cores <span class="op">=</span> <span class="fl">2</span>, refresh <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/interactive.html" class="external-link">interactive</a></span><span class="op">(</span><span class="op">)</span>, <span class="fl">250</span>, <span class="fl">0</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Compiling Stan program...</span>
-<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in .fun(model_code = .x1):</span> Boost not found; call install.packages('BH')</span>
+<span class="r-err co"><span class="r-pr">#&gt;</span> <span class="error">Error in .fun(allow_undefined = .x1, model_code = .x2):</span> Boost not found; call install.packages('BH')</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># The formula does not use study, so pass the model data</span></span></span>
 <span class="r-in"><span><span class="fu">epidist_meta_leave_one_out</span><span class="op">(</span><span class="va">fit</span>, data <span class="op">=</span> <span class="va">meta</span>, refresh <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span></span>
