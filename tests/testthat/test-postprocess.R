@@ -701,10 +701,10 @@ test_that("epidist_draw_index matches the draws of delay_parameter_draws", {
   expect_s3_class(index, "tbl_df")
   expect_identical(nrow(index), as.integer(brms::ndraws(fit)))
   draws <- delay_parameter_draws(fit)
-  expect_identical(
-    unique(draws[, c(".chain", ".iteration", ".draw")]),
-    index
-  )
+  draws <- draws[!duplicated(draws$.draw), ]
+  expect_identical(draws$.chain, index$.chain)
+  expect_identical(draws$.iteration, index$.iteration)
+  expect_identical(draws$.draw, index$.draw)
   subset <- epidist_draw_index(fit, ndraws = 10)
   expect_identical(subset$.draw, 1:10)
   expect_true(all(is.na(subset$.chain)))

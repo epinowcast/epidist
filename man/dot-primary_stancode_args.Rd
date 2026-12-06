@@ -4,13 +4,16 @@
 \alias{.primary_stancode_args}
 \title{The primary event distribution arguments for Stan}
 \usage{
-.primary_stancode_args(spec, empty = "primary_params")
+.primary_stancode_args(spec, empty = "primary_params", index = NULL)
 }
 \arguments{
 \item{spec}{A registry entry, as returned by \code{\link[=.primary_spec]{.primary_spec()}}.}
 
 \item{empty}{The Stan expression to pass when the distribution takes no
 parameters.}
+
+\item{index}{The Stan index of each parameter, such as \code{"i"} to give
+\code{pgrowth[i]}, or \code{NULL}, the default, for none.}
 }
 \value{
 The distribution id and its parameters, as Stan code.
