@@ -234,7 +234,7 @@ test_that("every analytic family gives the same set of solutions", {
   for (name in c("lognormal", "gamma", "weibull", "gengamma")) {
     expect_named(
       .analytic_delay_summaries(name),
-      c("dpars", "mean", "sd", "quantile", "density"),
+      c("dpars", "dist", "natural", "mean", "sd", "quantile", "density"),
       info = name
     )
   }
