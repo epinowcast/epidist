@@ -19,6 +19,14 @@
   [`scale_color_epidist()`](https://epidist.epinowcast.org/reference/epidist_plot_style.md))
   export the theme, palette and colour scale the package plots use, so
   packages extending `epidist` can draw plots in the same style.
+- [`epidist_primary()`](https://epidist.epinowcast.org/reference/epidist_primary.md)
+  and
+  [`epidist_primary_stancode()`](https://epidist.epinowcast.org/reference/epidist_primary_stancode.md)
+  describe the supported primary event distributions, and
+  [`epidist_draw_index()`](https://epidist.epinowcast.org/reference/epidist_draw_index.md)
+  numbers posterior draws by chain and iteration as
+  [`delay_parameter_draws()`](https://epidist.epinowcast.org/reference/delay_parameter_draws.md)
+  does, for packages that build their own models on `epidist`.
 
 ## epidist 1.0.0
 

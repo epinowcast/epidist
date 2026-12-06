@@ -718,6 +718,9 @@ Functions for postprocessing model output
 
   Keep the `epidist_delay_draws` class through `dplyr` verbs
 
+- [`epidist_draw_index()`](https://epidist.epinowcast.org/reference/epidist_draw_index.md)
+  : Chain, iteration and draw of each posterior draw
+
 - [`epidist_strata()`](https://epidist.epinowcast.org/reference/epidist_strata.md)
   : Unique combinations of the predictors in a model
 
@@ -810,6 +813,15 @@ Functions related to specifying custom `brms` formula
 
 - [`epidist_formula_model(`*`<default>`*`)`](https://epidist.epinowcast.org/reference/epidist_formula_model.default.md)
   : Default method for defining a model specific formula
+
+### Primary event distributions
+
+Functions describing the supported primary event distributions
+
+- [`epidist_primary()`](https://epidist.epinowcast.org/reference/epidist_primary.md)
+  : Describe a primary event distribution
+- [`epidist_primary_stancode()`](https://epidist.epinowcast.org/reference/epidist_primary_stancode.md)
+  : Stan arguments of a primary event distribution
 
 ### Prior distributions
 

@@ -112,6 +112,7 @@ Other postprocess:
 [`as_dist_spec.epidist_fit()`](https://epidist.epinowcast.org/reference/as_dist_spec.epidist_fit.md),
 [`delay_parameter_draws()`](https://epidist.epinowcast.org/reference/delay_parameter_draws.md),
 [`delay_summary_draws()`](https://epidist.epinowcast.org/reference/delay_summary_draws.md),
+[`epidist_draw_index()`](https://epidist.epinowcast.org/reference/epidist_draw_index.md),
 [`epidist_strata()`](https://epidist.epinowcast.org/reference/epidist_strata.md)
 
 ## Examples

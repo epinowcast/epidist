@@ -5,7 +5,7 @@ The primary event distribution arguments for Stan
 ## Usage
 
 ``` r
-.primary_stancode_args(spec, empty = "primary_params")
+.primary_stancode_args(spec, empty = "primary_params", index = NULL)
 ```
 
 ## Arguments
@@ -18,6 +18,11 @@ The primary event distribution arguments for Stan
 - empty:
 
   The Stan expression to pass when the distribution takes no parameters.
+
+- index:
+
+  The Stan index of each parameter, such as `"i"` to give `pgrowth[i]`,
+  or `NULL`, the default, for none.
 
 ## Value
 
