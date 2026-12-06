@@ -31,5 +31,6 @@ Build the analytic delay summaries of a family
 
 ## Value
 
-A list with `dpars` and the functions `mean(d)`, `sd(d)`,
-`quantile(d, p)` and `density(d, x)` of the `brms` parameters `d`.
+A list with `dpars`, `dist`, `natural` and the functions `mean(d)`,
+`sd(d)`, `quantile(d, p)` and `density(d, x)` of the `brms` parameters
+`d`.

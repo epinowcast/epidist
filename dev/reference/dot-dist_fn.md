@@ -25,7 +25,7 @@ of the name.
 
 - type:
 
-  One of `"p"`, `"d"` or `"q"`.
+  One of `"p"`, `"d"`, `"q"` or `"r"`.
 
 ## Value
 

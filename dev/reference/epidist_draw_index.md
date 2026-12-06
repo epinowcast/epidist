@@ -40,6 +40,7 @@ Other postprocess:
 [`delay_summary_draws()`](https://epidist.epinowcast.org/dev/reference/delay_summary_draws.md),
 [`epidist_delay_draws`](https://epidist.epinowcast.org/dev/reference/epidist_delay_draws.md),
 [`epidist_delay_family()`](https://epidist.epinowcast.org/dev/reference/epidist_delay_family.md),
+[`epidist_family_dist()`](https://epidist.epinowcast.org/dev/reference/epidist_family_dist.md),
 [`epidist_strata()`](https://epidist.epinowcast.org/dev/reference/epidist_strata.md)
 
 ## Examples

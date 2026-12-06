@@ -36,6 +36,12 @@
   [`add_summaries()`](https://epidist.epinowcast.org/dev/reference/add_summaries.md)
   work on their fits without a `family` argument
   ([\#837](https://github.com/epinowcast/epidist/issues/837)).
+- [`epidist_family_dist()`](https://epidist.epinowcast.org/dev/reference/epidist_family_dist.md)
+  gives the R distribution, density, quantile and random generation
+  functions of a delay family, and maps its `brms` distributional
+  parameters to their arguments, so packages extending `epidist` need
+  not keep their own copies
+  ([\#832](https://github.com/epinowcast/epidist/issues/832)).
 
 ### Bug fixes
 

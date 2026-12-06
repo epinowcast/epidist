@@ -69,6 +69,8 @@
 <code><a href="../reference/epidist_primary.html">epidist_primary()</a></code> and <code><a href="../reference/epidist_primary_stancode.html">epidist_primary_stancode()</a></code> describe the supported primary event distributions, and <code><a href="../reference/epidist_draw_index.html">epidist_draw_index()</a></code> numbers posterior draws by chain and iteration as <code><a href="../reference/delay_parameter_draws.html">delay_parameter_draws()</a></code> does, for packages that build their own models on <code>epidist</code>.</li>
 <li>
 <code><a href="../reference/epidist_delay_family.html">epidist_delay_family()</a></code> returns the delay distribution behind a model’s family, or behind a family name such as <code>"lognormal"</code>. Packages with their own custom family can add a method for it, so that <code><a href="../reference/delay_summary_draws.html">delay_summary_draws()</a></code> and <code><a href="../reference/add_summaries.html">add_summaries()</a></code> work on their fits without a <code>family</code> argument (<a href="https://github.com/epinowcast/epidist/issues/837" class="external-link">#837</a>).</li>
+<li>
+<code><a href="../reference/epidist_family_dist.html">epidist_family_dist()</a></code> gives the R distribution, density, quantile and random generation functions of a delay family, and maps its <code>brms</code> distributional parameters to their arguments, so packages extending <code>epidist</code> need not keep their own copies (<a href="https://github.com/epinowcast/epidist/issues/832" class="external-link">#832</a>).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>

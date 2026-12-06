@@ -482,6 +482,9 @@ Functions for postprocessing model output
 - [`epidist_draw_index()`](https://epidist.epinowcast.org/dev/reference/epidist_draw_index.md)
   : Chain, iteration and draw of each posterior draw
 
+- [`epidist_family_dist()`](https://epidist.epinowcast.org/dev/reference/epidist_family_dist.md)
+  : The R distribution functions of a delay family
+
 - [`epidist_strata()`](https://epidist.epinowcast.org/dev/reference/epidist_strata.md)
   : Unique combinations of the predictors in a model
 
