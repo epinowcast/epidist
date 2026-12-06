@@ -8,9 +8,11 @@ message: 'To cite package "epidist" in publications use:'
 type: software
 license: MIT
 title: 'epidist: Estimate Epidemiological Delay Distributions with ''brms'''
-version: 1.0.0
+version: 1.0.0.1000
 doi: 10.5281/zenodo.14213017
 identifiers:
+- type: doi
+  value: 10.32614/CRAN.package.epidist
 - type: url
   value: https://github.com/epinowcast/epidist/
 abstract: Understanding and accurately estimating epidemiological delay distributions
@@ -53,6 +55,7 @@ preferred-citation:
     orcid: https://orcid.org/0000-0001-8057-8037
   year: '2026'
   doi: 10.5281/zenodo.14213017
+repository: https://CRAN.R-project.org/package=epidist
 repository-code: https://github.com/epinowcast/epidist
 url: https://epidist.epinowcast.org/
 contact:
