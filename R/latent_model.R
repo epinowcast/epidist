@@ -445,10 +445,7 @@ epidist_stancode.epidist_latent_model <- function(
       stanvar(
         block = "functions",
         scode = paste0(
-          primarycensored::pcd_load_stan_functions(
-            "primary_lpdf",
-            dependencies = TRUE
-          ),
+          .pcd_stan_functions("primary_lpdf"),
           "\n",
           .stan_chunk(file.path("latent_model", "primary.stan"))
         )

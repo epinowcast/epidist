@@ -560,3 +560,22 @@
   installed <- package_version(getNamespaceVersion("primarycensored"))
   return(if (installed >= "1.5.2") "primary_args" else "dprimary_args")
 }
+
+#' Load `primarycensored` Stan functions as Stan code
+#'
+#' Since version 1.6.0.1000, [primarycensored::pcd_load_stan_functions()]
+#' declares some functions for a C++ header by default (`cpp = TRUE`). The
+#' model then needs that header to compile. `cpp = FALSE` gives every
+#' function as Stan code, so the model compiles with either `brms` backend.
+#' Older versions have no `cpp` argument and always give Stan code.
+#'
+#' @param functions Names of the functions to load, with their dependencies.
+#' @return Stan code as a string.
+#' @keywords internal
+.pcd_stan_functions <- function(functions) {
+  load_args <- list(functions, dependencies = TRUE)
+  if ("cpp" %in% names(formals(primarycensored::pcd_load_stan_functions))) {
+    load_args$cpp <- FALSE
+  }
+  return(do.call(primarycensored::pcd_load_stan_functions, load_args))
+}
