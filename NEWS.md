@@ -11,8 +11,9 @@ Packages with their own custom family can add a method for it, so that `delay_su
 
 ## Bug fixes
 
+- `update()` on an `epidist` fit keeps the `primarycensored` C++ header when it recompiles with `rstan`, so the refit runs as fast as the original. `epidist_fit` is now the first class of a fit, so its methods come before those of `brmsfit`. See epinowcast/primarycensored#456.
 - The marginal, meta and latent models compile against `primarycensored` 1.6.0.1000 again, and the marginal and meta models compile with its C++ header on both backends through `primarycensored::pcd_stan_compile_args()`, which halves the time per gradient (#830).
-  The Stan bodies are kept, so `brms::expose_functions()` and `update(fit, recompile = TRUE)` still work, though a recompile with `rstan` does not use the header.
+  The Stan bodies are kept, so `brms::expose_functions()` and `update(fit, recompile = TRUE)` still work.
 
 # epidist 1.0.0
 
