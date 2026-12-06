@@ -403,3 +403,17 @@ test_that("the marginal model rejects an unsupported primary event", {
   expect_error(as_epidist_marginal_model(sim_obs, primary = "gaussian"))
   expect_error(new_epidist_marginal_model(sim_obs, primary = "gaussian"))
 })
+
+test_that("a lognormal family given by name puts sigma on the log scale", {
+  by_name <- as.character(epidist(
+    prep_marginal_obs,
+    family = "lognormal", fn = brms::make_stancode
+  ))
+  by_object <- as.character(epidist(
+    prep_marginal_obs,
+    family = brms::lognormal(), fn = brms::make_stancode
+  ))
+  expect_match(by_object, "sigma = exp(sigma)", fixed = TRUE)
+  expect_match(by_name, "sigma = exp(sigma)", fixed = TRUE)
+  expect_identical(by_name, by_object)
+})

@@ -211,3 +211,23 @@ test_that("epidist_family resolves a family without data", {
   expect_identical(family$dpars, c("mu", "sigma", "Q"))
   expect_false(is.null(family$param))
 })
+
+test_that("epidist_family keeps the default links for a name or stats family", { # nolint: line_length_linter.
+  forms <- list(
+    list("lognormal", brms::lognormal()),
+    list(brms::lognormal(), brms::lognormal()),
+    list("gamma", brms::brmsfamily("gamma")),
+    list(Gamma(link = "log"), brms::brmsfamily("gamma", link = "log")),
+    list("weibull", brms::weibull())
+  )
+  for (form in forms) {
+    out <- epidist_family(NULL, form[[1]])
+    expected <- epidist_family(NULL, form[[2]])
+    info <- expected$family
+    expect_identical(out$family, expected$family, info = info)
+    expect_identical(out$link, expected$link, info = info)
+    expect_identical(out$other_links, expected$other_links, info = info)
+    expect_identical(out$other_bounds, expected$other_bounds, info = info)
+  }
+  expect_identical(epidist_family(NULL, "lognormal")$other_links, "log")
+})
