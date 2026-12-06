@@ -90,6 +90,7 @@ S3method(print,epidist_multivariate)
 S3method(rbind,epidist_data)
 S3method(ungroup,epidist_data)
 S3method(ungroup,epidist_delay_draws)
+S3method(update,epidist_fit)
 S3method(vcov,epidist_multivariate)
 export(Gamma)
 export(add_delay_parameter_draws)
@@ -230,6 +231,7 @@ importFrom(stats,
   Gamma,
   as.formula,
   setNames,
+  update,
   vcov
 )
 importFrom(tibble,

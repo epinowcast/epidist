@@ -92,16 +92,11 @@ epidist <- function(
   if (is.null(backend)) {
     backend <- getOption("brms.backend", "rstan")
   }
-  compile_args <- primarycensored::pcd_stan_compile_args(
+  dots$stan_model_args <- .set_compile_args(
     vapply(epidist_stancode, function(x) x$scode, character(1)),
-    backend = backend
+    backend = backend,
+    stan_model_args = dots$stan_model_args
   )
-  dots$stan_model_args <- utils::modifyList(
-    compile_args$stan_model_args, as.list(dots$stan_model_args)
-  )
-  if (length(compile_args$env) > 0) {
-    do.call(Sys.setenv, as.list(compile_args$env))
-  }
   fit <- do.call(fn, c(
     list(
       formula = epidist_formula,
@@ -112,6 +107,78 @@ epidist <- function(
     ),
     dots
   ))
-  class(fit) <- c(class(fit), "epidist_fit")
+  # First, so that methods for `epidist_fit` come before those for `brmsfit`.
+  class(fit) <- c("epidist_fit", class(fit))
   return(fit)
+}
+
+#' Update a fitted `epidist` model
+#'
+#' @description
+#' Calls [brms::update.brmsfit()] with what the `primarycensored` C++ header
+#' needs to compile, as [epidist()] does, so a recompiled model keeps it on
+#' both backends.
+#'
+#' `brms` keeps the `stan_model_args` of a fit when it recompiles, but the
+#' `rstan` backend takes the header through the `PKG_CXXFLAGS` environment
+#' variable, which is set here while the model compiles.
+#'
+#' @param object A fitted model of class `epidist_fit`.
+#'
+#' @param ... Additional arguments passed to [brms::update.brmsfit()].
+#'
+#' @family fit
+#' @returns A fitted model of class `epidist_fit`.
+#'
+#' @importFrom stats update
+#' @export
+update.epidist_fit <- function(object, ...) {
+  compile_env <- .capture_compile_env()
+  on.exit(.restore_compile_env(compile_env), add = TRUE)
+  dots <- list(...)
+  backend <- dots$backend
+  if (is.null(backend)) {
+    backend <- object$backend
+  }
+  stan_model_args <- .set_compile_args(
+    object$model,
+    backend = backend,
+    stan_model_args = dots$stan_model_args
+  )
+  fit <- if (is.null(dots$stan_model_args)) {
+    NextMethod()
+  } else {
+    NextMethod(stan_model_args = stan_model_args)
+  }
+  class(fit) <- unique(c("epidist_fit", class(fit)))
+  return(fit)
+}
+
+#' Set up compiling a model with the `primarycensored` C++ header
+#'
+#' Sets the environment variables [primarycensored::pcd_stan_compile_args()]
+#' gives for `backend`. Capture them first with [.capture_compile_env()] and
+#' restore them after the model compiles.
+#'
+#' @param code Character vector of the model's Stan code.
+#'
+#' @param backend The `brms` backend that compiles the model.
+#'
+#' @param stan_model_args A list of `stan_model_args` given by the caller,
+#'  which take precedence.
+#'
+#' @returns The `stan_model_args` to pass to `brms`.
+#'
+#' @keywords internal
+.set_compile_args <- function(code, backend, stan_model_args = NULL) {
+  compile_args <- primarycensored::pcd_stan_compile_args(
+    code,
+    backend = backend
+  )
+  if (length(compile_args$env) > 0) {
+    do.call(Sys.setenv, as.list(compile_args$env))
+  }
+  return(utils::modifyList(
+    compile_args$stan_model_args, as.list(stan_model_args)
+  ))
 }

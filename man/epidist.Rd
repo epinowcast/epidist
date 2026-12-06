@@ -70,4 +70,8 @@ fit <- sierra_leone_ebola_data |>
 summary(fit)
 }
 }
+\seealso{
+Other fit:
+\code{\link[=update.epidist_fit]{update.epidist_fit()}}
+}
 \concept{fit}
