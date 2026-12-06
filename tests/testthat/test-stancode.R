@@ -238,3 +238,14 @@ test_that("the gengamma Stan distribution function stays finite deep in the lowe
   expect_true(all(is.finite(lcdf)))
   expect_equal(lcdf, expected, tolerance = 1e-8)
 })
+
+test_that("the marginal, meta and latent models define every Stan function they declare", { # nolint: line_length_linter.
+  # The Stan bodies are kept so the code compiles without the C++ header, as
+  # in `brms::expose_functions()` or a recompile.
+  for (data in list(prep_marginal_obs, prep_meta_obs, prep_obs)) {
+    code <- .flatten_stan(as.character(suppressMessages(
+      epidist(data, fn = brms::make_stancode)
+    )))
+    expect_no_match(code, "(real|vector|int|void) \\w+\\([^(){};]*\\);")
+  }
+})
