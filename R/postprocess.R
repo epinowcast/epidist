@@ -295,6 +295,7 @@ delay_summary_draws <- function(
 #'
 #' @keywords internal
 .dpar_draws <- function(object, newdata = NULL, ...) {
+  has_draw_ids <- !is.null(list(...)[["draw_ids"]])
   # An infinite relative observation time is how `epidist` says there is no
   # truncation, so the warning `brms` raises for it is expected noise here.
   # It is only muffled when every infinite value is an observation time, so
@@ -311,12 +312,12 @@ delay_summary_draws <- function(
   ndraws <- pp$ndraws
   n_obs <- pp$nobs
   out <- expand.grid(.draw = seq_len(ndraws), .row = seq_len(n_obs))
-  ids <- epidist_draw_index(object, ndraws = ndraws)
-  # Draws picked by `draw_ids` may be in any order, so their chain and
-  # iteration are unknown, as in `tidybayes`
-  if (!is.null(list(...)[["draw_ids"]])) {
-    ids$.chain <- NA_integer_
-    ids$.iteration <- NA_integer_
+  if (has_draw_ids) {
+    # Draws picked by `draw_ids` may be in any order, so they cannot be
+    # placed by position, as in `tidybayes`
+    ids <- .unplaced_draw_index(ndraws)
+  } else {
+    ids <- epidist_draw_index(object, ndraws = ndraws)
   }
   out[[".chain"]] <- ids$.chain[out$.draw]
   out[[".iteration"]] <- ids$.iteration[out$.draw]
@@ -343,6 +344,8 @@ delay_summary_draws <- function(
 #' `brms` stores draws ordered by chain, so the chain and iteration of a draw
 #' follow from its position. They are `NA` when `ndraws` differs from the
 #' number of stored draws, as a subset cannot be placed this way.
+#' It does not see the `draw_ids` that [delay_parameter_draws()] passes on,
+#' so that function gives `NA` for draws picked with `draw_ids` instead.
 #'
 #' @param object A `brmsfit` object.
 #'
@@ -387,14 +390,30 @@ epidist_draw_index <- function(object, ndraws = NULL) {
 #'
 #' @keywords internal
 .draw_index <- function(ndraws, nchains, niterations) {
-  draws <- seq_len(ndraws)
   if (nchains * niterations != ndraws) {
-    chain <- iteration <- rep(NA_integer_, ndraws)
-  } else {
-    chain <- as.integer((draws - 1) %/% niterations + 1)
-    iteration <- as.integer((draws - 1) %% niterations + 1)
+    return(.unplaced_draw_index(ndraws))
   }
-  return(tibble::tibble(.chain = chain, .iteration = iteration, .draw = draws))
+  draws <- seq_len(ndraws)
+  return(tibble::tibble(
+    .chain = as.integer((draws - 1) %/% niterations + 1),
+    .iteration = as.integer((draws - 1) %% niterations + 1),
+    .draw = draws
+  ))
+}
+
+#' Number draws that cannot be placed in their chain
+#'
+#' @inheritParams epidist_draw_index
+#'
+#' @returns As [epidist_draw_index()], with `NA` chain and iteration.
+#'
+#' @keywords internal
+.unplaced_draw_index <- function(ndraws) {
+  return(tibble::tibble(
+    .chain = rep(NA_integer_, ndraws),
+    .iteration = rep(NA_integer_, ndraws),
+    .draw = seq_len(ndraws)
+  ))
 }
 
 #' Unique combinations of the predictors in a model
@@ -808,7 +827,8 @@ add_summaries <- function(
 #' builds, so `latent_lognormal` gives `lognormal`.
 #'
 #' Packages that build their own models on `epidist` can add a class to their
-#' custom family and a method for it that returns `list(name, dpars)`. Then
+#' custom family and a method for it that returns
+#' `list(name = name, dpars = dpars)`. Then
 #' [delay_summary_draws()] and [add_summaries()] work on their fits without a
 #' `family` argument.
 #'
@@ -824,6 +844,7 @@ add_summaries <- function(
 #' @export
 #' @examples
 #' epidist_delay_family(brms::lognormal())
+#' epidist_delay_family("lognormal")
 epidist_delay_family <- function(family, ...) {
   UseMethod("epidist_delay_family")
 }
@@ -831,7 +852,8 @@ epidist_delay_family <- function(family, ...) {
 #' @rdname epidist_delay_family
 #' @export
 epidist_delay_family.default <- function(family, ...) {
-  if (!is.list(family)) {
+  # `stats` families carry no `dpars`, so they are validated too
+  if (!is.list(family) || inherits(family, "family") && is.null(family$dpars)) {
     family <- .validate_family(family)
   }
   name <- family$name

@@ -23,6 +23,8 @@ does, following \code{tidybayes}.
 \code{brms} stores draws ordered by chain, so the chain and iteration of a draw
 follow from its position. They are \code{NA} when \code{ndraws} differs from the
 number of stored draws, as a subset cannot be placed this way.
+It does not see the \code{draw_ids} that \code{\link[=delay_parameter_draws]{delay_parameter_draws()}} passes on,
+so that function gives \code{NA} for draws picked with \code{draw_ids} instead.
 }
 \examples{
 \dontrun{

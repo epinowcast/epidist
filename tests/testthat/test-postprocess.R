@@ -756,11 +756,46 @@ test_that("extension families can set their delay family with a method", {
   expect_equal(out$mean, exp(draws$mu + draws$sigma^2 / 2), tolerance = 1e-12)
 })
 
-test_that("epidist_delay_family accepts a family name", {
+test_that("epidist_delay_family accepts names, functions and stats families", {
   expect_identical(
     epidist_delay_family("lognormal"),
     list(name = "lognormal", dpars = c("mu", "sigma"))
   )
+  expect_identical(
+    epidist_delay_family(brms::lognormal),
+    epidist_delay_family("lognormal")
+  )
+  expect_identical(
+    epidist_delay_family(c("lognormal", "identity")),
+    epidist_delay_family("lognormal")
+  )
+  expect_identical(epidist_delay_family("gengamma")$name, "gengamma")
+  expect_identical(
+    epidist_delay_family(stats::Gamma(link = "log"))$dpars,
+    c("mu", "shape")
+  )
+  expect_error(epidist_delay_family(1), "invalid")
+})
+
+test_that(".dpar_draws numbers draws picked with draw_ids as NA", {
+  local_mocked_bindings(
+    prepare_predictions = function(...) {
+      return(list(ndraws = 2L, nobs = 1L, dpars = list(mu = NULL)))
+    },
+    get_dpar = function(...) matrix(c(1, 2), nrow = 2, ncol = 1),
+    .package = "brms"
+  )
+  local_mocked_bindings(
+    epidist_draw_index = function(object, ndraws) {
+      return(.draw_index(ndraws, nchains = 1, niterations = 2))
+    }
+  )
+  placed <- .dpar_draws(list())
+  expect_identical(placed$.chain, c(1L, 1L))
+  expect_identical(placed$.iteration, 1:2)
+  picked <- .dpar_draws(list(), draw_ids = 2:1)
+  expect_true(all(is.na(picked$.chain) & is.na(picked$.iteration)))
+  expect_identical(picked$.draw, 1:2)
 })
 
 test_that("epidist_draw_index numbers every draw of a fit by default", {

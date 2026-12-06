@@ -25,12 +25,14 @@ builds, so \code{latent_lognormal} gives \code{lognormal}.
 }
 \details{
 Packages that build their own models on \code{epidist} can add a class to their
-custom family and a method for it that returns \code{list(name, dpars)}. Then
+custom family and a method for it that returns
+\code{list(name = name, dpars = dpars)}. Then
 \code{\link[=delay_summary_draws]{delay_summary_draws()}} and \code{\link[=add_summaries]{add_summaries()}} work on their fits without a
 \code{family} argument.
 }
 \examples{
 epidist_delay_family(brms::lognormal())
+epidist_delay_family("lognormal")
 }
 \seealso{
 Other postprocess:
