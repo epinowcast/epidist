@@ -75,6 +75,7 @@ Other postprocess:
 \code{\link[=as_dist_spec.epidist_fit]{as_dist_spec.epidist_fit()}},
 \code{\link[=delay_parameter_draws]{delay_parameter_draws()}},
 \code{\link{epidist_delay_draws}},
+\code{\link[=epidist_delay_family]{epidist_delay_family()}},
 \code{\link[=epidist_draw_index]{epidist_draw_index()}},
 \code{\link[=epidist_strata]{epidist_strata()}}
 }
