@@ -269,6 +269,9 @@
 #' the distributional parameters of a `brms` family which are not the
 #' conditional mean `mu`.
 #'
+#' A family given as a name or a `stats` family records no link for these
+#' parameters, so the `brms` default link of each is used.
+#'
 #' @inheritParams epidist_family
 #'
 #' @returns The family with `other_links` and `other_bounds` elements added.
@@ -277,7 +280,11 @@
 .add_dpar_info <- function(family) {
   other_dpars <- setdiff(family$dpars, "mu")
   other_links <- unlist(lapply(other_dpars, function(dpar) {
-    return(family[[paste0("link_", dpar)]])
+    link <- family[[paste0("link_", dpar)]]
+    if (is.null(link) && !identical(family$family, "custom")) {
+      link <- brms::brmsfamily(family$family)[[paste0("link_", dpar)]]
+    }
+    return(link)
   }))
   other_bounds <- lapply(other_dpars, .dpar_bounds, family = family)
   family$other_links <- other_links

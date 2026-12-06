@@ -23,4 +23,8 @@ Includes additional information (link functions and parameter bound) about
 the distributional parameters of a \code{brms} family which are not the
 conditional mean \code{mu}.
 }
+\details{
+A family given as a name or a \code{stats} family records no link for these
+parameters, so the \code{brms} default link of each is used.
+}
 \keyword{internal}
