@@ -112,3 +112,33 @@ test_that(".primary_args names the arguments the density takes", {
   )
   expect_length(.primary_args(.primary_spec("uniform"), prep, i = 1), 0L)
 })
+
+test_that("epidist_primary returns the registry entry of a distribution", {
+  for (name in .primary_choices()) {
+    expect_identical(epidist_primary(name), .primary_spec(name), info = name)
+  }
+  expect_identical(epidist_primary("expgrowth")$dpars, "pgrowth")
+  expect_identical(epidist_primary("expgrowth")$links, "identity")
+  expect_identical(epidist_primary("expgrowth")$args, "r")
+})
+
+test_that("epidist_primary rejects a distribution that is not implemented", {
+  expect_error(epidist_primary("gaussian"))
+})
+
+test_that("epidist_primary_stancode gives the Stan arguments", {
+  expect_identical(epidist_primary_stancode("uniform"), "1, primary_params")
+  expect_identical(epidist_primary_stancode("expgrowth"), "2, {pgrowth}")
+  expect_identical(
+    epidist_primary_stancode("expgrowth", index = "i"),
+    "2, {pgrowth[i]}"
+  )
+  expect_identical(
+    epidist_primary_stancode("uniform", index = "i"),
+    "1, primary_params"
+  )
+  expect_identical(
+    epidist_primary_stancode("uniform", empty = "empty_params"),
+    "1, empty_params"
+  )
+})

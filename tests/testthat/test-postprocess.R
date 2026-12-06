@@ -677,3 +677,35 @@ test_that("delay draws do not warn about the infinite observation time", {
     )
   )
 })
+
+test_that(".draw_index numbers draws by chain and iteration", {
+  out <- .draw_index(ndraws = 6, nchains = 2, niterations = 3)
+  expect_named(out, c(".chain", ".iteration", ".draw"))
+  expect_identical(out$.chain, c(1L, 1L, 1L, 2L, 2L, 2L))
+  expect_identical(out$.iteration, c(1L, 2L, 3L, 1L, 2L, 3L))
+  expect_identical(out$.draw, 1:6)
+})
+
+test_that(".draw_index gives no chain or iteration for a subset of draws", {
+  out <- .draw_index(ndraws = 4, nchains = 2, niterations = 3)
+  expect_identical(out$.draw, 1:4)
+  expect_true(all(is.na(out$.chain)))
+  expect_true(all(is.na(out$.iteration)))
+})
+
+test_that("epidist_draw_index matches the draws of delay_parameter_draws", {
+  skip_on_cran()
+  skip_if_no_fits()
+
+  index <- epidist_draw_index(fit)
+  expect_s3_class(index, "tbl_df")
+  expect_identical(nrow(index), as.integer(brms::ndraws(fit)))
+  draws <- delay_parameter_draws(fit)
+  expect_identical(
+    unique(draws[, c(".chain", ".iteration", ".draw")]),
+    index
+  )
+  subset <- epidist_draw_index(fit, ndraws = 10)
+  expect_identical(subset$.draw, 1:10)
+  expect_true(all(is.na(subset$.chain)))
+})
