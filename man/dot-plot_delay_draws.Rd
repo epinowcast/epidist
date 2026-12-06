@@ -16,7 +16,7 @@
 \item{strata}{A list as returned by \code{.draw_strata()}.}
 
 \item{family}{A list with the delay distribution \code{name} and its
-distributional parameters \code{dpars}, as returned by \code{.delay_family()}.}
+distributional parameters \code{dpars}, as returned by \code{\link[=epidist_delay_family]{epidist_delay_family()}}.}
 }
 \value{
 A \code{ggplot} object.

@@ -16,12 +16,13 @@ A \code{tibble} with one row per draw and columns \code{.chain},
 \code{.iteration} and \code{.draw}.
 }
 \description{
-Numbers posterior draws as the post-processing functions of \code{epidist}, such
-as \code{\link[=delay_parameter_draws]{delay_parameter_draws()}}, do, following \code{tidybayes}.
+Numbers posterior draws by chain and iteration, as \code{\link[=delay_parameter_draws]{delay_parameter_draws()}}
+does, following \code{tidybayes}.
+}
+\details{
 \code{brms} stores draws ordered by chain, so the chain and iteration of a draw
-follow from its position.
-A subset of the draws cannot be placed this way, so both are \code{NA} then, as
-they are in \code{tidybayes}.
+follow from its position. They are \code{NA} when \code{ndraws} differs from the
+number of stored draws, as a subset cannot be placed this way.
 }
 \examples{
 \dontrun{

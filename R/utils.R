@@ -449,11 +449,11 @@
 #'
 #' @keywords internal
 .get_brms_fn <- function(prefix, family) {
-  constructor <- .epidist_families()[[.delay_family(family)$name]]
+  constructor <- .epidist_families()[[epidist_delay_family(family)$name]]
   if (!is.null(constructor)) {
     return(constructor()[[prefix]])
   }
-  return(.brms_family_fn(prefix, .delay_family(family)$name))
+  return(.brms_family_fn(prefix, epidist_delay_family(family)$name))
 }
 
 #' Add weights to a data frame

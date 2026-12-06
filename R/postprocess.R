@@ -85,7 +85,7 @@ delay_parameter_draws <- function(object, newdata = NULL, ...) {
   if (!is.null(object$formula)) {
     vars <- intersect(.extract_dpar_terms(object$formula), names(pred_data))
   }
-  return(.new_delay_draws(out, .delay_family(object$family), vars))
+  return(.new_delay_draws(out, epidist_delay_family(object$family), vars))
 }
 
 #' Class constructor for `epidist_delay_draws` objects
@@ -100,7 +100,7 @@ delay_parameter_draws <- function(object, newdata = NULL, ...) {
 #' @inheritParams add_summaries
 #'
 #' @param family A list with the delay distribution `name` and its
-#'  distributional parameters `dpars`, as returned by `.delay_family()`.
+#'  distributional parameters `dpars`, as returned by [epidist_delay_family()].
 #'
 #' @param vars A character vector of the columns of `data` that define the
 #'  strata, or `NULL` when there are none.
@@ -312,6 +312,12 @@ delay_summary_draws <- function(
   n_obs <- pp$nobs
   out <- expand.grid(.draw = seq_len(ndraws), .row = seq_len(n_obs))
   ids <- epidist_draw_index(object, ndraws = ndraws)
+  # Draws picked by `draw_ids` may be in any order, so their chain and
+  # iteration are unknown, as in `tidybayes`
+  if (!is.null(list(...)[["draw_ids"]])) {
+    ids$.chain <- NA_integer_
+    ids$.iteration <- NA_integer_
+  }
   out[[".chain"]] <- ids$.chain[out$.draw]
   out[[".iteration"]] <- ids$.iteration[out$.draw]
   out <- out[, c(".row", ".chain", ".iteration", ".draw")]
@@ -330,12 +336,13 @@ delay_summary_draws <- function(
 #' Chain, iteration and draw of each posterior draw
 #'
 #' @description
-#' Numbers posterior draws as the post-processing functions of `epidist`, such
-#' as [delay_parameter_draws()], do, following `tidybayes`.
+#' Numbers posterior draws by chain and iteration, as [delay_parameter_draws()]
+#' does, following `tidybayes`.
+#'
+#' @details
 #' `brms` stores draws ordered by chain, so the chain and iteration of a draw
-#' follow from its position.
-#' A subset of the draws cannot be placed this way, so both are `NA` then, as
-#' they are in `tidybayes`.
+#' follow from its position. They are `NA` when `ndraws` differs from the
+#' number of stored draws, as a subset cannot be placed this way.
 #'
 #' @param object A `brmsfit` object.
 #'
@@ -797,18 +804,16 @@ add_summaries <- function(
 
 #' The delay distribution family of a model's family
 #'
-#' The summaries, plots and simulations of delay draws need the delay
-#' distribution behind a model's family. The families `epidist` builds are
-#' `brms` custom families named after the model and the delay distribution,
-#' such as `latent_lognormal`, and the default method returns the delay
-#' distribution part of that name.
+#' The default method drops the model prefix of the custom families `epidist`
+#' builds, so `latent_lognormal` gives `lognormal`.
 #'
-#' Packages that build their own models on `epidist` with a custom family can
-#' add a class to that family and a method for it, so that
+#' Packages that build their own models on `epidist` can add a class to their
+#' custom family and a method for it that returns `list(name, dpars)`. Then
 #' [delay_summary_draws()] and [add_summaries()] work on their fits without a
 #' `family` argument.
 #'
-#' @param family A `brms` family.
+#' @param family A `brms` family, or anything [brms::brmsfamily()] accepts,
+#'  such as `"lognormal"`.
 #'
 #' @param ... Additional arguments passed to methods.
 #'
@@ -826,6 +831,9 @@ epidist_delay_family <- function(family, ...) {
 #' @rdname epidist_delay_family
 #' @export
 epidist_delay_family.default <- function(family, ...) {
+  if (!is.list(family)) {
+    family <- .validate_family(family)
+  }
   name <- family$name
   if (is.null(name)) {
     name <- family$family
@@ -835,17 +843,6 @@ epidist_delay_family.default <- function(family, ...) {
   # contains an underscore intact
   name <- sub("^(latent|marginal|meta)_", "", name)
   return(list(name = name, dpars = family$dpars))
-}
-
-#' The delay distribution family of a fitted model
-#'
-#' @inheritParams epidist_delay_family
-#'
-#' @returns The value of [epidist_delay_family()].
-#'
-#' @keywords internal
-.delay_family <- function(family) {
-  return(epidist_delay_family(family))
 }
 
 #' Resolve the delay distribution family of a `data.frame` of draws
@@ -861,7 +858,7 @@ epidist_delay_family.default <- function(family, ...) {
     family <- family$family
   }
   if (!is.null(family)) {
-    return(.delay_family(.validate_family(family)))
+    return(epidist_delay_family(.validate_family(family)))
   }
   recorded <- attr(data, "epidist_family")
   if (!is.null(recorded)) {

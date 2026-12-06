@@ -11,7 +11,8 @@ epidist_primary_stancode(primary, index = NULL, empty = "primary_params")
 \code{"expgrowth"}.}
 
 \item{index}{The Stan index of each parameter, such as \code{"i"} to give
-\code{pgrowth[i]}, or \code{NULL}, the default, for none.}
+\code{pgrowth[i]}, or \code{NULL}, the default, for none. Ignored when the
+distribution has no parameters, as for \code{"uniform"}.}
 
 \item{empty}{The Stan expression to pass when the distribution takes no
 parameters.}

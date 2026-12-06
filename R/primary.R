@@ -256,7 +256,8 @@ epidist_primary <- function(primary) {
 #' @inheritParams epidist_primary
 #'
 #' @param index The Stan index of each parameter, such as `"i"` to give
-#'  `pgrowth[i]`, or `NULL`, the default, for none.
+#'  `pgrowth[i]`, or `NULL`, the default, for none. Ignored when the
+#'  distribution has no parameters, as for `"uniform"`.
 #'
 #' @param empty The Stan expression to pass when the distribution takes no
 #'  parameters.
