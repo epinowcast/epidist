@@ -18,7 +18,8 @@ epidist_primary_stancode(primary, index = NULL, empty = "primary_params")
 - index:
 
   The Stan index of each parameter, such as `"i"` to give `pgrowth[i]`,
-  or `NULL`, the default, for none.
+  or `NULL`, the default, for none. Ignored when the distribution has no
+  parameters, as for `"uniform"`.
 
 - empty:
 

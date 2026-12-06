@@ -79,7 +79,8 @@ functions for a primary event distribution: its id, then its parameters.</p>
 
 <dt id="arg-index">index<a class="anchor" aria-label="anchor" href="#arg-index"></a></dt>
 <dd><p>The Stan index of each parameter, such as <code>"i"</code> to give
-<code>pgrowth[i]</code>, or <code>NULL</code>, the default, for none.</p></dd>
+<code>pgrowth[i]</code>, or <code>NULL</code>, the default, for none. Ignored when the
+distribution has no parameters, as for <code>"uniform"</code>.</p></dd>
 
 
 <dt id="arg-empty">empty<a class="anchor" aria-label="anchor" href="#arg-empty"></a></dt>

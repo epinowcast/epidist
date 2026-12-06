@@ -5,15 +5,9 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="The delay distribution family of a model's family — epidist_delay_family"><meta name="description" content="The summaries, plots and simulations of delay draws need the delay
-distribution behind a model's family. The families epidist builds are
-brms custom families named after the model and the delay distribution,
-such as latent_lognormal, and the default method returns the delay
-distribution part of that name."><meta property="og:description" content="The summaries, plots and simulations of delay draws need the delay
-distribution behind a model's family. The families epidist builds are
-brms custom families named after the model and the delay distribution,
-such as latent_lognormal, and the default method returns the delay
-distribution part of that name."><meta property="og:image" content="https://epidist.epinowcast.org/logo.png"><meta name="robots" content="noindex"></head><body>
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="The delay distribution family of a model's family — epidist_delay_family"><meta name="description" content="The default method drops the model prefix of the custom families epidist
+builds, so latent_lognormal gives lognormal."><meta property="og:description" content="The default method drops the model prefix of the custom families epidist
+builds, so latent_lognormal gives lognormal."><meta property="og:image" content="https://epidist.epinowcast.org/logo.png"><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -65,11 +59,8 @@ distribution part of that name."><meta property="og:image" content="https://epid
     </div>
 
     <div class="ref-description section level2">
-    <p>The summaries, plots and simulations of delay draws need the delay
-distribution behind a model's family. The families <code>epidist</code> builds are
-<code>brms</code> custom families named after the model and the delay distribution,
-such as <code>latent_lognormal</code>, and the default method returns the delay
-distribution part of that name.</p>
+    <p>The default method drops the model prefix of the custom families <code>epidist</code>
+builds, so <code>latent_lognormal</code> gives <code>lognormal</code>.</p>
     </div>
 
     <div class="section level2">
@@ -85,7 +76,8 @@ distribution part of that name.</p>
 
 
 <dl><dt id="arg-family">family<a class="anchor" aria-label="anchor" href="#arg-family"></a></dt>
-<dd><p>A <code>brms</code> family.</p></dd>
+<dd><p>A <code>brms</code> family, or anything <code><a href="https://paulbuerkner.com/brms/reference/brmsfamily.html" class="external-link">brms::brmsfamily()</a></code> accepts,
+such as <code>"lognormal"</code>.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
@@ -99,8 +91,8 @@ and its distributional parameters <code>dpars</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Packages that build their own models on <code>epidist</code> with a custom family can
-add a class to that family and a method for it, so that
+    <p>Packages that build their own models on <code>epidist</code> can add a class to their
+custom family and a method for it that returns <code>list(name, dpars)</code>. Then
 <code><a href="delay_summary_draws.html">delay_summary_draws()</a></code> and <code><a href="add_summaries.html">add_summaries()</a></code> work on their fits without a
 <code>family</code> argument.</p>
     </div>

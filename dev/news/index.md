@@ -28,8 +28,9 @@
   [`delay_parameter_draws()`](https://epidist.epinowcast.org/dev/reference/delay_parameter_draws.md)
   does, for packages that build their own models on `epidist`.
 - [`epidist_delay_family()`](https://epidist.epinowcast.org/dev/reference/epidist_delay_family.md)
-  returns the delay distribution behind a model’s family. Packages with
-  their own custom family can add a method for it, so that
+  returns the delay distribution behind a model’s family, or behind a
+  family name such as `"lognormal"`. Packages with their own custom
+  family can add a method for it, so that
   [`delay_summary_draws()`](https://epidist.epinowcast.org/dev/reference/delay_summary_draws.md)
   and
   [`add_summaries()`](https://epidist.epinowcast.org/dev/reference/add_summaries.md)

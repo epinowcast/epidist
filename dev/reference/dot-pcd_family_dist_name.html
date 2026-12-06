@@ -9,7 +9,7 @@
 primarycensored records no name for it and the name is given here. Falls
 back to the lower cased family name if primarycensored does not
 recognise it, so the caller can still report a name in a message.
-Uses .delay_family() rather than family$family directly, so this
+Uses epidist_delay_family() rather than family$family directly, so this
 resolves correctly whether family is a plain brms family, a custom
 family such as gengamma(), or a model family such as meta_lognormal
 wrapped by brms::custom_family(), which records its own name as
@@ -17,7 +17,7 @@ wrapped by brms::custom_family(), which records its own name as
 primarycensored records no name for it and the name is given here. Falls
 back to the lower cased family name if primarycensored does not
 recognise it, so the caller can still report a name in a message.
-Uses .delay_family() rather than family$family directly, so this
+Uses epidist_delay_family() rather than family$family directly, so this
 resolves correctly whether family is a plain brms family, a custom
 family such as gengamma(), or a model family such as meta_lognormal
 wrapped by brms::custom_family(), which records its own name as
@@ -77,7 +77,7 @@ wrapped by brms::custom_family(), which records its own name as
 <code>primarycensored</code> records no name for it and the name is given here. Falls
 back to the lower cased family name if <code>primarycensored</code> does not
 recognise it, so the caller can still report a name in a message.
-Uses <code><a href="dot-delay_family.html">.delay_family()</a></code> rather than <code>family$family</code> directly, so this
+Uses <code><a href="epidist_delay_family.html">epidist_delay_family()</a></code> rather than <code>family$family</code> directly, so this
 resolves correctly whether <code>family</code> is a plain <code>brms</code> family, a custom
 family such as <code><a href="gengamma.html">gengamma()</a></code>, or a model family such as <code>meta_lognormal</code>
 wrapped by <code><a href="https://paulbuerkner.com/brms/reference/custom_family.html" class="external-link">brms::custom_family()</a></code>, which records its own name as

@@ -1,12 +1,8 @@
 # Chain, iteration and draw of each posterior draw
 
-Numbers posterior draws as the post-processing functions of `epidist`,
-such as
-[`delay_parameter_draws()`](https://epidist.epinowcast.org/dev/reference/delay_parameter_draws.md),
-do, following `tidybayes`. `brms` stores draws ordered by chain, so the
-chain and iteration of a draw follow from its position. A subset of the
-draws cannot be placed this way, so both are `NA` then, as they are in
-`tidybayes`.
+Numbers posterior draws by chain and iteration, as
+[`delay_parameter_draws()`](https://epidist.epinowcast.org/dev/reference/delay_parameter_draws.md)
+does, following `tidybayes`.
 
 ## Usage
 
@@ -28,6 +24,12 @@ epidist_draw_index(object, ndraws = NULL)
 
 A `tibble` with one row per draw and columns `.chain`, `.iteration` and
 `.draw`.
+
+## Details
+
+`brms` stores draws ordered by chain, so the chain and iteration of a
+draw follow from its position. They are `NA` when `ndraws` differs from
+the number of stored draws, as a subset cannot be placed this way.
 
 ## See also
 

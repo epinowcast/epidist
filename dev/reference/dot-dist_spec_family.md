@@ -16,7 +16,7 @@ constructor.
 - name:
 
   The name of a delay distribution family, as returned by
-  [`.delay_family()`](https://epidist.epinowcast.org/dev/reference/dot-delay_family.md).
+  [`epidist_delay_family()`](https://epidist.epinowcast.org/dev/reference/epidist_delay_family.md).
 
 ## Value
 

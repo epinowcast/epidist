@@ -22,7 +22,8 @@ The primary event distribution arguments for Stan
 - index:
 
   The Stan index of each parameter, such as `"i"` to give `pgrowth[i]`,
-  or `NULL`, the default, for none.
+  or `NULL`, the default, for none. Ignored when the distribution has no
+  parameters, as for `"uniform"`.
 
 ## Value
 

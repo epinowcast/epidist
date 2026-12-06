@@ -1,10 +1,7 @@
 # The delay distribution family of a model's family
 
-The summaries, plots and simulations of delay draws need the delay
-distribution behind a model's family. The families `epidist` builds are
-`brms` custom families named after the model and the delay distribution,
-such as `latent_lognormal`, and the default method returns the delay
-distribution part of that name.
+The default method drops the model prefix of the custom families
+`epidist` builds, so `latent_lognormal` gives `lognormal`.
 
 ## Usage
 
@@ -19,7 +16,9 @@ epidist_delay_family(family, ...)
 
 - family:
 
-  A `brms` family.
+  A `brms` family, or anything
+  [`brms::brmsfamily()`](https://paulbuerkner.com/brms/reference/brmsfamily.html)
+  accepts, such as `"lognormal"`.
 
 - ...:
 
@@ -32,8 +31,9 @@ its distributional parameters `dpars`.
 
 ## Details
 
-Packages that build their own models on `epidist` with a custom family
-can add a class to that family and a method for it, so that
+Packages that build their own models on `epidist` can add a class to
+their custom family and a method for it that returns
+`list(name, dpars)`. Then
 [`delay_summary_draws()`](https://epidist.epinowcast.org/dev/reference/delay_summary_draws.md)
 and
 [`add_summaries()`](https://epidist.epinowcast.org/dev/reference/add_summaries.md)
