@@ -11,7 +11,9 @@ A named character vector of the current values, \code{NA} where unset.
 }
 \description{
 The \code{rstan} backend compiles through \code{inline::cxxfunction()}, which sets
-\code{PKG_CPPFLAGS} and \code{PKG_LIBS} and never restores them. The leaked flags make
+\code{PKG_CPPFLAGS} and \code{PKG_LIBS} and never restores them. \code{PKG_CXXFLAGS} is
+captured too, as \code{\link[=epidist]{epidist()}} sets it to pass \code{rstan} the \code{primarycensored}
+C++ header. The leaked flags make
 the next \code{pkgbuild::has_build_tools()} check fail, which prints a spurious
 compiler error before the model compiles and fits successfully. Restore them
 with \code{\link[=.restore_compile_env]{.restore_compile_env()}} after a fit.

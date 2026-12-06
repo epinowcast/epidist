@@ -87,14 +87,31 @@ epidist <- function(
     family = epidist_family,
     formula = epidist_formula
   )
-  fit <- fn(
-    formula = epidist_formula,
-    family = epidist_family,
-    prior = epidist_prior,
-    stanvars = epidist_stancode,
-    data = transformed_data,
-    ...
+  dots <- list(...)
+  backend <- dots$backend
+  if (is.null(backend)) {
+    backend <- getOption("brms.backend", "rstan")
+  }
+  compile_args <- primarycensored::pcd_stan_compile_args(
+    vapply(epidist_stancode, function(x) x$scode, character(1)),
+    backend = backend
   )
+  dots$stan_model_args <- utils::modifyList(
+    compile_args$stan_model_args, as.list(dots$stan_model_args)
+  )
+  if (length(compile_args$env) > 0) {
+    do.call(Sys.setenv, as.list(compile_args$env))
+  }
+  fit <- do.call(fn, c(
+    list(
+      formula = epidist_formula,
+      family = epidist_family,
+      prior = epidist_prior,
+      stanvars = epidist_stancode,
+      data = transformed_data
+    ),
+    dots
+  ))
   class(fit) <- c(class(fit), "epidist_fit")
   return(fit)
 }

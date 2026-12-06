@@ -9,6 +9,11 @@
 - `epidist_delay_family()` returns the delay distribution behind a model's family, or behind a family name such as `"lognormal"`.
 Packages with their own custom family can add a method for it, so that `delay_summary_draws()` and `add_summaries()` work on their fits without a `family` argument (#837).
 
+## Bug fixes
+
+- The marginal, meta and latent models compile against `primarycensored` 1.6.0.1000 again, and the marginal and meta models compile with its C++ header on both backends through `primarycensored::pcd_stan_compile_args()`, which halves the time per gradient (#830).
+  The Stan bodies are kept, so `brms::expose_functions()` and `update(fit, recompile = TRUE)` still work, though a recompile with `rstan` does not use the header.
+
 # epidist 1.0.0
 
 This is the first release of `epidist` on CRAN.
