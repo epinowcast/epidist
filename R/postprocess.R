@@ -311,9 +311,9 @@ delay_summary_draws <- function(
   ndraws <- pp$ndraws
   n_obs <- pp$nobs
   out <- expand.grid(.draw = seq_len(ndraws), .row = seq_len(n_obs))
-  ids <- .draw_chain_iteration(object, pp)
-  out[[".chain"]] <- ids$chain[out$.draw]
-  out[[".iteration"]] <- ids$iteration[out$.draw]
+  ids <- epidist_draw_index(object, ndraws = ndraws)
+  out[[".chain"]] <- ids$.chain[out$.draw]
+  out[[".iteration"]] <- ids$.iteration[out$.draw]
   out <- out[, c(".row", ".chain", ".iteration", ".draw")]
   # `mu` is a parameter of every `brms` family so it always comes first
   dpars <- c("mu", setdiff(names(pp$dpars), "mu"))
@@ -327,37 +327,67 @@ delay_summary_draws <- function(
   return(tibble::as_tibble(out))
 }
 
-#' Chain and iteration index of each posterior draw
+#' Chain, iteration and draw of each posterior draw
 #'
+#' @description
+#' Numbers posterior draws as the post-processing functions of `epidist`, such
+#' as [delay_parameter_draws()], do, following `tidybayes`.
 #' `brms` stores draws ordered by chain, so the chain and iteration of a draw
-#' follow from its position. A subset of draws cannot be placed this way, so
-#' both are `NA` in that case, as they are in `tidybayes`.
+#' follow from its position.
+#' A subset of the draws cannot be placed this way, so both are `NA` then, as
+#' they are in `tidybayes`.
 #'
-#' @inheritParams delay_parameter_draws
+#' @param object A `brmsfit` object.
 #'
-#' @param pp A `brmsprep` object from [brms::prepare_predictions()].
+#' @param ndraws The number of draws, or `NULL`, the default, for all of them.
 #'
-#' @returns A list with `chain` and `iteration` elements.
+#' @returns A `tibble` with one row per draw and columns `.chain`,
+#'  `.iteration` and `.draw`.
+#'
+#' @family postprocess
+#' @export
+#' @examples
+#' \dontrun{
+#' fit <- sierra_leone_ebola_data |>
+#'   as_epidist_linelist_data(
+#'     pdate_lwr = "date_of_symptom_onset",
+#'     sdate_lwr = "date_of_sample_tested"
+#'   ) |>
+#'   as_epidist_naive_model() |>
+#'   epidist(chains = 2, cores = 2)
+#' epidist_draw_index(fit)
+#' }
+epidist_draw_index <- function(object, ndraws = NULL) {
+  if (is.null(ndraws)) {
+    ndraws <- brms::ndraws(object)
+  }
+  return(.draw_index(
+    ndraws,
+    nchains = brms::nchains(object),
+    niterations = brms::niterations(object)
+  ))
+}
+
+#' Number draws by chain and iteration
+#'
+#' @inheritParams epidist_draw_index
+#'
+#' @param nchains The number of chains of the fit.
+#'
+#' @param niterations The number of post-warmup iterations per chain.
+#'
+#' @returns See [epidist_draw_index()].
 #'
 #' @keywords internal
-.draw_chain_iteration <- function(object, pp) {
-  na <- list(
-    chain = rep(NA_integer_, pp$ndraws),
-    iteration = rep(NA_integer_, pp$ndraws)
-  )
-  if (!is.null(pp$draw_ids)) {
-    return(na)
+.draw_index <- function(ndraws, nchains, niterations) {
+  draws <- seq_len(ndraws)
+  if (nchains * niterations != ndraws) {
+    chain <- iteration <- rep(NA_integer_, ndraws)
+  } else {
+    chain <- as.integer((draws - 1) %/% niterations + 1)
+    iteration <- as.integer((draws - 1) %% niterations + 1)
   }
-  nchains <- brms::nchains(object)
-  niterations <- brms::niterations(object)
-  if (nchains * niterations != pp$ndraws) {
-    return(na)
-  }
-  draws <- seq_len(pp$ndraws)
-  return(list(
-    chain = as.integer((draws - 1) %/% niterations + 1),
-    iteration = as.integer((draws - 1) %% niterations + 1)
-  ))
+  return(tibble::tibble(.chain = chain, .iteration = iteration, .draw = draws))
 }
 
 #' Unique combinations of the predictors in a model

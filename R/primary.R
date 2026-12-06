@@ -201,17 +201,77 @@
 #'
 #' @param spec A registry entry, as returned by [.primary_spec()].
 #'
-#' @param empty The Stan expression to pass when the distribution takes no
-#'  parameters.
+#' @inheritParams epidist_primary_stancode
 #'
 #' @returns The distribution id and its parameters, as Stan code.
 #'
 #' @keywords internal
-.primary_stancode_args <- function(spec, empty = "primary_params") {
-  params <- if (length(spec$dpars) == 0) {
-    empty
-  } else {
-    paste0("{", toString(spec$dpars), "}")
+.primary_stancode_args <- function(spec, empty = "primary_params",
+                                   index = NULL) {
+  dpars <- spec$dpars
+  if (length(dpars) == 0) {
+    return(paste0(spec$id, ", ", empty))
   }
-  return(paste0(spec$id, ", ", params))
+  if (!is.null(index)) {
+    dpars <- paste0(dpars, "[", index, "]")
+  }
+  return(paste0(spec$id, ", {", toString(dpars), "}"))
+}
+
+#' Describe a primary event distribution
+#'
+#' @description
+#' Returns what `epidist` uses to model a primary event distribution, as set
+#' by the `primary` argument of the model constructors such as
+#' [as_epidist_marginal_model()].
+#' Packages that build their own models on `epidist` can use this to support
+#' the same primary event distributions without coding them again.
+#'
+#' @param primary The primary event distribution, one of `"uniform"` or
+#'  `"expgrowth"`.
+#'
+#' @returns A named list with elements:
+#'  - `id`: the `primarycensored` id of the distribution in Stan.
+#'  - `dpars`: the distributional parameters it adds to a family, such as
+#'    `"pgrowth"`.
+#'  - `links` and `bounds`: the link and bounds of each of `dpars`.
+#'  - `ddist` and `rdist`: the R density and sampler, for
+#'    [primarycensored::dpcens()] and [primarycensored::rpcens()].
+#'  - `args`: the arguments of `ddist` and `rdist` that `dpars` supply.
+#'
+#' @family primary
+#' @export
+#' @examples
+#' epidist_primary("expgrowth")
+epidist_primary <- function(primary) {
+  return(.primary_spec(primary))
+}
+
+#' Stan arguments of a primary event distribution
+#'
+#' @description
+#' Returns the Stan code `epidist` passes to the `primarycensored` Stan
+#' functions for a primary event distribution: its id, then its parameters.
+#'
+#' @inheritParams epidist_primary
+#'
+#' @param index The Stan index of each parameter, such as `"i"` to give
+#'  `pgrowth[i]`, or `NULL`, the default, for none.
+#'
+#' @param empty The Stan expression to pass when the distribution takes no
+#'  parameters.
+#'
+#' @returns A string of Stan code.
+#'
+#' @family primary
+#' @export
+#' @examples
+#' epidist_primary_stancode("uniform")
+#' epidist_primary_stancode("expgrowth", index = "i")
+epidist_primary_stancode <- function(primary, index = NULL,
+                                     empty = "primary_params") {
+  return(.primary_stancode_args(
+    .primary_spec(primary),
+    empty = empty, index = index
+  ))
 }

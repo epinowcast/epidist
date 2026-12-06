@@ -108,6 +108,10 @@ reference:
   desc: Functions related to specifying custom `brms` formula
   contents:
   - has_concept("formula")
+- subtitle: Primary event distributions
+  desc: Functions describing the supported primary event distributions
+  contents:
+  - has_concept("primary")
 - subtitle: Prior distributions
   desc: Functions for specifying prior distributions
   contents:
