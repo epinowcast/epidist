@@ -120,7 +120,7 @@ test_that(".add_dpar_info works as expected for the lognormal and gamma families
   expect_identical(lognormal_extra$other_links, "log")
   expect_identical(lognormal_extra$other_bounds, list(list(lb = "0", ub = "")))
   gamma_extra <- .add_dpar_info(.validate_family(Gamma()))
-  expect_null(gamma_extra$other_links)
+  expect_identical(gamma_extra$other_links, "log")
   expect_identical(gamma_extra$other_bounds, list(list(lb = "0", ub = "")))
 })
 
