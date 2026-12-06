@@ -514,7 +514,9 @@
 #' Capture the environment variables `rstan` leaks when compiling a model
 #'
 #' The `rstan` backend compiles through `inline::cxxfunction()`, which sets
-#' `PKG_CPPFLAGS` and `PKG_LIBS` and never restores them. The leaked flags make
+#' `PKG_CPPFLAGS` and `PKG_LIBS` and never restores them. `PKG_CXXFLAGS` is
+#' captured too, as [epidist()] sets it to pass `rstan` the `primarycensored`
+#' C++ header. The leaked flags make
 #' the next `pkgbuild::has_build_tools()` check fail, which prints a spurious
 #' compiler error before the model compiles and fits successfully. Restore them
 #' with [.restore_compile_env()] after a fit.
@@ -523,7 +525,10 @@
 #'
 #' @keywords internal
 .capture_compile_env <- function() {
-  return(Sys.getenv(c("PKG_CPPFLAGS", "PKG_LIBS"), names = TRUE, unset = NA))
+  return(Sys.getenv(
+    c("PKG_CPPFLAGS", "PKG_LIBS", "PKG_CXXFLAGS"),
+    names = TRUE, unset = NA
+  ))
 }
 
 #' Restore environment variables captured by [.capture_compile_env()]

@@ -374,7 +374,8 @@ epidist_stancode.epidist_marginal_model <- function(
         "dist_lcdf",
         "primary_lpdf"
       ),
-      dependencies = TRUE
+      dependencies = TRUE,
+      cpp = FALSE
     )
   )
 

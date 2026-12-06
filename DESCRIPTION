@@ -45,7 +45,7 @@ Imports:
     cli,
     dplyr,
     lubridate,
-    primarycensored (>= 1.6.0),
+    primarycensored (>= 1.6.0.1000),
     purrr,
     rstan (>= 2.26.0),
     stats,
@@ -73,6 +73,8 @@ Suggests:
     testthat (>= 3.0.0),
     tidybayes,
     withr
+Remotes:
+    epinowcast/primarycensored
 Config/Needs/website:
     r-lib/pkgdown,
     epinowcast/enwtheme

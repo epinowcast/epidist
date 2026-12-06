@@ -1362,7 +1362,8 @@ epidist_stancode.epidist_meta_model <- function(
         "dist_lcdf",
         "primary_lpdf"
       ),
-      dependencies = TRUE
+      dependencies = TRUE,
+      cpp = FALSE
     )
   )
 
