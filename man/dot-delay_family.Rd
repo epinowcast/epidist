@@ -10,13 +10,9 @@
 \item{family}{A \code{brms} family.}
 }
 \value{
-A list with the delay distribution \code{name} and its distributional
-parameters \code{dpars}.
+The value of \code{\link[=epidist_delay_family]{epidist_delay_family()}}.
 }
 \description{
-The families \code{epidist} builds are \code{brms} custom families named after the
-model and the delay distribution, such as \code{latent_lognormal}. This returns
-the delay distribution part, which is what the summaries and the simulation
-need.
+The delay distribution family of a fitted model
 }
 \keyword{internal}

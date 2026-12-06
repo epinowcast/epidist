@@ -6,6 +6,8 @@
 - `add_summaries()` summarises the exponential family analytically rather than by simulation.
 - `theme_epidist()`, `epidist_palette()` and `scale_colour_epidist()` (or `scale_color_epidist()`) export the theme, palette and colour scale the package plots use, so packages extending `epidist` can draw plots in the same style.
 - `epidist_primary()` and `epidist_primary_stancode()` describe the supported primary event distributions, and `epidist_draw_index()` numbers posterior draws by chain and iteration as `delay_parameter_draws()` does, for packages that build their own models on `epidist`.
+- `epidist_delay_family()` returns the delay distribution behind a model's family.
+Packages with their own custom family can add a method for it, so that `delay_summary_draws()` and `add_summaries()` work on their fits without a `family` argument (#837).
 
 # epidist 1.0.0
 
