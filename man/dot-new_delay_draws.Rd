@@ -11,7 +11,7 @@
 returned by \code{\link[=delay_parameter_draws]{delay_parameter_draws()}}.}
 
 \item{family}{A list with the delay distribution \code{name} and its
-distributional parameters \code{dpars}, as returned by \code{.delay_family()}.}
+distributional parameters \code{dpars}, as returned by \code{\link[=epidist_delay_family]{epidist_delay_family()}}.}
 
 \item{vars}{A character vector of the columns of \code{data} that define the
 strata, or \code{NULL} when there are none.}

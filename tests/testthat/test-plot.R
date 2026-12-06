@@ -106,7 +106,7 @@ fake_delay_draws <- function(n = 100, strata = FALSE) {
     vars <- "sex"
   }
   draws <- dplyr::group_by(draws, dplyr::across(dplyr::all_of(c(vars, ".row"))))
-  return(.new_delay_draws(draws, .delay_family(brms::lognormal()), vars))
+  return(.new_delay_draws(draws, epidist_delay_family(brms::lognormal()), vars))
 }
 
 test_that("plot.epidist_delay_draws plots the parameter posteriors", {
@@ -203,7 +203,7 @@ test_that("plot.epidist_delay_draws plots the delay distribution of a gengamma",
     Q = exp(rnorm(n, log(0.9), 0.05))
   )
   draws <- dplyr::group_by(draws, .row)
-  draws <- .new_delay_draws(draws, .delay_family(gengamma()), NULL)
+  draws <- .new_delay_draws(draws, epidist_delay_family(gengamma()), NULL)
   p <- plot(draws, type = "delay")
   expect_s3_class(p, "ggplot")
   expect_no_error(ggplot2::ggplot_build(p))
@@ -258,7 +258,7 @@ test_that("plot.epidist_delay_draws simulates for a family with no density", {
   withr::local_seed(1)
   draws <- .new_delay_draws(
     data.frame(mu = rnorm(20, 5, 0.1)),
-    .delay_family(brms::brmsfamily("exponential"))
+    epidist_delay_family(brms::brmsfamily("exponential"))
   )
   p <- plot(draws, type = "delay")
   expect_s3_class(p, "ggplot")
@@ -342,7 +342,7 @@ test_that("plot.epidist_delay_draws uses the gamma and Weibull densities", {
   draws <- data.frame(mu = rep(6, 5), shape = rep(2, 5))
   gamma_draws <- .new_delay_draws(
     draws,
-    .delay_family(brms::brmsfamily("gamma"))
+    epidist_delay_family(brms::brmsfamily("gamma"))
   )
   p <- plot(gamma_draws, type = "delay")
   expect_s3_class(p, "ggplot")
@@ -356,7 +356,9 @@ test_that("plot.epidist_delay_draws uses the gamma and Weibull densities", {
     stats::qgamma(0.99, shape = 2, rate = 2 / 6),
     tolerance = 1e-8
   )
-  weibull_draws <- .new_delay_draws(draws, .delay_family(brms::weibull()))
+  weibull_draws <- .new_delay_draws(
+    draws, epidist_delay_family(brms::weibull())
+  )
   p <- plot(weibull_draws, type = "delay")
   expect_s3_class(p, "ggplot")
   scale <- 6 / gamma(1 + 1 / 2)
@@ -375,7 +377,7 @@ test_that("plot.epidist_delay_draws errors when no parameter can be plotted", {
   skip_if_not_installed("ggplot2")
   draws <- .new_delay_draws(
     data.frame(.draw = 1:10, x = rnorm(10)),
-    .delay_family(brms::lognormal())
+    epidist_delay_family(brms::lognormal())
   )
   expect_error(plot(draws), "none of the parameters")
   expect_error(plot(draws), "lognormal")

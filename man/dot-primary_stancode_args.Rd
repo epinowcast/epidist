@@ -13,7 +13,8 @@
 parameters.}
 
 \item{index}{The Stan index of each parameter, such as \code{"i"} to give
-\code{pgrowth[i]}, or \code{NULL}, the default, for none.}
+\code{pgrowth[i]}, or \code{NULL}, the default, for none. Ignored when the
+distribution has no parameters, as for \code{"uniform"}.}
 }
 \value{
 The distribution id and its parameters, as Stan code.

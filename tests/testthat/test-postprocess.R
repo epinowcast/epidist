@@ -125,7 +125,9 @@ test_that("add_summaries returns an epidist_delay_draws object", {
   expect_identical(attr(out, "epidist_family")$name, "lognormal")
   # A grouped tibble keeps its grouping and what the class records
   grouped <- dplyr::group_by(tibble::as_tibble(draws), mu)
-  grouped <- .new_delay_draws(grouped, .delay_family(brms::lognormal()), "mu")
+  grouped <- .new_delay_draws(
+    grouped, epidist_delay_family(brms::lognormal()), "mu"
+  )
   out <- add_summaries(grouped)
   expect_s3_class(out, "epidist_delay_draws")
   expect_s3_class(out, "grouped_df")
@@ -274,12 +276,16 @@ test_that("add_summaries errors when it cannot simulate from a family", {
 
 test_that("the delay family drops the epidist model prefix", {
   expect_identical(
-    .delay_family(list(name = "latent_lognormal"))$name,
+    epidist_delay_family(list(name = "latent_lognormal"))$name,
     "lognormal"
   )
-  expect_identical(.delay_family(list(name = "marginal_gamma"))$name, "gamma")
-  expect_identical(.delay_family(brms::lognormal())$name, "lognormal")
-  expect_identical(.delay_family(brms::lognormal())$dpars, c("mu", "sigma"))
+  expect_identical(
+    epidist_delay_family(list(name = "marginal_gamma"))$name, "gamma"
+  )
+  expect_identical(epidist_delay_family(brms::lognormal())$name, "lognormal")
+  expect_identical(
+    epidist_delay_family(brms::lognormal())$dpars, c("mu", "sigma")
+  )
 })
 
 test_that("epidist_strata returns unique combinations of the predictors", {
@@ -708,6 +714,12 @@ test_that("epidist_draw_index matches the draws of delay_parameter_draws", {
   subset <- epidist_draw_index(fit, ndraws = 10)
   expect_identical(subset$.draw, 1:10)
   expect_true(all(is.na(subset$.chain)))
+  # Draws picked by `draw_ids` cannot be placed, even when all are picked
+  picked <- delay_parameter_draws(
+    fit,
+    draw_ids = rev(seq_len(brms::ndraws(fit)))
+  )
+  expect_true(all(is.na(picked$.chain) & is.na(picked$.iteration)))
 })
 
 test_that("epidist_delay_family() strips epidist's model prefixes", {
@@ -726,12 +738,38 @@ test_that("extension families can set their delay family with a method", {
     dpars = c("mu", "sigma"), links = c("identity", "log")
   )
   class(fam) <- c("ext_family", class(fam))
+  ns <- asNamespace("epidist")
   registerS3method(
     "epidist_delay_family", "ext_family",
     function(family, ...) {
       return(list(name = "lognormal", dpars = c("mu", "sigma")))
     },
-    envir = asNamespace("epidist")
+    envir = ns
   )
-  expect_identical(.delay_family(fam)$name, "lognormal")
+  withr::defer(rm(
+    list = "epidist_delay_family.ext_family",
+    envir = ns[[".__S3MethodsTable__."]]
+  ))
+  draws <- data.frame(mu = c(1.8, 2), sigma = c(0.5, 0.4), extra = 1)
+  out <- add_summaries(draws, family = fam)
+  expect_identical(attr(out, "epidist_family")$name, "lognormal")
+  expect_equal(out$mean, exp(draws$mu + draws$sigma^2 / 2), tolerance = 1e-12)
+})
+
+test_that("epidist_delay_family accepts a family name", {
+  expect_identical(
+    epidist_delay_family("lognormal"),
+    list(name = "lognormal", dpars = c("mu", "sigma"))
+  )
+})
+
+test_that("epidist_draw_index numbers every draw of a fit by default", {
+  local_mocked_bindings(
+    ndraws = function(x) 4L, nchains = function(x) 2L,
+    niterations = function(x) 2L,
+    .package = "brms"
+  )
+  index <- epidist_draw_index(list())
+  expect_identical(index$.chain, c(1L, 1L, 2L, 2L))
+  expect_identical(index$.iteration, c(1L, 2L, 1L, 2L))
 })

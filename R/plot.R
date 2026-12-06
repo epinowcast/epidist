@@ -412,7 +412,7 @@ autoplot.epidist_delay_draws <- function(
 #' @param strata A list as returned by `.draw_strata()`.
 #'
 #' @param family A list with the delay distribution `name` and its
-#'  distributional parameters `dpars`, as returned by `.delay_family()`.
+#'  distributional parameters `dpars`, as returned by [epidist_delay_family()].
 #'
 #' @returns A `ggplot` object.
 #'

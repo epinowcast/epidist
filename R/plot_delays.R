@@ -628,7 +628,7 @@ plot_delays.epidist_fit <- function(
 #' @keywords internal
 .delay_reference_layer <- function(reference, family, plot_data, binwidth) {
   assert_numeric(reference, any.missing = FALSE, names = "unique")
-  delay_family <- .delay_family(.validate_family(family))
+  delay_family <- epidist_delay_family(.validate_family(family))
   .assert_dpars(as.list(reference), delay_family$name, delay_family$dpars)
   dens <- .delay_density_grid(
     delay_family,

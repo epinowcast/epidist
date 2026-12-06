@@ -122,8 +122,21 @@ test_that("epidist_primary returns the registry entry of a distribution", {
   expect_identical(epidist_primary("expgrowth")$args, "r")
 })
 
+test_that("epidist_primary entries have the documented shape", {
+  fields <- c("id", "dpars", "links", "bounds", "ddist", "rdist", "args")
+  for (name in .primary_choices()) {
+    spec <- epidist_primary(name)
+    expect_named(spec, fields, info = name)
+    expect_length(spec$links, length(spec$dpars))
+    expect_length(spec$bounds, length(spec$dpars))
+    expect_length(spec$args, length(spec$dpars))
+    expect_type(spec$ddist, "closure")
+    expect_type(spec$rdist, "closure")
+  }
+})
+
 test_that("epidist_primary rejects a distribution that is not implemented", {
-  expect_error(epidist_primary("gaussian"))
+  expect_error(epidist_primary("gaussian"), "should be one of")
 })
 
 test_that("epidist_primary_stancode gives the Stan arguments", {

@@ -16,7 +16,7 @@ meta_slot_names <- function() {
 meta_log_lik_program <- function(meta, family = lognormal()) {
   meta_family <- epidist_family(meta, family = family)
   dpars <- meta_family$dpars
-  name <- .delay_family(meta_family)$name
+  name <- epidist_delay_family(meta_family)$name
   meta_formula <- epidist_formula(meta, meta_family, formula = bf(mu ~ 1))
   stanvars <- epidist_stancode(
     meta,

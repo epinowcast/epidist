@@ -10,7 +10,8 @@ epidist_delay_family(family, ...)
 \method{epidist_delay_family}{default}(family, ...)
 }
 \arguments{
-\item{family}{A \code{brms} family.}
+\item{family}{A \code{brms} family, or anything \code{\link[brms:brmsfamily]{brms::brmsfamily()}} accepts,
+such as \code{"lognormal"}.}
 
 \item{...}{Additional arguments passed to methods.}
 }
@@ -19,15 +20,12 @@ A list with the delay distribution \code{name}, such as \code{"lognormal"},
 and its distributional parameters \code{dpars}.
 }
 \description{
-The summaries, plots and simulations of delay draws need the delay
-distribution behind a model's family. The families \code{epidist} builds are
-\code{brms} custom families named after the model and the delay distribution,
-such as \code{latent_lognormal}, and the default method returns the delay
-distribution part of that name.
+The default method drops the model prefix of the custom families \code{epidist}
+builds, so \code{latent_lognormal} gives \code{lognormal}.
 }
 \details{
-Packages that build their own models on \code{epidist} with a custom family can
-add a class to that family and a method for it, so that
+Packages that build their own models on \code{epidist} can add a class to their
+custom family and a method for it that returns \code{list(name, dpars)}. Then
 \code{\link[=delay_summary_draws]{delay_summary_draws()}} and \code{\link[=add_summaries]{add_summaries()}} work on their fits without a
 \code{family} argument.
 }

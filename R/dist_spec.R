@@ -93,7 +93,7 @@ as_dist_spec.epidist_fit <- function(
   if (is.null(newdata)) {
     newdata <- .fit_newdata(x)
   }
-  spec_family <- .dist_spec_family(.delay_family(x$family)$name)
+  spec_family <- .dist_spec_family(epidist_delay_family(x$family)$name)
   draws <- delay_parameter_draws(x, newdata = newdata, ...)
   draws <- dplyr::ungroup(draws)
   dists <- lapply(
@@ -117,7 +117,7 @@ as_dist_spec.epidist_fit <- function(
 #' parameters into draws of the natural parameters of that constructor.
 #'
 #' @param name The name of a delay distribution family, as returned by
-#'  `.delay_family()`.
+#'  [epidist_delay_family()].
 #'
 #' @return A list with the family `name`, the `constructor` name, the `brms`
 #'  parameters `dpars` it needs, and a function `natural` taking a list of

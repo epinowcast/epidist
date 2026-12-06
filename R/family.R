@@ -209,7 +209,7 @@ epidist_family_param.default <- function(family, ...) {
 #'
 #' @keywords internal
 .family_stanvars <- function(family) {
-  name <- .delay_family(family)$name
+  name <- epidist_delay_family(family)$name
   if (!name %in% names(.epidist_families())) {
     return(NULL)
   }

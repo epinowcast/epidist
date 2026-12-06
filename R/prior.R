@@ -273,7 +273,7 @@ epidist_model_prior.epidist_meta_model <- function(
   if (all(data$obs_type == 1L) || is.null(link)) {
     return(growth)
   }
-  lognormal <- identical(.delay_family(formula$family)$name, "lognormal")
+  lognormal <- identical(epidist_delay_family(formula$family)$name, "lognormal")
   if (link != "log" && !(lognormal && link == "identity")) {
     return(growth)
   }

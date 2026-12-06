@@ -8,7 +8,7 @@
 }
 \arguments{
 \item{name}{The name of a delay distribution family, as returned by
-\code{.delay_family()}.}
+\code{\link[=epidist_delay_family]{epidist_delay_family()}}.}
 }
 \value{
 A list with the family \code{name}, the \code{constructor} name, the \code{brms}
