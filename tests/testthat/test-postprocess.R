@@ -122,10 +122,11 @@ test_that("add_summaries returns an epidist_delay_draws object", {
   out <- add_summaries(draws, family = "lognormal")
   expect_s3_class(out, "epidist_delay_draws")
   expect_s3_class(out, "data.frame")
-  expect_identical(attr(out, "epidist_family")$name, "lognormal")
+  expect_identical(attr(out, "epidist_delays")$family[[1]]$name, "lognormal")
   # A grouped tibble keeps its grouping and what the class records
   grouped <- dplyr::group_by(tibble::as_tibble(draws), mu)
-  grouped <- .new_delay_draws(grouped, .delay_family(brms::lognormal()), "mu")
+  delays <- .single_delay(.delay_family(brms::lognormal()))
+  grouped <- .new_delay_draws(grouped, delays, "mu")
   out <- add_summaries(grouped)
   expect_s3_class(out, "epidist_delay_draws")
   expect_s3_class(out, "grouped_df")
@@ -335,7 +336,8 @@ test_that("delay_parameter_draws works with NULL newdata and the latent and marg
     draws <- delay_parameter_draws(fit)
     expect_s3_class(draws, "epidist_delay_draws")
     expect_s3_class(draws, "grouped_df")
-    expect_identical(attr(draws, "epidist_family")$name, "lognormal")
+    family_name <- attr(draws, "epidist_delays")$family[[1]]$name
+    expect_identical(family_name, "lognormal")
     expect_true(
       all(
         c(".row", ".chain", ".iteration", ".draw", "mu", "sigma") %in%
@@ -488,7 +490,7 @@ test_that("add_summaries takes the family from a fit", {
   # The class, and the family it records, survive `ungroup()`, so the family
   # has to be stripped to check that it can be supplied instead
   bare <- draws
-  attr(bare, "epidist_family") <- NULL
+  attr(bare, "epidist_delays") <- NULL
   expect_error(add_summaries(bare), "Could not work out")
   expect_true(all(add_summaries(draws, family = fit)$mean > 0))
   expect_true(all(add_summaries(draws, family = fit$family)$mean > 0))
@@ -708,4 +710,137 @@ test_that("epidist_draw_index matches the draws of delay_parameter_draws", {
   subset <- epidist_draw_index(fit, ndraws = 10)
   expect_identical(subset$.draw, 1:10)
   expect_true(all(is.na(subset$.chain)))
+})
+
+two_delays <- function() {
+  return(.new_delays(
+    c("onset to report", "onset to death"),
+    list(
+      .delay_family(brms::lognormal()),
+      .delay_family(brms::brmsfamily("gamma"))
+    ),
+    list(c("mu", "sigma"), c("mu2", "shape2"))
+  ))
+}
+
+two_delay_draws <- function() {
+  draws <- tibble::tibble(
+    .row = 1L,
+    .chain = 1L,
+    .iteration = 1:2,
+    .draw = 1:2,
+    mu = c(1.8, 1.9),
+    sigma = c(0.5, 0.4),
+    mu2 = c(10, 12),
+    shape2 = c(2, 4),
+    perror = c(0.1, 0.2)
+  )
+  return(.split_delays(draws, two_delays()))
+}
+
+test_that(".fit_class names the class of a fit after its model type", {
+  data <- structure(data.frame(), class = c("epidist_marginal_model", "list"))
+  expect_identical(.fit_class(data), "epidist_marginal_fit")
+})
+
+test_that("fits carry a class named after their model type", {
+  skip_on_cran()
+  skip_if_no_fits()
+  expect_s3_class(fit_marginal, "epidist_marginal_fit")
+  expect_s3_class(fit, "epidist_latent_fit")
+  expect_identical(class(fit_marginal)[1], "brmsfit")
+})
+
+test_that("epidist_delays gives one unnamed delay by default", {
+  delays <- epidist_delays(list(family = brms::lognormal()))
+  expect_identical(nrow(delays), 1L)
+  expect_true(is.na(delays$delay))
+  expect_identical(delays$family[[1]]$name, "lognormal")
+  expect_identical(delays$dpars[[1]], c("mu", "sigma"))
+})
+
+test_that(".split_delays gives one set of draws per delay", {
+  out <- two_delay_draws()
+  expect_named(
+    out,
+    c(".row", ".chain", ".iteration", ".draw", "delay", "mu", "sigma", "shape")
+  )
+  expect_identical(
+    out$delay,
+    rep(c("onset to report", "onset to death"), each = 2)
+  )
+  expect_identical(out$mu, c(1.8, 1.9, 10, 12))
+  expect_identical(out$shape, c(NA, NA, 2, 4))
+  expect_true(all(is.na(out$sigma[3:4])))
+})
+
+test_that(".split_delays leaves the draws of a single delay as they are", {
+  draws <- tibble::tibble(
+    .row = 1L, .chain = 1L, .iteration = 1L, .draw = 1L, mu = 1, sigma = 2
+  )
+  delays <- .single_delay(.delay_family(brms::lognormal()))
+  expect_identical(.split_delays(draws, delays), draws)
+})
+
+test_that("add_summaries summarises each delay with its own family", {
+  draws <- .new_delay_draws(two_delay_draws(), two_delays())
+  out <- add_summaries(draws, probs = 0.5)
+  report <- out$delay == "onset to report"
+  expect_equal(
+    out$mean[report],
+    exp(draws$mu[report] + draws$sigma[report]^2 / 2),
+    tolerance = 1e-12
+  )
+  expect_equal(out$mean[!report], draws$mu[!report], tolerance = 1e-12)
+  expect_equal(
+    out$sd[!report],
+    draws$mu[!report] / sqrt(draws$shape[!report]),
+    tolerance = 1e-12
+  )
+  expect_equal(out$q50[report], exp(draws$mu[report]), tolerance = 1e-12)
+  expect_identical(attr(out, "epidist_delays"), two_delays())
+})
+
+test_that("add_summaries needs the delay column of named delays", {
+  draws <- .new_delay_draws(two_delay_draws(), two_delays())
+  draws$delay <- NULL
+  expect_error(add_summaries(draws), "no .*delay.* column")
+})
+
+test_that(".extract_dpar_terms takes the terms of the dpars it is given", {
+  formula <- brms::bf(y ~ sex, sigma ~ age)
+  expect_setequal(.extract_dpar_terms(formula), c("sex", "age"))
+  expect_identical(.extract_dpar_terms(formula, "mu"), "sex")
+})
+
+test_that("post-processing gives one set of draws per delay of an extension", {
+  skip_on_cran()
+  skip_if_no_fits()
+  two_fit <- fit_marginal
+  class(two_fit) <- c("brmsfit", "test_two_delay_fit", "epidist_fit")
+  registerS3method(
+    "epidist_delays",
+    "test_two_delay_fit",
+    function(object, ...) {
+      lognormal <- .delay_family(brms::lognormal())
+      return(.new_delays(
+        c("first", "second"),
+        list(lognormal, lognormal),
+        list(c("mu", "sigma"), c("mu", "sigma"))
+      ))
+    },
+    envir = asNamespace("epidist")
+  )
+  draws <- delay_summary_draws(two_fit, ndraws = 10)
+  expect_identical(nrow(draws), 20L)
+  expect_identical(unique(draws$delay), c("first", "second"))
+  expect_true("delay" %in% dplyr::group_vars(draws))
+  expect_identical(
+    draws$mean[draws$delay == "first"],
+    draws$mean[draws$delay == "second"]
+  )
+  expect_identical(
+    epidist_strata(two_fit),
+    epidist_strata(fit_marginal)
+  )
 })

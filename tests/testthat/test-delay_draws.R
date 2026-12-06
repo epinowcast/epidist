@@ -8,13 +8,13 @@ delay_draws <- function(family = "lognormal", vars = "sex", grouped = TRUE) {
   if (grouped) {
     draws <- dplyr::group_by(draws, sex, .row)
   }
-  delay <- list(name = family, dpars = c("mu", "sigma"))
-  return(.new_delay_draws(draws, delay, vars))
+  delays <- .single_delay(list(name = family, dpars = c("mu", "sigma")))
+  return(.new_delay_draws(draws, delays, vars))
 }
 
 expect_delay_draws <- function(object, family = "lognormal", vars = "sex") {
   expect_s3_class(object, "epidist_delay_draws")
-  expect_identical(attr(object, "epidist_family")$name, family)
+  expect_identical(attr(object, "epidist_delays")$family[[1]]$name, family)
   expect_identical(attr(object, "epidist_vars"), vars)
   return(invisible(object))
 }

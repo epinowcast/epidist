@@ -106,7 +106,8 @@ fake_delay_draws <- function(n = 100, strata = FALSE) {
     vars <- "sex"
   }
   draws <- dplyr::group_by(draws, dplyr::across(dplyr::all_of(c(vars, ".row"))))
-  return(.new_delay_draws(draws, .delay_family(brms::lognormal()), vars))
+  delays <- .single_delay(.delay_family(brms::lognormal()))
+  return(.new_delay_draws(draws, delays, vars))
 }
 
 test_that("plot.epidist_delay_draws plots the parameter posteriors", {
@@ -203,7 +204,8 @@ test_that("plot.epidist_delay_draws plots the delay distribution of a gengamma",
     Q = exp(rnorm(n, log(0.9), 0.05))
   )
   draws <- dplyr::group_by(draws, .row)
-  draws <- .new_delay_draws(draws, .delay_family(gengamma()), NULL)
+  delays <- .single_delay(.delay_family(gengamma()))
+  draws <- .new_delay_draws(draws, delays, NULL)
   p <- plot(draws, type = "delay")
   expect_s3_class(p, "ggplot")
   expect_no_error(ggplot2::ggplot_build(p))
@@ -258,7 +260,7 @@ test_that("plot.epidist_delay_draws simulates for a family with no density", {
   withr::local_seed(1)
   draws <- .new_delay_draws(
     data.frame(mu = rnorm(20, 5, 0.1)),
-    .delay_family(brms::brmsfamily("exponential"))
+    .single_delay(.delay_family(brms::brmsfamily("exponential")))
   )
   p <- plot(draws, type = "delay")
   expect_s3_class(p, "ggplot")
@@ -278,7 +280,7 @@ test_that("plot.epidist_delay_draws simulates for a family with no density", {
 test_that("plot.epidist_delay_draws takes the family from its argument", {
   skip_if_not_installed("ggplot2")
   draws <- fake_delay_draws()
-  attr(draws, "epidist_family") <- NULL
+  attr(draws, "epidist_delays") <- NULL
   expect_error(plot(draws), "Could not work out")
   expect_s3_class(plot(draws, family = "lognormal"), "ggplot")
   expect_error(
@@ -342,7 +344,7 @@ test_that("plot.epidist_delay_draws uses the gamma and Weibull densities", {
   draws <- data.frame(mu = rep(6, 5), shape = rep(2, 5))
   gamma_draws <- .new_delay_draws(
     draws,
-    .delay_family(brms::brmsfamily("gamma"))
+    .single_delay(.delay_family(brms::brmsfamily("gamma")))
   )
   p <- plot(gamma_draws, type = "delay")
   expect_s3_class(p, "ggplot")
@@ -356,7 +358,10 @@ test_that("plot.epidist_delay_draws uses the gamma and Weibull densities", {
     stats::qgamma(0.99, shape = 2, rate = 2 / 6),
     tolerance = 1e-8
   )
-  weibull_draws <- .new_delay_draws(draws, .delay_family(brms::weibull()))
+  weibull_draws <- .new_delay_draws(
+    draws,
+    .single_delay(.delay_family(brms::weibull()))
+  )
   p <- plot(weibull_draws, type = "delay")
   expect_s3_class(p, "ggplot")
   scale <- 6 / gamma(1 + 1 / 2)
@@ -375,7 +380,7 @@ test_that("plot.epidist_delay_draws errors when no parameter can be plotted", {
   skip_if_not_installed("ggplot2")
   draws <- .new_delay_draws(
     data.frame(.draw = 1:10, x = rnorm(10)),
-    .delay_family(brms::lognormal())
+    .single_delay(.delay_family(brms::lognormal()))
   )
   expect_error(plot(draws), "none of the parameters")
   expect_error(plot(draws), "lognormal")
@@ -411,4 +416,44 @@ test_that("the package theme, palette and colour scale are exported", {
     "colour"
   )
   expect_identical(scale_color_epidist, scale_colour_epidist)
+})
+
+test_that("plot.epidist_delay_draws draws each named delay in its own panel", {
+  skip_if_not_installed("ggplot2")
+  withr::local_seed(1)
+  delays <- .new_delays(
+    c("onset to report", "onset to death"),
+    list(
+      .delay_family(brms::lognormal()),
+      .delay_family(brms::brmsfamily("gamma"))
+    ),
+    list(c("mu", "sigma"), c("mu2", "shape2"))
+  )
+  draws <- tibble::tibble(
+    .row = 1L,
+    .chain = 1L,
+    .iteration = 1:50,
+    .draw = 1:50,
+    mu = rnorm(50, 1.8, 0.05),
+    sigma = exp(rnorm(50, log(0.5), 0.05)),
+    mu2 = rnorm(50, 10, 0.5),
+    shape2 = exp(rnorm(50, log(3), 0.05))
+  )
+  draws <- .new_delay_draws(.split_delays(draws, delays), delays) |>
+    add_summaries()
+  p <- plot(draws)
+  built <- ggplot2::ggplot_build(p)
+  panels <- unique(built$layout$layout[c("delay_name", "parameter")])
+  expect_identical(nrow(panels), 8L)
+  expect_false(any(
+    panels$delay_name == "onset to report" & panels$parameter == "shape"
+  ))
+  d <- plot(draws, type = "delay")
+  expect_setequal(
+    as.character(unique(d$data$delay_name)),
+    c("onset to report", "onset to death")
+  )
+  expect_no_error(ggplot2::ggplot_build(d))
+  lines <- plot(draws, type = "delay", ndraws = 5)
+  expect_no_error(ggplot2::ggplot_build(lines))
 })
