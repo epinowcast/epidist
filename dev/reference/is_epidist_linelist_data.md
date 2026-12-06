@@ -5,7 +5,7 @@ Check if data has the `epidist_linelist_data` class
 ## Usage
 
 ``` r
-is_epidist_linelist_data(data, ...)
+is_epidist_linelist_data(data)
 ```
 
 ## Arguments
@@ -14,9 +14,10 @@ is_epidist_linelist_data(data, ...)
 
   The data to convert
 
-- ...:
+## Value
 
-  Additional arguments
+A logical, `TRUE` if `data` inherits from `epidist_linelist_data` and
+`FALSE` otherwise.
 
 ## See also
 

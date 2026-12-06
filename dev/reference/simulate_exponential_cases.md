@@ -8,7 +8,7 @@ defaults to the uniform distribution.
 ## Usage
 
 ``` r
-simulate_exponential_cases(r = 0.2, sample_size = 10000, seed, t = 30)
+simulate_exponential_cases(r = 0.2, sample_size = 10000, seed = NULL, t = 30)
 ```
 
 ## Arguments
@@ -23,7 +23,8 @@ simulate_exponential_cases(r = 0.2, sample_size = 10000, seed, t = 30)
 
 - seed:
 
-  The random seed to be used in the simulation process.
+  The random seed to be used in the simulation process. Defaults to
+  `NULL`, which leaves the random number generator as it is.
 
 - t:
 
@@ -37,6 +38,20 @@ A `data.frame` with two columns: `case` (case number) and `ptime`
 ## See also
 
 Other simulate:
+[`simulate_dates()`](https://epidist.epinowcast.org/dev/reference/simulate_dates.md),
 [`simulate_gillespie()`](https://epidist.epinowcast.org/dev/reference/simulate_gillespie.md),
 [`simulate_secondary()`](https://epidist.epinowcast.org/dev/reference/simulate_secondary.md),
+[`simulate_study()`](https://epidist.epinowcast.org/dev/reference/simulate_study.md),
 [`simulate_uniform_cases()`](https://epidist.epinowcast.org/dev/reference/simulate_uniform_cases.md)
+
+## Examples
+
+``` r
+simulate_exponential_cases(r = 0.2, sample_size = 5, seed = 101)
+#>   case    ptime
+#> 1    1 25.07922
+#> 2    2 14.62557
+#> 3    3 28.29039
+#> 4    4 27.91134
+#> 5    5 23.10271
+```

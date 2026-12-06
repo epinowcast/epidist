@@ -11,6 +11,8 @@ model by:
 
 3.  Converting the summarised data to a marginal model object using
     [`new_epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/new_epidist_marginal_model.md)
+    and checking it with
+    [`assert_epidist()`](https://epidist.epinowcast.org/dev/reference/assert_epidist.md)
 
 4.  Informing the user about any data aggregation that occurred using
     [`.inform_data_summarised()`](https://epidist.epinowcast.org/dev/reference/dot-inform_data_summarised.md)
@@ -40,6 +42,10 @@ epidist_transform_data_model(data, family, formula, ...)
 
   Additional arguments passed to methods
 
+## Value
+
+The data transformed ready for fitting.
+
 ## See also
 
 Other marginal_model:
@@ -48,5 +54,6 @@ Other marginal_model:
 [`as_epidist_marginal_model.epidist_linelist_data()`](https://epidist.epinowcast.org/dev/reference/as_epidist_marginal_model.epidist_linelist_data.md),
 [`epidist_family_model.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.epidist_marginal_model.md),
 [`epidist_formula_model.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_formula_model.epidist_marginal_model.md),
+[`epidist_newdata.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_marginal_model.md),
 [`is_epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/is_epidist_marginal_model.md),
 [`new_epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/new_epidist_marginal_model.md)

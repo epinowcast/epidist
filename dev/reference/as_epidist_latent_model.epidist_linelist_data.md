@@ -10,7 +10,7 @@ interval censoring and right truncation in the data.
 
 ``` r
 # S3 method for class 'epidist_linelist_data'
-as_epidist_latent_model(data, ...)
+as_epidist_latent_model(data, primary = .primary_choices(), ...)
 ```
 
 ## Arguments
@@ -22,15 +22,28 @@ as_epidist_latent_model(data, ...)
   [`as_epidist_linelist_data()`](https://epidist.epinowcast.org/dev/reference/as_epidist_linelist_data.md)
   for details on creating this object.
 
+- primary:
+
+  The distribution of the primary event within its censoring window.
+  `"uniform"`, the default, assumes it is equally likely at any point.
+  `"expgrowth"` tilts it, with the growth rate estimated as the
+  `pgrowth` distributional parameter.
+
 - ...:
 
   Not used in this method.
 
+## Value
+
+An object of class `epidist_latent_model`.
+
 ## References
 
-- [Park et al. (2024)](https://doi.org/10.1101/2024.01.12.24301247)
+- Park et al. (2024)
+  [doi:10.1101/2024.01.12.24301247](https://doi.org/10.1101/2024.01.12.24301247)
 
-- [Charniga et al. (2024)](https://doi.org/10.1371/journal.pcbi.1012520)
+- Charniga et al. (2024)
+  [doi:10.1371/journal.pcbi.1012520](https://doi.org/10.1371/journal.pcbi.1012520)
 
 ## See also
 
@@ -40,6 +53,7 @@ Other latent_model:
 [`epidist_family_model.epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.epidist_latent_model.md),
 [`epidist_formula_model.epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/epidist_formula_model.epidist_latent_model.md),
 [`epidist_model_prior.epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_latent_model.md),
+[`epidist_newdata.epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_latent_model.md),
 [`is_epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/is_epidist_latent_model.md),
 [`new_epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/new_epidist_latent_model.md)
 

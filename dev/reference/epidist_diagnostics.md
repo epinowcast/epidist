@@ -35,6 +35,10 @@ epidist_diagnostics(fit)
 
   A fitted model of class `epidist_fit`
 
+## Value
+
+A `data.frame` of summary diagnostics for the fit.
+
 ## Details
 
 When the fitting algorithm is not `"sampling"` (see
@@ -44,6 +48,7 @@ other possible algorithms) then diagnostics are yet to be implemented.
 ## Examples
 
 ``` r
+# \dontrun{
 fit <- sierra_leone_ebola_data |>
   as_epidist_linelist_data(
     pdate_lwr = "date_of_symptom_onset",
@@ -55,9 +60,15 @@ fit <- sierra_leone_ebola_data |>
 #> ℹ No primary event upper bound provided, using the primary event lower bound + 1 day as the assumed upper bound.
 #> ℹ No secondary event upper bound provided, using the secondary event lower bound + 1 day as the assumed upper bound.
 #> ℹ No observation time column provided, using 2015-09-14 as the observation date (the maximum of the secondary event upper bound).
-#> ! Setting 2394 observation times beyond 98 (=2x max delay) to Inf. This
-#>   improves model efficiency by reducing unique observation times while
-#>   maintaining model accuracy as these times should have negligible impact.
+#> ! Setting 2394 relative observation times (`relative_obs_time`) greater than 98
+#>   (2x the maximum delay) to Inf.
+#> ℹ This improves model efficiency by reducing the number of unique observation
+#>   times in the data.
+#> ℹ The impact on model accuracy should be negligible because these relative
+#>   observation times are high enough to cause very limited right truncation.
+#> ℹ The original relative observation times are available in
+#>   `orig_relative_obs_time`.
+#> ℹ Raise `obs_time_threshold` to avoid this behaviour.
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> ℹ Data summarised by unique combinations of:
 #> * Model variables: delay bounds, observation time, and primary censoring window
@@ -66,12 +77,8 @@ fit <- sierra_leone_ebola_data |>
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Compiling Stan program...
-#> Start sampling
+#> Error in .fun(model_code = .x1): Boost not found; call install.packages('BH')
 epidist_diagnostics(fit)
-#> # A tibble: 1 × 8
-#>    time samples max_rhat divergent_transitions per_divergent_transitions
-#>   <dbl>   <dbl>    <dbl>                 <dbl>                     <dbl>
-#> 1  9.77    2000     1.00                     0                         0
-#> # ℹ 3 more variables: max_treedepth <dbl>, no_at_max_treedepth <int>,
-#> #   per_at_max_treedepth <dbl>
+#> Error: object 'fit' not found
+# }
 ```

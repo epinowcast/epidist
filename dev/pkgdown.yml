@@ -1,13 +1,17 @@
-pandoc: 3.1.11
-pkgdown: 2.2.0.9000
-pkgdown_sha: a6abe43ed48e58b1de42eba5e5541a5b6c46b46f
+pandoc: 3.8.3
+pkgdown: 2.2.1.9000
+pkgdown_sha: f69b62a7e74b58b42170284b6f3f56c674e7a3f8
 articles:
   approx-inference: approx-inference.html
   ebola: ebola.html
   epidist: epidist.html
+  extending-epidist: extending-epidist.html
   faq: faq.html
+  left-truncation: left-truncation.html
+  meta: meta.html
   model: model.html
-last_built: 2026-04-09T11:44Z
+  primary-events: primary-events.html
+last_built: 2026-12-06T12:28Z
 urls:
   reference: https://epidist.epinowcast.org/reference
   article: https://epidist.epinowcast.org/articles

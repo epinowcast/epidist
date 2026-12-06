@@ -1,8 +1,12 @@
-# Get a brms function by prefix and family
+# Get the post-processing function of a family by prefix
 
-Helper function to get internal brms functions by constructing their
-name from a prefix and family. Used to get functions like `log_lik_*`,
-`posterior_predict_*` etc.
+Gets the function `brms` would call for a family, such as `log_lik` or
+`posterior_predict`. A family `epidist` defines itself, such as
+[`gengamma()`](https://epidist.epinowcast.org/dev/reference/gengamma.md),
+carries these functions, so they are taken from it, whether it is given
+as the family or as a model family built on it. For a `brms` family they
+come from
+[`.brms_family_fn()`](https://epidist.epinowcast.org/dev/reference/dot-brms_family_fn.md).
 
 ## Usage
 
@@ -22,10 +26,12 @@ name from a prefix and family. Used to get functions like `log_lik_*`,
   used in the model. Every family function has a link argument allowing
   users to specify the link function to be applied on the response
   variable. If not specified, default links are used. For details of all
-  supported families see `brmsfamily()`. Commonly used, such as
-  [`lognormal()`](https://paulbuerkner.com/brms/reference/brmsfamily.html),
+  supported families see
+  [`brms::brmsfamily()`](https://paulbuerkner.com/brms/reference/brmsfamily.html).
+  Commonly used, such as
+  [`brms::lognormal()`](https://paulbuerkner.com/brms/reference/brmsfamily.html),
   are also reexported as part of `epidist`.
 
 ## Value
 
-The requested brms function
+The requested function

@@ -8,7 +8,7 @@ total population size \\N\\.
 ## Usage
 
 ``` r
-simulate_gillespie(r = 0.2, gamma = 1/7, I0 = 50, N = 10000, seed)
+simulate_gillespie(r = 0.2, gamma = 1/7, I0 = 50, N = 10000, seed = NULL)
 ```
 
 ## Arguments
@@ -31,7 +31,8 @@ simulate_gillespie(r = 0.2, gamma = 1/7, I0 = 50, N = 10000, seed)
 
 - seed:
 
-  The random seed to be used in the simulation process.
+  The random seed to be used in the simulation process. Defaults to
+  `NULL`, which leaves the random number generator as it is.
 
 ## Value
 
@@ -41,6 +42,24 @@ A `data.frame` with two columns: `case` (case number) and `ptime`
 ## See also
 
 Other simulate:
+[`simulate_dates()`](https://epidist.epinowcast.org/dev/reference/simulate_dates.md),
 [`simulate_exponential_cases()`](https://epidist.epinowcast.org/dev/reference/simulate_exponential_cases.md),
 [`simulate_secondary()`](https://epidist.epinowcast.org/dev/reference/simulate_secondary.md),
+[`simulate_study()`](https://epidist.epinowcast.org/dev/reference/simulate_study.md),
 [`simulate_uniform_cases()`](https://epidist.epinowcast.org/dev/reference/simulate_uniform_cases.md)
+
+## Examples
+
+``` r
+cases <- simulate_gillespie(
+  r = 0.2, gamma = 1 / 7, I0 = 5, N = 50, seed = 101
+)
+head(cases)
+#>   case     ptime
+#> 1    1 0.5236446
+#> 2    2 0.6808627
+#> 3    3 3.0981564
+#> 4    4 4.0658230
+#> 5    5 4.2537418
+#> 6    6 4.7222071
+```

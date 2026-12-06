@@ -11,6 +11,8 @@ by:
 
 3.  Converting the summarised data to a naive model object using
     [`new_epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/new_epidist_naive_model.md)
+    and checking it with
+    [`assert_epidist()`](https://epidist.epinowcast.org/dev/reference/assert_epidist.md)
 
 4.  Informing the user about any data aggregation that occurred using
     [`.inform_data_summarised()`](https://epidist.epinowcast.org/dev/reference/dot-inform_data_summarised.md)
@@ -40,6 +42,10 @@ epidist_transform_data_model(data, family, formula, ...)
 
   Additional arguments passed to methods
 
+## Value
+
+The data transformed ready for fitting.
+
 ## See also
 
 Other naive_model:
@@ -47,5 +53,7 @@ Other naive_model:
 [`as_epidist_naive_model.epidist_aggregate_data()`](https://epidist.epinowcast.org/dev/reference/as_epidist_naive_model.epidist_aggregate_data.md),
 [`as_epidist_naive_model.epidist_linelist_data()`](https://epidist.epinowcast.org/dev/reference/as_epidist_naive_model.epidist_linelist_data.md),
 [`epidist_formula_model.epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/epidist_formula_model.epidist_naive_model.md),
+[`epidist_newdata.epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_naive_model.md),
+[`epidist_stancode.epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/epidist_stancode.epidist_naive_model.md),
 [`is_epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/is_epidist_naive_model.md),
 [`new_epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/new_epidist_naive_model.md)

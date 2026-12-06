@@ -22,13 +22,17 @@ as_epidist_naive_model(data, weight = NULL, ...)
 
 - weight:
 
-  A column name to use for weighting the data in the likelihood. Default
-  is NULL. Internally this is used to define the 'n' column of the
-  returned object.
+  A column name to use for weighting. If NULL, weights default to 1.
+  Internally this is used to define the 'n' column of the returned
+  object.
 
 - ...:
 
   Additional arguments passed to methods.
+
+## Value
+
+An object of class `epidist_naive_model`.
 
 ## Details
 
@@ -54,6 +58,8 @@ Other naive_model:
 [`as_epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/as_epidist_naive_model.md),
 [`as_epidist_naive_model.epidist_aggregate_data()`](https://epidist.epinowcast.org/dev/reference/as_epidist_naive_model.epidist_aggregate_data.md),
 [`epidist_formula_model.epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/epidist_formula_model.epidist_naive_model.md),
+[`epidist_newdata.epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_naive_model.md),
+[`epidist_stancode.epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/epidist_stancode.epidist_naive_model.md),
 [`epidist_transform_data_model.epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/epidist_transform_data_model.epidist_naive_model.md),
 [`is_epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/is_epidist_naive_model.md),
 [`new_epidist_naive_model()`](https://epidist.epinowcast.org/dev/reference/new_epidist_naive_model.md)

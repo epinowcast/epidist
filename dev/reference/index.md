@@ -65,6 +65,131 @@ Functions for preparing aggregate data
 
   Class constructor for `epidist_aggregate_data` objects
 
+### Class methods
+
+Methods that keep modified objects in their `epidist` class
+
+- [`` `[`( ``*`<epidist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_data.md)
+  [`` `[<-`( ``*`<epidist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_data.md)
+  [`` `[[<-`( ``*`<epidist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_data.md)
+  [`` `$<-`( ``*`<epidist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_data.md)
+  [`` `names<-`( ``*`<epidist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_data.md)
+  [`rbind(`*`<epidist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_data.md)
+  [`dplyr_reconstruct(`*`<epidist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_data.md)
+  [`dplyr_row_slice(`*`<epidist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_data.md)
+  [`dplyr_col_modify(`*`<epidist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_data.md)
+  [`group_by(`*`<epidist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_data.md)
+  [`ungroup(`*`<epidist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_data.md)
+  :
+
+  Keep `epidist` objects in their class
+
+- [`is_epidist_data()`](https://epidist.epinowcast.org/dev/reference/is_epidist_data.md)
+  :
+
+  Check if data has the `epidist_data` class
+
+### Estimates data
+
+Functions for preparing published summary estimates
+
+- [`as_epidist_estimates_data()`](https://epidist.epinowcast.org/dev/reference/as_epidist_estimates_data.md)
+  :
+
+  Create an `epidist_estimates_data` object
+
+- [`as_epidist_estimates_data(`*`<data.frame>`*`)`](https://epidist.epinowcast.org/dev/reference/as_epidist_estimates_data.data.frame.md)
+  :
+
+  Create an `epidist_estimates_data` object from a data frame
+
+- [`as_epidist_estimates_data(`*`<epidist_estimates_data>`*`)`](https://epidist.epinowcast.org/dev/reference/as_epidist_estimates_data.epidist_estimates_data.md)
+  :
+
+  Return an `epidist_estimates_data` object unchanged
+
+- [`as_epidist_estimates_data(`*`<epidist_multivariate>`*`)`](https://epidist.epinowcast.org/dev/reference/as_epidist_estimates_data.epidist_multivariate.md)
+  :
+
+  Create an `epidist_estimates_data` object from a multivariate
+  representation
+
+- [`as_epidist_estimates_data(`*`<list>`*`)`](https://epidist.epinowcast.org/dev/reference/as_epidist_estimates_data.list.md)
+  :
+
+  Combine `epidist_estimates_data` objects from several studies
+
+- [`assert_epidist(`*`<epidist_estimates_data>`*`)`](https://epidist.epinowcast.org/dev/reference/assert_epidist.epidist_estimates_data.md)
+  :
+
+  Assert validity of `epidist_estimates_data` objects
+
+- [`epidist_estimates_epireview()`](https://epidist.epinowcast.org/dev/reference/epidist_estimates_epireview.md)
+  :
+
+  Report studies from an `epireview` parameter table
+
+- [`epidist_estimates_parameters()`](https://epidist.epinowcast.org/dev/reference/epidist_estimates_parameters.md)
+  : Report a study that published the parameters of a distribution it
+  fitted
+
+- [`epidist_estimates_summaries()`](https://epidist.epinowcast.org/dev/reference/epidist_estimates_summaries.md)
+  : Report a study that published summaries of its delays
+
+- [`is_epidist_estimates_data()`](https://epidist.epinowcast.org/dev/reference/is_epidist_estimates_data.md)
+  :
+
+  Check if data has the `epidist_estimates_data` class
+
+- [`new_epidist_estimates_data()`](https://epidist.epinowcast.org/dev/reference/new_epidist_estimates_data.md)
+  :
+
+  Class constructor for `epidist_estimates_data` objects
+
+### Multivariate representation
+
+Functions for representing draws of a set of parameters
+
+- [`as_epidist_multivariate()`](https://epidist.epinowcast.org/dev/reference/as_epidist_multivariate.md)
+  :
+
+  Create an `epidist_multivariate` object
+
+- [`as_epidist_multivariate(`*`<data.frame>`*`)`](https://epidist.epinowcast.org/dev/reference/as_epidist_multivariate.data.frame.md)
+  :
+
+  Create an `epidist_multivariate` object from a data frame of draws
+
+- [`as_epidist_multivariate(`*`<matrix>`*`)`](https://epidist.epinowcast.org/dev/reference/as_epidist_multivariate.matrix.md)
+  :
+
+  Create an `epidist_multivariate` object from a matrix of draws
+
+- [`assert_epidist(`*`<epidist_multivariate>`*`)`](https://epidist.epinowcast.org/dev/reference/assert_epidist.epidist_multivariate.md)
+  :
+
+  Assert validity of `epidist_multivariate` objects
+
+- [`is_epidist_multivariate()`](https://epidist.epinowcast.org/dev/reference/is_epidist_multivariate.md)
+  :
+
+  Check if an object has the `epidist_multivariate` class
+
+- [`new_epidist_multivariate()`](https://epidist.epinowcast.org/dev/reference/new_epidist_multivariate.md)
+  :
+
+  Class constructor for `epidist_multivariate` objects
+
+- [`print(`*`<epidist_multivariate>`*`)`](https://epidist.epinowcast.org/dev/reference/print.epidist_multivariate.md)
+  :
+
+  Print an `epidist_multivariate` object
+
+- [`vcov(`*`<epidist_multivariate>`*`)`](https://epidist.epinowcast.org/dev/reference/vcov.epidist_multivariate.md)
+  :
+
+  The covariance matrix of an `epidist_multivariate` object
+
 ## Models
 
 ### Naive model
@@ -91,6 +216,14 @@ Specific methods for the naive model
 
   Define the model-specific component of an `epidist` custom formula for
   the naive model
+
+- [`epidist_newdata(`*`<epidist_naive_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_naive_model.md)
+  :
+
+  Build `newdata` for the naive model
+
+- [`epidist_stancode(`*`<epidist_naive_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_stancode.epidist_naive_model.md)
+  : Define the Stan code of the naive model
 
 - [`epidist_transform_data_model(`*`<epidist_naive_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_transform_data_model.epidist_naive_model.md)
   : Transform data for the naive model
@@ -138,6 +271,11 @@ Specific methods for the latent model
 - [`epidist_model_prior(`*`<epidist_latent_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_latent_model.md)
   : Model specific prior distributions for latent models
 
+- [`epidist_newdata(`*`<epidist_latent_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_latent_model.md)
+  :
+
+  Build `newdata` for the latent model
+
 - [`is_epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/is_epidist_latent_model.md)
   :
 
@@ -178,6 +316,11 @@ Specific methods for the marginal model
   Define the model-specific component of an `epidist` custom formula for
   the marginal model
 
+- [`epidist_newdata(`*`<epidist_marginal_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_marginal_model.md)
+  :
+
+  Build `newdata` for the marginal model
+
 - [`epidist_transform_data_model(`*`<epidist_marginal_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_transform_data_model.epidist_marginal_model.md)
   : Transform data for the marginal model
 
@@ -191,6 +334,73 @@ Specific methods for the marginal model
 
   Class constructor for `epidist_marginal_model` objects
 
+### Meta model
+
+Specific methods for the meta model
+
+- [`as_epidist_meta_model(`*`<NULL>`*`)`](https://epidist.epinowcast.org/dev/reference/as_epidist_meta_model.NULL.md)
+  : The meta model method for summary estimates only
+
+- [`as_epidist_meta_model()`](https://epidist.epinowcast.org/dev/reference/as_epidist_meta_model.md)
+  :
+
+  Convert an object to an `epidist_meta_model` object
+
+- [`as_epidist_meta_model(`*`<epidist_aggregate_data>`*`)`](https://epidist.epinowcast.org/dev/reference/as_epidist_meta_model.epidist_aggregate_data.md)
+  :
+
+  The meta model method for `epidist_aggregate_data` objects
+
+- [`as_epidist_meta_model(`*`<epidist_estimates_data>`*`)`](https://epidist.epinowcast.org/dev/reference/as_epidist_meta_model.epidist_estimates_data.md)
+  :
+
+  The meta model method for `epidist_estimates_data` objects
+
+- [`as_epidist_meta_model(`*`<epidist_linelist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/as_epidist_meta_model.epidist_linelist_data.md)
+  :
+
+  The meta model method for `epidist_linelist_data` objects
+
+- [`assert_epidist(`*`<epidist_meta_model>`*`)`](https://epidist.epinowcast.org/dev/reference/assert_epidist.epidist_meta_model.md)
+  :
+
+  Assert validity of `epidist_meta_model` objects
+
+- [`epidist_family_model(`*`<epidist_meta_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.epidist_meta_model.md)
+  :
+
+  Create the model-specific component of an `epidist` custom family
+
+- [`epidist_formula_model(`*`<epidist_meta_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_formula_model.epidist_meta_model.md)
+  :
+
+  Define the model-specific component of an `epidist` custom formula for
+  the meta model
+
+- [`epidist_meta_leave_one_out()`](https://epidist.epinowcast.org/dev/reference/epidist_meta_leave_one_out.md)
+  : Refit a meta model leaving each study out in turn
+
+- [`epidist_model_prior(`*`<epidist_meta_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_meta_model.md)
+  : Model specific prior distributions for the meta model
+
+- [`epidist_newdata(`*`<epidist_meta_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_meta_model.md)
+  :
+
+  Build `newdata` for the meta model
+
+- [`epidist_transform_data_model(`*`<epidist_meta_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_transform_data_model.epidist_meta_model.md)
+  : Transform data for the meta model
+
+- [`is_epidist_meta_model()`](https://epidist.epinowcast.org/dev/reference/is_epidist_meta_model.md)
+  :
+
+  Check if data has the `epidist_meta_model` class
+
+- [`new_epidist_meta_model()`](https://epidist.epinowcast.org/dev/reference/new_epidist_meta_model.md)
+  :
+
+  Class constructor for `epidist_meta_model` objects
+
 ## Model fitting
 
 ### Model fitting
@@ -202,26 +412,78 @@ Functions for fitting delay distribution models using `brms`
 
   Fit epidemiological delay distributions using a `brms` interface
 
+### Prediction data
+
+Functions for building `newdata` to predict from
+
+- [`epidist_newdata()`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.md)
+  :
+
+  Build `newdata` for prediction from an `epidist` data object
+
+- [`epidist_newdata(`*`<default>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.default.md)
+  :
+
+  Default method for building `newdata`
+
+- [`epidist_newdata(`*`<epidist_latent_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_latent_model.md)
+  :
+
+  Build `newdata` for the latent model
+
+- [`epidist_newdata(`*`<epidist_marginal_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_marginal_model.md)
+  :
+
+  Build `newdata` for the marginal model
+
+- [`epidist_newdata(`*`<epidist_meta_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_meta_model.md)
+  :
+
+  Build `newdata` for the meta model
+
+- [`epidist_newdata(`*`<epidist_naive_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_naive_model.md)
+  :
+
+  Build `newdata` for the naive model
+
 ### Postprocess
 
 Functions for postprocessing model output
 
-- [`add_mean_sd()`](https://epidist.epinowcast.org/dev/reference/add_mean_sd.md)
-  : Add natural scale mean and standard deviation parameters
-- [`add_mean_sd(`*`<default>`*`)`](https://epidist.epinowcast.org/dev/reference/add_mean_sd.default.md)
-  : Default method for add natural scale parameters
-- [`add_mean_sd(`*`<gamma_samples>`*`)`](https://epidist.epinowcast.org/dev/reference/add_mean_sd.gamma_samples.md)
-  : Add natural scale mean and standard deviation parameters for a Gamma
-  model
-- [`add_mean_sd(`*`<lognormal_samples>`*`)`](https://epidist.epinowcast.org/dev/reference/add_mean_sd.lognormal_samples.md)
-  : Add natural scale mean and standard deviation parameters for a
-  lognormal model
-- [`add_mean_sd(`*`<weibull_samples>`*`)`](https://epidist.epinowcast.org/dev/reference/add_mean_sd.weibull_samples.md)
-  : Add natural scale mean and standard deviation parameters for a
-  Weibull model
-- [`predict_delay_parameters()`](https://epidist.epinowcast.org/dev/reference/predict_delay_parameters.md)
-  [`predict_dpar()`](https://epidist.epinowcast.org/dev/reference/predict_delay_parameters.md)
-  : Extract samples of the delay distribution parameters
+- [`add_summaries()`](https://epidist.epinowcast.org/dev/reference/add_summaries.md)
+  : Add natural scale summaries of the delay distribution
+
+- [`as_dist_spec(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/as_dist_spec.epidist_fit.md)
+  :
+
+  Export a fitted delay distribution as a `distspec` distribution
+
+- [`delay_parameter_draws()`](https://epidist.epinowcast.org/dev/reference/delay_parameter_draws.md)
+  [`add_delay_parameter_draws()`](https://epidist.epinowcast.org/dev/reference/delay_parameter_draws.md)
+  : Posterior draws of the delay distribution parameters
+
+- [`delay_summary_draws()`](https://epidist.epinowcast.org/dev/reference/delay_summary_draws.md)
+  : Posterior draws of the delay distribution, summarised
+
+- [`` `[`( ``*`<epidist_delay_draws>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_delay_draws.md)
+  [`` `names<-`( ``*`<epidist_delay_draws>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_delay_draws.md)
+  [`dplyr_reconstruct(`*`<epidist_delay_draws>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_delay_draws.md)
+  [`dplyr_row_slice(`*`<epidist_delay_draws>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_delay_draws.md)
+  [`dplyr_col_modify(`*`<epidist_delay_draws>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_delay_draws.md)
+  [`group_by(`*`<epidist_delay_draws>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_delay_draws.md)
+  [`ungroup(`*`<epidist_delay_draws>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_delay_draws.md)
+  :
+
+  Keep the `epidist_delay_draws` class through `dplyr` verbs
+
+- [`epidist_draw_index()`](https://epidist.epinowcast.org/dev/reference/epidist_draw_index.md)
+  : Chain, iteration and draw of each posterior draw
+
+- [`epidist_strata()`](https://epidist.epinowcast.org/dev/reference/epidist_strata.md)
+  : Unique combinations of the predictors in a model
+
+- [`epidist_meta_leave_one_out()`](https://epidist.epinowcast.org/dev/reference/epidist_meta_leave_one_out.md)
+  : Refit a meta model leaving each study out in turn
 
 ### Diagnostic functions
 
@@ -229,6 +491,34 @@ Functions for postprocessing model output
   :
 
   Diagnostics for `epidist_fit` models
+
+## Plotting
+
+### Plotting
+
+Functions for plotting data and posterior draws
+
+- [`epidist_palette()`](https://epidist.epinowcast.org/dev/reference/epidist_plot_style.md)
+  [`scale_colour_epidist()`](https://epidist.epinowcast.org/dev/reference/epidist_plot_style.md)
+  [`scale_color_epidist()`](https://epidist.epinowcast.org/dev/reference/epidist_plot_style.md)
+  [`theme_epidist()`](https://epidist.epinowcast.org/dev/reference/epidist_plot_style.md)
+  : The colour palette, colour scale and theme of the package plots
+- [`plot(`*`<epidist_delay_draws>`*`)`](https://epidist.epinowcast.org/dev/reference/plot.epidist_delay_draws.md)
+  [`autoplot(`*`<epidist_delay_draws>`*`)`](https://epidist.epinowcast.org/dev/reference/plot.epidist_delay_draws.md)
+  : Plot posterior draws of the delay distribution
+- [`plot_delays()`](https://epidist.epinowcast.org/dev/reference/plot_delays.md)
+  : Plot the observed delay distribution
+- [`plot_delays(`*`<default>`*`)`](https://epidist.epinowcast.org/dev/reference/plot_delays.default.md)
+  : Default method for plotting observed delays
+- [`plot_delays(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/plot_delays.epidist_fit.md)
+  : Plot the delays a fitted model predicts over the delays it was
+  fitted to
+- [`plot_delays(`*`<epidist_linelist_data>`*`)`](https://epidist.epinowcast.org/dev/reference/plot_delays.epidist_linelist_data.md)
+  : Plot the observed delays of a dataset
+- [`plot_delays(`*`<list>`*`)`](https://epidist.epinowcast.org/dev/reference/plot_delays.list.md)
+  : Compare the observed delays of several datasets
+- [`plot_events()`](https://epidist.epinowcast.org/dev/reference/plot_events.md)
+  : Plot the primary and secondary event windows of each case
 
 ## Model specification
 
@@ -242,7 +532,6 @@ Functions related to specifying custom `brms` families
   Define `epidist` family
 
 - [`epidist_family_model()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.md)
-  [`epidist_formula_model()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.md)
   :
 
   The model-specific parts of an
@@ -252,32 +541,45 @@ Functions related to specifying custom `brms` families
 - [`epidist_family_model(`*`<default>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.default.md)
   : Default method for defining a model specific family
 
-- [`epidist_family_param()`](https://epidist.epinowcast.org/dev/reference/epidist_family_param.md)
-  :
-
-  Reparameterise an `epidist` family to align `brms` and Stan
-
 - [`epidist_family_param(`*`<default>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_family_param.default.md)
   : Default method for families which do not require a
   reparameterisation
+
+- [`epidist_family_param(`*`<gengamma>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_family_param.gengamma.md)
+  :
+
+  Method for the
+  [`gengamma()`](https://epidist.epinowcast.org/dev/reference/gengamma.md)
+  family
+
+- [`gengamma()`](https://epidist.epinowcast.org/dev/reference/gengamma.md)
+  : Generalised gamma delay distribution family
 
 ### Formula
 
 Functions related to specifying custom `brms` formula
 
-- [`epidist_family_model()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.md)
-  [`epidist_formula_model()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.md)
-  :
-
-  The model-specific parts of an
-  [`epidist_family()`](https://epidist.epinowcast.org/dev/reference/epidist_family.md)
-  call
-
 - [`epidist_formula()`](https://epidist.epinowcast.org/dev/reference/epidist_formula.md)
   : Define a model specific formula
 
+- [`epidist_formula_model()`](https://epidist.epinowcast.org/dev/reference/epidist_formula_model.md)
+  :
+
+  The model-specific parts of an
+  [`epidist_formula()`](https://epidist.epinowcast.org/dev/reference/epidist_formula.md)
+  call
+
 - [`epidist_formula_model(`*`<default>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_formula_model.default.md)
   : Default method for defining a model specific formula
+
+### Primary event distributions
+
+Functions describing the supported primary event distributions
+
+- [`epidist_primary()`](https://epidist.epinowcast.org/dev/reference/epidist_primary.md)
+  : Describe a primary event distribution
+- [`epidist_primary_stancode()`](https://epidist.epinowcast.org/dev/reference/epidist_primary_stancode.md)
+  : Stan arguments of a primary event distribution
 
 ### Prior distributions
 
@@ -287,12 +589,16 @@ Functions for specifying prior distributions
   : Family specific prior distributions
 - [`epidist_family_prior(`*`<default>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_family_prior.default.md)
   : Default family specific prior distributions
+- [`epidist_family_prior(`*`<gengamma>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_family_prior.gengamma.md)
+  : Family specific prior distributions for the generalised gamma family
 - [`epidist_family_prior(`*`<lognormal>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_family_prior.lognormal.md)
   : Family specific prior distributions for the lognormal family
 - [`epidist_model_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.md)
   : Model specific prior distributions
 - [`epidist_model_prior(`*`<default>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.default.md)
   : Default model specific prior distributions
+- [`epidist_model_prior(`*`<epidist_meta_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_meta_model.md)
+  : Model specific prior distributions for the meta model
 - [`epidist_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_prior.md)
   : Define custom prior distributions for epidist models
 
@@ -311,9 +617,6 @@ Functions for specifying custom Stan code to put into `brms`
 
 Transform data using the formula and family information
 
-- [`epidist_transform_data()`](https://epidist.epinowcast.org/dev/reference/epidist_transform_data.md)
-  : Transform data for an epidist model
-
 - [`epidist_transform_data_model()`](https://epidist.epinowcast.org/dev/reference/epidist_transform_data_model.md)
   :
 
@@ -331,6 +634,11 @@ Generator functions for creating family specific model utilities.
 - [`epidist_gen_log_lik()`](https://epidist.epinowcast.org/dev/reference/epidist_gen_log_lik.md)
   : Create a function to calculate the marginalised log likelihood for
   double censored and truncated delay distributions
+- [`epidist_gen_meta_log_lik()`](https://epidist.epinowcast.org/dev/reference/epidist_gen_meta_log_lik.md)
+  : Create a function to calculate the meta model log likelihood
+- [`epidist_gen_meta_predict()`](https://epidist.epinowcast.org/dev/reference/epidist_gen_meta_predict.md)
+  : Create a function to draw from the meta model posterior predictive
+  distribution
 - [`epidist_gen_posterior_epred()`](https://epidist.epinowcast.org/dev/reference/epidist_gen_posterior_epred.md)
   : Create a function to draw from the expected value of the posterior
   predictive distribution for a model
@@ -351,12 +659,16 @@ Functions used to assert the validity of package objects
 
 Tools for simulating datasets
 
+- [`simulate_dates()`](https://epidist.epinowcast.org/dev/reference/simulate_dates.md)
+  : Convert simulated event times to dates
 - [`simulate_exponential_cases()`](https://epidist.epinowcast.org/dev/reference/simulate_exponential_cases.md)
   : Simulate exponential cases
 - [`simulate_gillespie()`](https://epidist.epinowcast.org/dev/reference/simulate_gillespie.md)
   : Simulate cases from a stochastic SIR model
 - [`simulate_secondary()`](https://epidist.epinowcast.org/dev/reference/simulate_secondary.md)
   : Simulate secondary events based on a delay distribution
+- [`simulate_study()`](https://epidist.epinowcast.org/dev/reference/simulate_study.md)
+  : Simulate the summaries a published study would have reported
 - [`simulate_uniform_cases()`](https://epidist.epinowcast.org/dev/reference/simulate_uniform_cases.md)
   : Simulate cases from a uniform distribution
 

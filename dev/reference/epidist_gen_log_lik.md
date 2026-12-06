@@ -23,8 +23,10 @@ epidist_gen_log_lik(family)
   used in the model. Every family function has a link argument allowing
   users to specify the link function to be applied on the response
   variable. If not specified, default links are used. For details of all
-  supported families see `brmsfamily()`. Commonly used, such as
-  [`lognormal()`](https://paulbuerkner.com/brms/reference/brmsfamily.html),
+  supported families see
+  [`brms::brmsfamily()`](https://paulbuerkner.com/brms/reference/brmsfamily.html).
+  Commonly used, such as
+  [`brms::lognormal()`](https://paulbuerkner.com/brms/reference/brmsfamily.html),
   are also reexported as part of `epidist`.
 
 ## Value
@@ -38,6 +40,11 @@ observation. The prep object must have the following variables:
 
 - `vreal3`: secondary event window
 
+- `vreal4`: delay upper bound
+
+- `vreal5`: minimum delay (left truncation point; defaults to 0 if
+  absent)
+
 ## Details
 
 The marginal likelihood accounts for uncertainty in both the primary and
@@ -46,9 +53,11 @@ weighted by their respective uniform distributions.
 
 ## See also
 
-[`brms::log_lik()`](https://paulbuerkner.com/brms/reference/log_lik.brmsfit.html)
+[`brms::log_lik()`](https://mc-stan.org/rstantools/reference/log_lik.html)
 for details on the brms log likelihood interface.
 
 Other gen:
+[`epidist_gen_meta_log_lik()`](https://epidist.epinowcast.org/dev/reference/epidist_gen_meta_log_lik.md),
+[`epidist_gen_meta_predict()`](https://epidist.epinowcast.org/dev/reference/epidist_gen_meta_predict.md),
 [`epidist_gen_posterior_epred()`](https://epidist.epinowcast.org/dev/reference/epidist_gen_posterior_epred.md),
 [`epidist_gen_posterior_predict()`](https://epidist.epinowcast.org/dev/reference/epidist_gen_posterior_predict.md)

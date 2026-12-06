@@ -30,6 +30,10 @@ epidist_formula_model(data, formula, ...)
 
   Additional arguments passed to method.
 
+## Value
+
+A `brmsformula` object.
+
 ## See also
 
 Other latent_model:
@@ -38,5 +42,6 @@ Other latent_model:
 [`as_epidist_latent_model.epidist_linelist_data()`](https://epidist.epinowcast.org/dev/reference/as_epidist_latent_model.epidist_linelist_data.md),
 [`epidist_family_model.epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.epidist_latent_model.md),
 [`epidist_model_prior.epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_latent_model.md),
+[`epidist_newdata.epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_latent_model.md),
 [`is_epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/is_epidist_latent_model.md),
 [`new_epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/new_epidist_latent_model.md)

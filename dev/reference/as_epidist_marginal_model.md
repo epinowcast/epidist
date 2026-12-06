@@ -26,7 +26,13 @@ as_epidist_marginal_model(data, ...)
 
 - ...:
 
-  Additional arguments passed to methods.
+  Additional arguments passed to the methods. These set the primary
+  event distribution and other fitting options; see the methods for the
+  arguments they take.
+
+## Value
+
+An object of class `epidist_marginal_model`.
 
 ## See also
 
@@ -35,6 +41,7 @@ Other marginal_model:
 [`as_epidist_marginal_model.epidist_linelist_data()`](https://epidist.epinowcast.org/dev/reference/as_epidist_marginal_model.epidist_linelist_data.md),
 [`epidist_family_model.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.epidist_marginal_model.md),
 [`epidist_formula_model.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_formula_model.epidist_marginal_model.md),
+[`epidist_newdata.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_marginal_model.md),
 [`epidist_transform_data_model.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_transform_data_model.epidist_marginal_model.md),
 [`is_epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/is_epidist_marginal_model.md),
 [`new_epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/new_epidist_marginal_model.md)

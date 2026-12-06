@@ -5,7 +5,7 @@ Check if data has the `epidist_aggregate_data` class
 ## Usage
 
 ``` r
-is_epidist_aggregate_data(data, ...)
+is_epidist_aggregate_data(data)
 ```
 
 ## Arguments
@@ -14,9 +14,10 @@ is_epidist_aggregate_data(data, ...)
 
   The data to convert
 
-- ...:
+## Value
 
-  Additional arguments
+A logical, `TRUE` if `data` inherits from `epidist_aggregate_data` and
+`FALSE` otherwise.
 
 ## See also
 

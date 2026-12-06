@@ -5,21 +5,20 @@
 The `epidist` package uses Bayesian inference to estimate delay
 distributions and other quantities. Doing Bayesian inference amounts to
 approximating the posterior distribution of each parameter in the
-statistical model[¹](#fn1). A range of methods exist to perform this
+statistical model[^1]. A range of methods exist to perform this
 approximation.
 
-By default, `epidist` uses the No-U-Turn Sampler \[NUTS; Hoffman,
-Gelman, et al. ([2014](#ref-hoffman2014no))\] Hamiltonian Monte Carlo
-(HMC) algorithm. NUTS is an example of a broader class of Markov chain
-Monte Carlo (MCMC) methods. These methods work by simulating from a
-Markov chain with the target posterior distribution as its stationary
-distribution. When MCMC algorithms are run for sufficiently many
-iterations, and have reached convergence, the samples can be treated as
-being drawn from the posterior distribution. Relevant posterior
-quantities such as expectations may then be computed using these
-samples. A drawback of MCMC methods, like NUTS, is that simulations can
-be quite computational intensive, especially for complex models or large
-data.
+By default, `epidist` uses the No-U-Turn Sampler \[NUTS; Hoffman et al.
+([2014](#ref-hoffman2014no))\] Hamiltonian Monte Carlo (HMC) algorithm.
+NUTS is an example of a broader class of Markov chain Monte Carlo (MCMC)
+methods. These methods work by simulating from a Markov chain with the
+target posterior distribution as its stationary distribution. When MCMC
+algorithms are run for sufficiently many iterations, and have reached
+convergence, the samples can be treated as being drawn from the
+posterior distribution. Relevant posterior quantities such as
+expectations may then be computed using these samples. A drawback of
+MCMC methods, like NUTS, is that simulations can be quite computational
+intensive, especially for complex models or large data.
 
 The `epidist` package is built using `brms` ([Bürkner 2017](#ref-brms)),
 which stands for “Bayesian Regression Models using Stan”, where Stan
@@ -48,7 +47,7 @@ updated. Please check `brms` package updates if interested!
 ### 2.1 Laplace method
 
 The Laplace method approximates a posterior distribution by a Gaussian
-distribution centered (by default) at the posterior mode. In Stan, the
+distribution centred (by default) at the posterior mode. In Stan, the
 Gaussian approximation is constructed on the unconstrained parameter
 space (as the domain of a Gaussian distribution is the real line).
 Samples from the Gaussian approximation may then be transformed to the
@@ -63,16 +62,15 @@ of the `CmdStan` User’s Guide for more information.
 
 Automatic differentiation variational inference \[ADVI; Kucukelbir et
 al. ([2017](#ref-kucukelbir2017advi))\] is a type of variational
-inference \[VI; Blei, Kucukelbir, and McAuliffe
-([2017](#ref-blei2017variational))\] algorithm. VI works by restricting
-to a family of distributions, and then selecting the member of that
-family which is the most similar to the posterior distribution. Most
-commonly, and in Stan, (dis-)similarity is measured using the
-Kullback–Leibler (KL) divergence. There are two options for the family
-of distributions, either a fully factorised Gaussian with
-`algorithm = "meanfield"` or a Gaussian with a full-rank covariance
-matrix with `algorithm = "fullrank"`. See the section [Variational
-Inference using
+inference \[VI; Blei et al. ([2017](#ref-blei2017variational))\]
+algorithm. VI works by restricting to a family of distributions, and
+then selecting the member of that family which is the most similar to
+the posterior distribution. Most commonly, and in Stan, (dis-)similarity
+is measured using the Kullback–Leibler (KL) divergence. There are two
+options for the family of distributions, either a fully factorised
+Gaussian with `algorithm = "meanfield"` or a Gaussian with a full-rank
+covariance matrix with `algorithm = "fullrank"`. See the section
+[Variational Inference using
 ADVI](https://mc-stan.org/docs/cmdstan-guide/variational_config.html) of
 the `CmdStan` User’s Guide for more information.
 
@@ -99,7 +97,10 @@ of the `CmdStan` User’s Guide for more information.
 
 In this demonstration, we use the following packages:
 
+Code
+
 ``` r
+
 library(epidist)
 library(ggplot2)
 library(dplyr)
@@ -116,9 +117,12 @@ recommend using this backend for fitting models). To do this, we first
 need to install CmdStan (see the README for more details). We can check
 we have everything we need as follows:
 
+Code
+
 ``` r
+
 cmdstanr::cmdstan_version()
-#> [1] "2.38.0"
+#> [1] "2.40.0"
 ```
 
 We can simulate data to use for fitting models. The example data
@@ -129,7 +133,10 @@ please consult that vignette if interested:
 
 Click to expand for data simulation code
 
+Code
+
 ``` r
+
 meanlog <- 1.8
 sdlog <- 0.5
 obs_time <- 25
@@ -155,7 +162,10 @@ We now prepare the data for fitting with the marginal model. We first
 pre-compile the Stan model so that compilation time is excluded from the
 timing comparisons below.
 
+Code
+
 ``` r
+
 linelist_data <- as_epidist_linelist_data(
   obs_cens_trunc_samp$ptime_lwr,
   obs_cens_trunc_samp$ptime_upr,
@@ -176,7 +186,10 @@ fit_compile <- epidist(
 
 We now perform inference with HMC:
 
+Code
+
 ``` r
+
 t <- proc.time()
 fit_hmc <- update(fit_compile, chains = 4, iter = 2000)
 time_hmc <- proc.time() - t
@@ -187,30 +200,39 @@ you were to call `epidist(data = data)` the result would be the same
 since `"sampling"` (i.e. HMC) is the default value for the `algorithm`
 argument.
 
-Now, we fit[²](#fn2) the same marginal model using each method in
-Section [2](#other). To match the four Markov chains of length 1000 in
-HMC above, we then draw 4000 samples from each approximate posterior.
+Now, we fit[^2] the same marginal model using each method in Section
+[2](#other). To match the four Markov chains of length 1000 in HMC
+above, we then draw 4000 samples from each approximate posterior.
+
+Code
 
 ``` r
+
 t <- proc.time()
 fit_laplace <- update(
-  fit_compile, algorithm = "laplace", draws = 4000
+  fit_compile,
+  algorithm = "laplace", draws = 4000
 )
 time_laplace <- proc.time() - t
 
 t <- proc.time()
 fit_advi <- update(
-  fit_compile, algorithm = "meanfield", draws = 4000
+  fit_compile,
+  algorithm = "meanfield", draws = 4000
 )
 time_advi <- proc.time() - t
 ```
 
 For the Pathfinder algorithm we will set `num_paths = 1`.
 
+Code
+
 ``` r
+
 t <- proc.time()
 fit_pathfinder <- update(
-  fit_compile, algorithm = "pathfinder", draws = 4000,
+  fit_compile,
+  algorithm = "pathfinder", draws = 4000,
   chains = 1
 )
 time_pathfinder <- proc.time() - t
@@ -223,7 +245,10 @@ post-processing straightforward.
 
 Click to expand for code to extract posterior draws
 
+Code
+
 ``` r
+
 fits <- list(
   HMC = fit_hmc,
   Laplace = fit_laplace,
@@ -233,7 +258,9 @@ fits <- list(
 
 draws <- imap(fits, function(fit, name) {
   draws <- fit |>
-    predict_delay_parameters() |>
+    epidist_strata() |>
+    add_delay_parameter_draws(fit) |>
+    add_summaries() |>
     as.data.frame() |>
     pivot_longer(
       cols = c("mu", "sigma", "mean", "sd"),
@@ -253,7 +280,10 @@ draws <- bind_rows(draws)
 The mean estimated value of each parameter, from each method, is as
 follows.
 
+Code
+
 ``` r
+
 pars <- draws |>
   group_by(method, parameter) |>
   summarise(value = mean(value)) |>
@@ -264,9 +294,9 @@ pars
 #> # A tibble: 4 × 3
 #>   method        mu sigma
 #>   <fct>      <dbl> <dbl>
-#> 1 HMC         1.75 0.459
+#> 1 HMC         1.75 0.460
 #> 2 Laplace     1.74 0.455
-#> 3 ADVI        1.77 0.513
+#> 3 ADVI        1.77 0.420
 #> 4 Pathfinder  1.74 0.456
 ```
 
@@ -275,7 +305,10 @@ Figure [3.1](#fig:posterior).
 
 Click to expand for code to create posterior distribution plot
 
+Code
+
 ``` r
+
 p_posterior <- draws |>
   ggplot(aes(x = value, col = method)) +
   stat_slabinterval(density = "histogram", breaks = 30, alpha = 0.8) +
@@ -287,13 +320,16 @@ p_posterior <- draws |>
   theme(legend.position = "bottom")
 ```
 
+Code
+
 ``` r
+
 p_posterior
 ```
 
 ![Estimated posterior distributions for the mu and sigma parameters
 using each inference method, shown using
-tidybayes::stat_slabinterval().](figures/epidist-posterior-1.png)
+tidybayes::stat_slabinterval().](figures/approx-inference-posterior-1.png)
 
 Figure 3.1: Estimated posterior distributions for the `mu` and `sigma`
 parameters using each inference method, shown using
@@ -307,7 +343,10 @@ delay distribution.
 
 Click to expand for code to create delay PDF plot
 
+Code
+
 ``` r
+
 p_delay_pdf <- pmap_df(
   filter(pars), ~ tibble(
     x = seq(0, 25, by = 0.1),
@@ -322,13 +361,16 @@ p_delay_pdf <- pmap_df(
   theme(legend.position = "bottom")
 ```
 
+Code
+
 ``` r
+
 p_delay_pdf
 ```
 
 ![Delay probability density functions obtained based on the posterior
 mean estimated mu and sigma
-parameters.](figures/epidist-delay-pdf-1.png)
+parameters.](figures/approx-inference-delay-pdf-1.png)
 
 Figure 3.2: Delay probability density functions obtained based on the
 posterior mean estimated `mu` and `sigma` parameters.
@@ -339,7 +381,10 @@ In this example, HMC took a longer time to run than the other methods
 and Pathfinder was the fastest running method. That said, even for HMC
 the computation time in this case is unlikely to be prohibitive.
 
+Code
+
 ``` r
+
 times <- list(
   HMC = time_hmc,
   Laplace = time_laplace,
@@ -349,20 +394,20 @@ times <- list(
 
 times
 #> $HMC
-#>    user  system elapsed 
-#>   8.647   0.279   8.879 
-#> 
+#>    user  system elapsed
+#>  12.128   0.180  12.348
+#>
 #> $Laplace
-#>    user  system elapsed 
-#>   0.926   0.114   1.199 
-#> 
+#>    user  system elapsed
+#>   1.212   0.100   1.486
+#>
 #> $ADVI
-#>    user  system elapsed 
-#>   1.143   0.096   1.328 
-#> 
+#>    user  system elapsed
+#>   1.024   0.064   1.114
+#>
 #> $Pathfinder
-#>    user  system elapsed 
-#>   0.394   0.073   0.537
+#>    user  system elapsed
+#>   0.407   0.061   0.522
 ```
 
 ## 4 Conclusion
@@ -383,10 +428,9 @@ Bürkner, Paul-Christian. 2017. “brms: An R Package for Bayesian
 Multilevel Models Using Stan.” *Journal of Statistical Software* 80 (1):
 1–28. <https://doi.org/10.18637/jss.v080.i01>.
 
-Carpenter, Bob, Andrew Gelman, Matthew D Hoffman, Daniel Lee, Ben
-Goodrich, Michael Betancourt, Marcus A Brubaker, Jiqiang Guo, Peter Li,
-and Allen Riddell. 2017. “Stan: A Probabilistic Programming Language.”
-*Journal of Statistical Software* 76.
+Carpenter, Bob, Andrew Gelman, Matthew D Hoffman, et al. 2017. “Stan: A
+Probabilistic Programming Language.” *Journal of Statistical Software*
+76.
 
 Hoffman, Matthew D, Andrew Gelman, et al. 2014. “The No-u-Turn Sampler:
 Adaptively Setting Path Lengths in Hamiltonian Monte Carlo.” *J. Mach.
@@ -406,12 +450,10 @@ Zhang, Lu, Bob Carpenter, Andrew Gelman, and Aki Vehtari. 2022.
 Machine Learning Research* 23 (306): 1–49.
 [http://jmlr.org/papers/v23/21-0889.html](http://jmlr.org/papers/v23/21-0889.md).
 
-------------------------------------------------------------------------
-
-1.  We are currently developing a vignette explaining the statistical
+[^1]: We are currently developing a vignette explaining the statistical
     model in more detail!
 
-2.  Note that in this section, and above for the MCMC, the output of the
-    call is hidden, but if you were to call these functions yourself
+[^2]: Note that in this section, and above for the MCMC, the output of
+    the call is hidden, but if you were to call these functions yourself
     they would display information about the fitting procedure as it
     occurs

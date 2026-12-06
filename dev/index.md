@@ -1,8 +1,10 @@
 # Estimate epidemiological delay distributions with `brms`
 
 [![Universe](https://epinowcast.r-universe.dev/badges/epidist)](https://epinowcast.r-universe.dev/epidist)
+[![CRAN
+downloads](https://cranlogs.r-pkg.org/badges/grand-total/epidist)](https://cran.r-project.org/package=epidist)
 [![MIT
-license](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/epinowcast/epidist/blob/master/LICENSE.md/)
+license](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/epinowcast/epidist/blob/main/LICENSE.md)
 [![GitHub
 contributors](https://img.shields.io/github/contributors/epinowcast/epidist)](https://github.com/epinowcast/epidist/graphs/contributors)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.14213017.svg)](https://doi.org/10.5281/zenodo.14213017)
@@ -14,64 +16,76 @@ distributions is important for public health policy. These estimates
 influence epidemic situational awareness, control strategies, and
 resource allocation. This package provides methods to address the key
 challenges in estimating these distributions, including truncation,
-interval censoring, and dynamical biases. These issues are frequently
-overlooked, resulting in biased conclusions. Built on top of ‘brms’, it
-allows for flexible modelling including time-varying spatial components
-and partially pooled estimates of demographic characteristics.
+interval censoring, and dynamical biases, following Park et al. (2024)
+[doi:10.1101/2024.01.12.24301247](https://doi.org/10.1101/2024.01.12.24301247)
+and Charniga et al. (2024)
+[doi:10.1371/journal.pcbi.1012520](https://doi.org/10.1371/journal.pcbi.1012520).
+These issues are frequently overlooked, resulting in biased conclusions.
+Built on top of ‘brms’, it allows for flexible modelling including
+time-varying and spatial effects and partially pooled estimates of
+demographic characteristics.
 
 ## Quickstart
 
 To learn more about `epidist` we recommend reading the vignettes in this
 order:
 
-- [Getting started with
-  `epidist`](https://epidist.epinowcast.org/articles/epidist.html)
-- [Using `epidist` to estimate delay between symptom onset and positive
-  test for an Ebola outbreak in Sierra
-  Leone](https://epidist.epinowcast.org/articles/ebola.html)
-- [Approximate Bayesian inference in
-  `epidist`](https://epidist.epinowcast.org/articles/approx-inference.html)
+- To get started, [fitting a delay distribution to individual level
+  data](https://epidist.epinowcast.org/articles/epidist.html).
+- For the models we support and the biases each one corrects, the [model
+  guide](https://epidist.epinowcast.org/articles/model.html).
+- For a worked example on real data, [delays from symptom onset to
+  positive test in an Ebola
+  outbreak](https://epidist.epinowcast.org/articles/ebola.html).
+- For fitting to published estimates, and adjusting them for how each
+  study was estimated, the [meta
+  model](https://epidist.epinowcast.org/articles/meta.html).
+- For faster fits on larger data, [approximate Bayesian
+  inference](https://epidist.epinowcast.org/articles/approx-inference.html).
+- For questions that come up in use, the
+  [FAQ](https://epidist.epinowcast.org/articles/faq.html).
 
 ## Installation
 
 Installing the package
 
-You can install the latest released version using the normal `R`
-function, though you need to point to `r-universe` instead of CRAN:
+You can install the latest released version from CRAN using the standard
+`install.packages` function:
 
 ``` r
-install.packages(
-  "epidist",
-  repos = "https://epinowcast.r-universe.dev"
-)
+
+install.packages("epidist")
 ```
 
-Alternatively, you can use the [`remotes`
-package](https://remotes.r-lib.org/) to install the development version
-from Github (warning! this version may contain breaking changes and/or
-bugs):
+Alternatively, you can install the latest release from our r-universe
+repository:
 
 ``` r
-remotes::install_github(
-  file.path("epinowcast", "epidist"),
-  dependencies = TRUE
-)
+
+install.packages("epidist", repos = "https://epinowcast.r-universe.dev")
+```
+
+To install the development version from GitHub (warning! this version
+may contain breaking changes and/or bugs), use the [`pak`
+package](https://pak.r-lib.org/):
+
+``` r
+
+pak::pak("epinowcast/epidist")
 ```
 
 Similarly, you can install historical versions by specifying the release
-tag (e.g. this installs
-[`0.1.0`](https://github.com/epinowcast/epidist/releases/tag/v0.1.0)):
+tag (e.g.,
+[`v0.4.0`](https://github.com/epinowcast/epidist/releases/tag/v0.4.0)):
 
 ``` r
-remotes::install_github(
-  file.path("epinowcast", "epidist"),
-  dependencies = TRUE, ref = "v0.1.0"
-)
+
+pak::pak("epinowcast/epidist@v0.4.0")
 ```
 
-*Note: You can also use that last approach to install a specific commit
-if needed, e.g. if you want to try out a specific unreleased feature,
-but not the absolute latest developmental version.*
+*Note: You can also use the above approach to install a specific commit
+if needed, for example, if you want to try out a specific unreleased
+feature, but not the absolute latest developmental version.*
 
 Installing CmdStan (optional)
 
@@ -86,8 +100,8 @@ vignette, with other details and support at the [package
 site](https://mc-stan.org/cmdstanr/), but the brief version is:
 
 ``` r
-# if you have not yet installed `epidist`, or you installed it without
-# `Suggests` dependencies
+
+# `cmdstanr` is not a dependency of `epidist`, so install it yourself
 install.packages(
   "cmdstanr",
   repos = c("https://stan-dev.r-universe.dev", getOption("repos"))
@@ -161,17 +175,16 @@ Package citation information
 citation("epidist")
 To cite package 'epidist' in publications use:
 
-  Adam Howes, Park S, Sam Abbott (NULL). _epidist: Estimate
-  Epidemiological Delay Distributions With brms_.
-  doi:10.5281/zenodo.14213017
+  Howes A, Park S, Abbott S (2026). _epidist: Estimate Epidemiological
+  Delay Distributions with 'brms'_. doi:10.5281/zenodo.14213017
   <https://doi.org/10.5281/zenodo.14213017>.
 
 A BibTeX entry for LaTeX users is
 
   @Manual{,
-    title = {epidist: Estimate Epidemiological Delay Distributions With brms},
-    author = {{Adam Howes} and Sang Woo Park and {Sam Abbott}},
-    year = {NULL},
+    title = {epidist: Estimate Epidemiological Delay Distributions with 'brms'},
+    author = {Adam Howes and Sang Woo Park and Sam Abbott},
+    year = {2026},
     doi = {10.5281/zenodo.14213017},
   }
 ```
@@ -180,8 +193,8 @@ If using our methodology, or the methodology on which ours is based,
 please cite the relevant papers. This may include:
 
 - [Estimating epidemiological delay distributions for infectious
-  diseases](https://www.medrxiv.org/content/10.1101/2024.01.12.24301247v1)
-  by Park *et al.* (2024) – if using the latent model
+  diseases](https://doi.org/10.1101/2024.01.12.24301247) by Park *et
+  al.* (2024) – if using the latent model
 - [Best practices for estimating and reporting epidemiological delay
   distributions of infectious diseases using public health surveillance
   and healthcare
@@ -204,6 +217,7 @@ specification. Contributions of any kind are welcome!
 [seabbs](https://github.com/epinowcast/epidist/commits?author=seabbs),
 [athowes](https://github.com/epinowcast/epidist/commits?author=athowes),
 [parksw3](https://github.com/epinowcast/epidist/commits?author=parksw3),
+[claude](https://github.com/epinowcast/epidist/commits?author=claude),
 [sbfnk](https://github.com/epinowcast/epidist/commits?author=sbfnk),
 [cherz4](https://github.com/epinowcast/epidist/commits?author=cherz4),
 [damonbayer](https://github.com/epinowcast/epidist/commits?author=damonbayer),
@@ -215,7 +229,8 @@ specification. Contributions of any kind are welcome!
 [kgostic](https://github.com/epinowcast/epidist/issues?q=is%3Aissue+author%3Akgostic),
 [TimTaylor](https://github.com/epinowcast/epidist/issues?q=is%3Aissue+author%3ATimTaylor),
 [jamesmbaazam](https://github.com/epinowcast/epidist/issues?q=is%3Aissue+author%3Ajamesmbaazam),
-[jonathonmellor](https://github.com/epinowcast/epidist/issues?q=is%3Aissue+author%3Ajonathonmellor)
+[jonathonmellor](https://github.com/epinowcast/epidist/issues?q=is%3Aissue+author%3Ajonathonmellor),
+[RodrigoZepeda](https://github.com/epinowcast/epidist/issues?q=is%3Aissue+author%3ARodrigoZepeda)
 
 ### Issue Contributors
 

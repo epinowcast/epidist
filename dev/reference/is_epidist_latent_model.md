@@ -14,6 +14,11 @@ is_epidist_latent_model(data)
 
   An object
 
+## Value
+
+A logical, `TRUE` if `data` inherits from `epidist_latent_model` and
+`FALSE` otherwise.
+
 ## See also
 
 Other latent_model:
@@ -23,4 +28,5 @@ Other latent_model:
 [`epidist_family_model.epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.epidist_latent_model.md),
 [`epidist_formula_model.epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/epidist_formula_model.epidist_latent_model.md),
 [`epidist_model_prior.epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_latent_model.md),
+[`epidist_newdata.epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_latent_model.md),
 [`new_epidist_latent_model()`](https://epidist.epinowcast.org/dev/reference/new_epidist_latent_model.md)

@@ -8,13 +8,15 @@ to respond promptly!
 
 Click to expand for code to reproduce the examples in this vignette
 
+Code
+
 ``` r
+
 library(epidist)
 library(brms)
 library(dplyr)
 library(ggplot2)
 library(scales)
-library(tidyr)
 
 set.seed(1)
 
@@ -31,44 +33,25 @@ sample_size <- 200
 base_data <- simulate_gillespie(seed = 101)
 base_data$location <- rbinom(n = nrow(base_data), size = 1, prob = 0.5)
 
-# Create location 0 data
-location_0_data <- base_data |>
-  filter(location == 0) |>
-  simulate_secondary(
-    meanlog = meanlog_0,
-    sdlog = sdlog_0
-  ) |>
-  select(case, ptime, delay, stime, location)
+# Simulate a delay from each primary event, with different parameters in
+# each location
+obs <- bind_rows(
+  base_data |>
+    filter(location == 0) |>
+    simulate_secondary(meanlog = meanlog_0, sdlog = sdlog_0),
+  base_data |>
+    filter(location == 1) |>
+    simulate_secondary(meanlog = meanlog_1, sdlog = sdlog_1)
+)
 
-# Create location 1 data
-location_1_data <- base_data |>
-  filter(location == 1) |>
-  simulate_secondary(
-    meanlog = meanlog_1,
-    sdlog = sdlog_1
-  ) |>
-  select(case, ptime, delay, stime, location)
-
-# Combine datasets
-obs_cens_trunc_samp <- bind_rows(location_0_data, location_1_data) |>
-  mutate(
-    ptime_lwr = floor(.data$ptime),
-    ptime_upr = .data$ptime_lwr + 1,
-    stime_lwr = floor(.data$stime),
-    stime_upr = .data$stime_lwr + 1,
-    obs_time = obs_time
-  ) |>
-  filter(.data$stime_upr <= .data$obs_time) |>
+# Floor the event times to daily reporting windows, drop the cases not yet
+# observed at obs_time, and take a sample
+obs_cens_trunc_samp <- obs |>
+  simulate_dates(obs_time = obs_time) |>
+  filter(.data$sdate_upr <= .data$obs_date) |>
   slice_sample(n = sample_size, replace = FALSE)
 
-linelist_data <- as_epidist_linelist_data(
-  obs_cens_trunc_samp$ptime_lwr,
-  obs_cens_trunc_samp$ptime_upr,
-  obs_cens_trunc_samp$stime_lwr,
-  obs_cens_trunc_samp$stime_upr,
-  obs_time = obs_cens_trunc_samp$obs_time,
-  covariates = data.frame(location = obs_cens_trunc_samp$location)
-)
+linelist_data <- as_epidist_linelist_data(obs_cens_trunc_samp)
 data <- as_epidist_marginal_model(linelist_data)
 
 fit <- epidist(
@@ -108,7 +91,10 @@ The function
 may be used to obtain a dataframe of MCMC draws for specified
 parameters.
 
+Code
+
 ``` r
+
 library(posterior)
 draws <- as_draws_df(fit, variable = c("Intercept", "Intercept_sigma"))
 head(draws)
@@ -116,12 +102,12 @@ head(draws)
 
     ## # A draws_df: 6 iterations, 1 chains, and 2 variables
     ##   Intercept Intercept_sigma
-    ## 1       1.8           -0.59
-    ## 2       1.8           -0.56
-    ## 3       1.8           -0.49
-    ## 4       1.8           -0.61
-    ## 5       1.9           -0.53
-    ## 6       1.9           -0.52
+    ## 1       1.9           -0.43
+    ## 2       1.7           -0.64
+    ## 3       1.7           -0.64
+    ## 4       1.7           -0.59
+    ## 5       1.8           -0.60
+    ## 6       1.8           -0.43
     ## # ... hidden reserved variables {'.chain', '.iteration', '.draw'}
 
 #### Using random variables (`rvars`) for uncertainty propagation
@@ -131,7 +117,10 @@ posterior samples as random variables. This approach allows you to
 perform mathematical operations directly with posterior distributions
 while propagating uncertainty.
 
+Code
+
 ``` r
+
 library(posterior)
 # Convert model parameters to rvars
 rv <- as_draws_rvars(fit_location)
@@ -141,9 +130,12 @@ rv$b_Intercept
 ```
 
     ## rvar<500,2>[1] mean ± sd:
-    ## [1] 1.6 ± 0.063
+    ## [1] 1.6 ± 0.066
+
+Code
 
 ``` r
+
 # Calculate the mean delay (on natural scale) for each location
 mean_delay_loc0 <- exp(rv$b_Intercept + 0.5 * exp(rv$b_sigma_Intercept)^2)
 mean_delay_loc1 <- exp(rv$b_Intercept +
@@ -156,25 +148,31 @@ summary(mean_delay_loc0)
     ## # A tibble: 1 × 10
     ##   variable         mean median    sd   mad    q5   q95  rhat ess_bulk ess_tail
     ##   <chr>           <dbl>  <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>    <dbl>    <dbl>
-    ## 1 mean_delay_loc0  5.54   5.48 0.449 0.389  4.95  6.32  1.00     661.     685.
+    ## 1 mean_delay_loc0  5.53   5.47 0.453 0.400  4.91  6.36  1.00     841.     727.
+
+Code
 
 ``` r
+
 summary(mean_delay_loc1)
 ```
 
     ## # A tibble: 1 × 10
     ##   variable         mean median    sd   mad    q5   q95  rhat ess_bulk ess_tail
     ##   <chr>           <dbl>  <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>    <dbl>    <dbl>
-    ## 1 mean_delay_loc1  12.8   11.4  5.45  2.82  8.24  21.4  1.01     208.     197.
+    ## 1 mean_delay_loc1  14.1   11.5  11.6  3.14  8.20  25.4  1.02     179.     137.
+
+Code
 
 ``` r
+
 # Calculate the difference between locations
 delay_diff <- mean_delay_loc1 - mean_delay_loc0
 delay_diff
 ```
 
     ## rvar<500,2>[1] mean ± sd:
-    ## [1] 7.3 ± 5.5
+    ## [1] 8.6 ± 12
 
 For more details, see the [`posterior` package
 documentation](https://mc-stan.org/posterior/articles/rvar.html).
@@ -183,31 +181,39 @@ documentation](https://mc-stan.org/posterior/articles/rvar.html).
 
 The output of a call to `epidist` is compatible with typical Stan
 workflows. We recommend use of the
-[`bayesplot`](http://mc-stan.org/bayesplot/) package for sampling
+[`bayesplot`](https://mc-stan.org/bayesplot/) package for sampling
 diagnostic plots. For example, the function
 [`bayesplot::mcmc_trace()`](https://mc-stan.org/bayesplot/reference/MCMC-traces.html)
 can be used to produce traceplots for specified parameters.
 
+Code
+
 ``` r
+
 library(bayesplot)
 mcmc_trace(fit, pars = c("Intercept", "Intercept_sigma"))
 ```
 
-![](faq_files/figure-html/unnamed-chunk-4-1.png)
+![plot of chunk unnamed-chunk-4](figures/faq-unnamed-chunk-4-1.png)
+
+Figure 1: plot of chunk unnamed-chunk-4
 
 We also provide a function
 [`epidist_diagnostics()`](https://epidist.epinowcast.org/dev/reference/epidist_diagnostics.md)
 which can be used to obtain common diagnostics used to assess the
 quality of a fitted model.
 
+Code
+
 ``` r
+
 epidist_diagnostics(fit)
 ```
 
     ## # A tibble: 1 × 8
     ##    time samples max_rhat divergent_transitions per_divergent_transitions
     ##   <dbl>   <dbl>    <dbl>                 <dbl>                     <dbl>
-    ## 1  2.71    1000     1.00                     0                         0
+    ## 1  3.83    1000     1.01                     0                         0
     ## # ℹ 3 more variables: max_treedepth <dbl>, no_at_max_treedepth <int>,
     ## #   per_at_max_treedepth <dbl>
 
@@ -232,23 +238,56 @@ individual-level format (one row per observation) using
 Then, pass this expanded data to the `newdata` argument of
 [`pp_check()`](https://mc-stan.org/bayesplot/reference/pp_check.html).
 
+Code
+
 ``` r
+
 # Expand the aggregated data to individual-level data
 # Note: We must ensure the weight column 'n' is present but set to 1
 data_expanded <- data |>
   tidyr::uncount(weights = n) |>
   mutate(n = 1)
+```
+
+    ## Warning: ! Dropping the <epidist_marginal_model> class because the object no longer
+    ##   meets its requirements:
+    ## ✖ Assertion on 'names(data)' failed: Names must include the elements
+    ##   {'delay_lwr','delay_upr','delay_min','relative_obs_time','pwindow','swindow','n'},
+    ##   but is missing elements {'n'}.
+    ## ℹ Use the matching `as_epidist_*()` function to recreate the object.
+
+Code
+
+``` r
 
 # Run pp_check with the expanded data
 pp_check(fit, newdata = data_expanded, ndraws = 100)
 ```
 
-![](faq_files/figure-html/unnamed-chunk-6-1.png)
+![plot of chunk unnamed-chunk-6](figures/faq-unnamed-chunk-6-1.png)
+
+Figure 2: plot of chunk unnamed-chunk-6
 
 For more advanced custom visualizations, you can also use
 [`tidybayes::add_predicted_draws()`](https://mjskay.github.io/tidybayes/reference/add_predicted_draws.html)
 as demonstrated in the [“Advanced features with Ebola
 data”](https://epidist.epinowcast.org/articles/ebola.html) vignette.
+
+### What is an observation in the meta model?
+
+[`as_epidist_meta_model()`](https://epidist.epinowcast.org/dev/reference/as_epidist_meta_model.md)
+fits the summaries a study computed from the same delays jointly, so one
+row of the model data is a group of summaries rather than a single
+reported value. This is the same situation as aggregated data, where one
+row stands for many individual delays.
+[`brms::log_lik()`](https://mc-stan.org/rstantools/reference/log_lik.html)
+and [`loo::loo()`](https://mc-stan.org/loo/reference/loo.html) work at
+the row level, so their values are per group, and
+[`pp_check()`](https://mc-stan.org/bayesplot/reference/pp_check.html)
+needs the same care as described above. Predictions for summary rows are
+the reported summary itself rather than a delay, so restrict
+[`pp_check()`](https://mc-stan.org/bayesplot/reference/pp_check.html) to
+the individual level rows of a mixed fit.
 
 ### I’d like to run a simulation study
 
@@ -272,7 +311,7 @@ containing the code for Park et al. ([2024](#ref-park2024estimating)).
 
 ### How are the default priors for `epidist` chosen?
 
-[`brms`](http://paulbuerkner.com/brms/) provides default priors for all
+[`brms`](https://paulbuerkner.com/brms/) provides default priors for all
 parameters. However, some of those priors do not make sense in the
 context of our application. Instead, we used [prior predictive
 checking](https://mc-stan.org/docs/stan-users-guide/posterior-predictive-checks.html)
@@ -285,7 +324,10 @@ For example, for the
 latent individual model, we suggest the following prior distributions
 for the `brms` `mu` and `sigma` intercept parameters:
 
+Code
+
 ``` r
+
 # Note that we export lognormal() as part of epidist hence no need for brms::
 family <- lognormal()
 
@@ -320,7 +362,10 @@ are mostly for internal use!)
 Here are the distributions on the delay distribution mean and standard
 deviation parameters that these prior distributions imply:
 
+Code
+
 ``` r
+
 set.seed(1)
 fit_ppc <- epidist(
   data = data,
@@ -332,82 +377,90 @@ fit_ppc <- epidist(
 )
 ```
 
-``` r
-pred <- predict_delay_parameters(fit_ppc)
+Code
 
-pred |>
-  as.data.frame() |>
-  pivot_longer(
-    cols = c("mu", "sigma", "mean", "sd"),
-    names_to = "parameter",
-    values_to = "value"
-  ) |>
-  filter(parameter %in% c("mean", "sd")) |>
-  ggplot(aes(x = value, y = after_stat(density))) +
-  geom_histogram() +
-  facet_wrap(. ~ parameter, scales = "free") +
-  labs(x = "", y = "Density") +
-  theme_minimal() +
+``` r
+
+pred <- fit_ppc |>
+  epidist_strata() |>
+  add_delay_parameter_draws(fit_ppc) |>
+  add_summaries()
+
+plot(pred, pars = c("mean", "sd")) +
   scale_x_log10(labels = comma)
 ```
 
-    ## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
+![plot of chunk unnamed-chunk-9](figures/faq-unnamed-chunk-9-1.png)
 
-![](faq_files/figure-html/unnamed-chunk-9-1.png)
+Figure 3: plot of chunk unnamed-chunk-9
+
+Code
 
 ``` r
+
 quantile(pred$mean, c(0.01, 0.1, 0.25, 0.5, 0.75, 0.9, 0.99))
 ```
 
-    ##         1%        10%        25%        50%        75%        90%        99% 
+    ##         1%        10%        25%        50%        75%        90%        99%
     ##  0.3172760  0.8667011  1.6163277  3.2461963  6.6291746 12.0852973 34.0415723
 
+Code
+
 ``` r
+
 quantile(pred$sd, c(0.01, 0.1, 0.25, 0.5, 0.75, 0.9, 0.99))
 ```
 
-    ##         1%        10%        25%        50%        75%        90%        99% 
+    ##         1%        10%        25%        50%        75%        90%        99%
     ##  0.1335500  0.3950604  0.7687361  1.7107506  3.9206460  8.1670947 33.4423697
 
 ### How can I assess how sensitive the fitted posterior distribution is to the prior distribution used?
 
 We recommend use of the
-[`priorsense`](https://github.com/n-kall/priorsense) package
+[`priorsense`](https://github.com/stan-dev/priorsense) package
 ([Kallioinen et al. 2024](#ref-kallioinen2024detecting)) to check how
 sensitive the posterior distribution is to perturbations of the prior
 distribution and likelihood using power-scaling analysis:
 
+Code
+
 ``` r
+
 library(priorsense)
 powerscale_plot_dens(fit, variable = c("Intercept", "Intercept_sigma")) +
   theme_minimal()
 ```
 
-![](faq_files/figure-html/unnamed-chunk-10-1.png)
+![plot of chunk unnamed-chunk-10](figures/faq-unnamed-chunk-10-1.png)
+
+Figure 4: plot of chunk unnamed-chunk-10
 
 ## What do the parameters in my model output correspond to?
 
-The `epidist` package uses [`brms`](http://paulbuerkner.com/brms/) to
+The `epidist` package uses [`brms`](https://paulbuerkner.com/brms/) to
 fit models. This means that the model output will include `brms`-style
 names for parameters. Here, we provide a table giving the correspondence
 between the distributional parameter names used in `brms` and those used
 in standard R functions for some common likelihood families.
 
-| Family                                                                   | `brms` parameter | R parameter                    |
-|--------------------------------------------------------------------------|------------------|--------------------------------|
-| [`lognormal()`](https://paulbuerkner.com/brms/reference/brmsfamily.html) | `mu`             | `meanlog`                      |
-| [`lognormal()`](https://paulbuerkner.com/brms/reference/brmsfamily.html) | `sigma`          | `sdlog`                        |
-| [`Gamma()`](https://rdrr.io/r/stats/family.html)                         | `mu`             | `shape / scale`                |
-| [`Gamma()`](https://rdrr.io/r/stats/family.html)                         | `shape`          | `shape`                        |
-| [`weibull()`](https://paulbuerkner.com/brms/reference/brmsfamily.html)   | `mu`             | `scale * gamma(1 + 1 / shape)` |
-| [`weibull()`](https://paulbuerkner.com/brms/reference/brmsfamily.html)   | `shape`          | `shape`                        |
+| Family | `brms` parameter | R parameter |
+|----|----|----|
+| [`lognormal()`](https://paulbuerkner.com/brms/reference/brmsfamily.html) | `mu` | `meanlog` |
+| [`lognormal()`](https://paulbuerkner.com/brms/reference/brmsfamily.html) | `sigma` | `sdlog` |
+| [`Gamma()`](https://rdrr.io/r/stats/family.html) | `mu` | `shape / scale` |
+| [`Gamma()`](https://rdrr.io/r/stats/family.html) | `shape` | `shape` |
+| [`weibull()`](https://paulbuerkner.com/brms/reference/brmsfamily.html) | `mu` | `scale * gamma(1 + 1 / shape)` |
+| [`weibull()`](https://paulbuerkner.com/brms/reference/brmsfamily.html) | `shape` | `shape` |
+| [`gengamma()`](https://epidist.epinowcast.org/dev/reference/gengamma.md) | `mu` | `mu` of [`flexsurv::dgengamma()`](https://chjackson.github.io/flexsurv/reference/GenGamma.html) |
+| [`gengamma()`](https://epidist.epinowcast.org/dev/reference/gengamma.md) | `sigma` | `sigma` |
+| [`gengamma()`](https://epidist.epinowcast.org/dev/reference/gengamma.md) | `Q` | `Q` |
 
 Note that all families in `brms` are parameterised with some measure of
 centrality `mu` as their first parameter. This parameter does not
-necessarily correspond to the mean: hence the provision of a function
-[`add_mean_sd()`](https://epidist.epinowcast.org/dev/reference/add_mean_sd.md)
-within `epidist` to add columns containing the natural scale mean and
-standard deviation to a `data.frame` of draws.
+necessarily correspond to the mean, hence the provision of a function
+[`add_summaries()`](https://epidist.epinowcast.org/dev/reference/add_summaries.md)
+within `epidist` to add columns containing the natural scale mean,
+standard deviation and quantiles to a `data.frame` of draws.
 
 ## How can I generate predictions with my fitted `epidist` model?
 
@@ -415,7 +468,7 @@ It is possible to generate predictions manually by working with [samples
 from the model
 output](https://epidist.epinowcast.org/articles/faq.html#i-would-like-to-work-with-the-samples-output).
 However this is tricky to do, and so where possible we recommend using
-the [`tidybayes`](http://mjskay.github.io/tidybayes/) package. In
+the [`tidybayes`](https://mjskay.github.io/tidybayes/) package. In
 particular, following functions may be useful:
 
 1.  [`tidybayes::add_epred_draws()`](https://mjskay.github.io/tidybayes/reference/add_predicted_draws.html)
@@ -434,27 +487,24 @@ the delay that would be observed with a double censored observation
 process (in which the primary and secondary censoring windows are both
 one) then:
 
+Code
+
 ``` r
+
 library(tidybayes)
-```
-
-    ## 
-    ## Attaching package: 'tidybayes'
-
-    ## The following objects are masked from 'package:brms':
-    ## 
-    ##     dstudent_t, pstudent_t, qstudent_t, rstudent_t
-
-``` r
 draws_pmf <- tibble::tibble(
-  relative_obs_time = Inf, pwindow = 1, swindow = 1, delay_upr = NA
+  relative_obs_time = Inf, pwindow = 1, swindow = 1, delay_upr = NA,
+  delay_min = 0
 ) |>
   add_predicted_draws(fit)
 ```
 
     ## Warning: Found infinite values in the data, which may cause issues for Stan.
 
+Code
+
 ``` r
+
 ggplot(draws_pmf, aes(x = .prediction)) +
   geom_bar(aes(y = after_stat(count / sum(count)))) +
   labs(x = "Delay", y = "PMF") +
@@ -462,13 +512,12 @@ ggplot(draws_pmf, aes(x = .prediction)) +
   theme_minimal()
 ```
 
-    ## Warning: Removed 6 rows containing non-finite outside the scale range
-    ## (`stat_count()`).
-
     ## Warning: Removed 1 row containing missing values or values outside the scale range
     ## (`geom_bar()`).
 
-![](faq_files/figure-html/unnamed-chunk-11-1.png)
+![plot of chunk unnamed-chunk-11](figures/faq-unnamed-chunk-11-1.png)
+
+Figure 5: plot of chunk unnamed-chunk-11
 
 Importantly, this functionality is only available for `epidist` models
 using `brms` families that have a `log_lik_censor` method implemented
@@ -483,15 +532,19 @@ tools for computing and visualising marginal effects, contrasts, and
 predictions from regression models. It works with `epidist` models
 because they are built on top of `brms`.
 
-For `epidist` models with covariates, you can use `marginaleffects`
-to: - Compute average marginal effects - Make comparisons between
-different covariate values - Visualise model predictions across the
-range of covariates
+For `epidist` models with covariates, you can use `marginaleffects` to:
+
+- Compute average marginal effects
+- Make comparisons between different covariate values
+- Visualise model predictions across the range of covariates
 
 Here’s a simple example using a model that includes location as a
 covariate:
 
+Code
+
 ``` r
+
 library(marginaleffects)
 
 # Compare outcomes between location categories (0 and 1)
@@ -501,10 +554,15 @@ avg_comparisons(
 )
 ```
 
-    ## 
+    ## Warning: The training data could not be extracted reliably from the model object. Column types, factor levels, or values may have been coerced or altered. It is safer to use `set_modeldata(model, data)` to attach the training data explicitly. Original warning from `insight::get_data()`: Could not recover model data from environment. Please make sure your
+    ##   data is available in your workspace.
+    ##   Trying to retrieve data from the model frame now. Original warning from `insight::get_data()`: Following potential variables could not be found in the data: n) +
+    ##   vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min This warning appears once per session.
+
+    ##
     ##  Estimate 2.5 % 97.5 %
-    ##      5.86  2.21   20.2
-    ## 
+    ##      6.02  2.12   29.8
+    ##
     ## Term: location
     ## Type: response
     ## Comparison: 1 - 0
@@ -519,11 +577,14 @@ The `cmdstanr` backend is typically more performant than the default
 CmdStan (see the README for more details). We can check we have
 everything we need as follows:
 
+Code
+
 ``` r
+
 cmdstanr::cmdstan_version()
 ```
 
-    ## [1] "2.38.0"
+    ## [1] "2.40.0"
 
 ### References
 
@@ -531,7 +592,7 @@ Kallioinen, Noa, Topi Paananen, Paul-Christian Bürkner, and Aki Vehtari.
 2024. “Detecting and Diagnosing Prior and Likelihood Sensitivity with
 Power-Scaling.” *Statistics and Computing* 34 (1): 57.
 
-Park, Sang Woo, Andrei R. Akhmetzhanov, Kelly Charniga, Anne Cori,
-Nicholas G. Davies, Jonathan Dushoff, Sebastian Funk, et al. 2024.
+Park, Sang Woo, Andrei R. Akhmetzhanov, Kelly Charniga, et al. 2024.
 “Estimating Epidemiological Delay Distributions for Infectious
-Diseases.” *medRxiv*. <https://doi.org/10.1101/2024.01.12.24301247>.
+Diseases.” *medRxiv*, ahead of print.
+<https://doi.org/10.1101/2024.01.12.24301247>.
