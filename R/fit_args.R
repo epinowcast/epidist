@@ -7,8 +7,8 @@
 #' A model that needs its own defaults, such as initial values, or that cannot
 #' use an option, such as threading, can add a method. A method should keep any
 #' argument the user gave unless the model cannot use it, and say so when it
-#' drops one. [update.epidist_fit()] does not call it, as a fit keeps the
-#' arguments it was fitted with and `update()` passes its own on to `brms`.
+#' drops one. [update.epidist_fit()] calls it too, so a refit gets the same
+#' adjustments.
 #'
 #' @param data The transformed data, the output of
 #'   [epidist_transform_data_model()].

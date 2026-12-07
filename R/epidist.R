@@ -113,6 +113,9 @@ epidist <- function(
   ))
   # First, so that methods for `epidist_fit` come before those for `brmsfit`.
   class(fit) <- c("epidist_fit", class(fit))
+  # `brms` keeps the data as a plain data frame, so `update()` needs the
+  # model's class to dispatch `epidist_fit_args()`.
+  attr(fit, "epidist_model_class") <- class(transformed_data)
   return(fit)
 }
 
@@ -126,8 +129,8 @@ epidist <- function(
 #' `brms` keeps the `stan_model_args` of a fit when it recompiles, but the
 #' `rstan` backend takes the header through the `PKG_CXXFLAGS` environment
 #' variable, which is set here while the model compiles.
-#' It does not call [epidist_fit_args()]: the arguments given here are passed
-#' on to `brms` as they are.
+#' It adjusts the arguments through [epidist_fit_args()], as [epidist()]
+#' does, so a refit gets the same model defaults.
 #'
 #' @param object A fitted model of class `epidist_fit`.
 #'
@@ -141,23 +144,54 @@ epidist <- function(
 update.epidist_fit <- function(object, ...) {
   compile_env <- .capture_compile_env()
   on.exit(.restore_compile_env(compile_env), add = TRUE)
-  dots <- list(...)
-  backend <- dots$backend
+  model <- attr(object, "epidist_model_class")
+  fit_args <- epidist_fit_args(
+    .update_data(object, list(...)$newdata), list(...),
+    family = object$family, formula = object$formula
+  )
+  backend <- fit_args$backend
   if (is.null(backend)) {
     backend <- object$backend
   }
   stan_model_args <- .set_compile_args(
     object$model,
     backend = backend,
-    stan_model_args = dots$stan_model_args
+    stan_model_args = fit_args$stan_model_args
   )
-  fit <- if (is.null(dots$stan_model_args)) {
-    NextMethod()
-  } else {
-    NextMethod(stan_model_args = stan_model_args)
+  if (!is.null(fit_args$stan_model_args)) {
+    fit_args$stan_model_args <- stan_model_args
   }
+  update_brmsfit <- utils::getS3method("update", "brmsfit")
+  fit <- do.call(update_brmsfit, c(list(object), fit_args))
   class(fit) <- unique(c("epidist_fit", class(fit)))
+  attr(fit, "epidist_model_class") <- model
   return(fit)
+}
+
+#' The data an `update()` dispatches `epidist_fit_args()` on
+#'
+#' `brms` keeps the data of a fit as a plain data frame, so it takes the
+#' class of the model the fit was made with.
+#'
+#' @param object A fitted model of class `epidist_fit`.
+#'
+#' @param newdata The `newdata` given to `update()`, or `NULL`.
+#'
+#' @returns `newdata`, or the data of `object`, with the model's class.
+#'
+#' @keywords internal
+.update_data <- function(object, newdata = NULL) {
+  out <- newdata
+  if (is.null(out)) {
+    out <- object$data
+  }
+  model <- setdiff(
+    attr(object, "epidist_model_class"), c("tbl_df", "tbl", "data.frame")
+  )
+  if (length(model) > 0 && !inherits(out, model[1])) {
+    class(out) <- unique(c(model, class(out)))
+  }
+  return(out)
 }
 
 #' Set up compiling a model with the `primarycensored` C++ header

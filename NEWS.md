@@ -9,7 +9,7 @@
 - `epidist_delay_family()` returns the delay distribution behind a model's family, or behind a family name such as `"lognormal"`.
 Packages with their own custom family can add a method for it, so that `delay_summary_draws()` and `add_summaries()` work on their fits without a `family` argument (#837).
 - `epidist()` passes the merged prior to `epidist_stancode()` as `prior`, so a model whose Stan code or data depend on the prior can read the one the fit will use (#849).
-- `epidist_fit_args()` lets a model adjust the arguments `epidist()` passes on to `brms::brm()`, for example to set its own initial values or to fit without threading when it cannot use it.
+- `epidist_fit_args()` lets a model adjust the arguments `epidist()` and `update()` pass on to `brms`, for example to set its own initial values or to fit without threading when it cannot use it.
 - `epidist_family_dist()` gives the R distribution, density, quantile and random generation functions of a delay family, and maps its `brms` distributional parameters to their arguments, so packages extending `epidist` need not keep their own copies (#832).
 
 ## Bug fixes

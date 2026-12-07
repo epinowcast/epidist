@@ -27,8 +27,8 @@ to \code{fn}, such as \code{\link[brms:brm]{brms::brm()}}. The default method re
 A model that needs its own defaults, such as initial values, or that cannot
 use an option, such as threading, can add a method. A method should keep any
 argument the user gave unless the model cannot use it, and say so when it
-drops one. \code{\link[=update.epidist_fit]{update.epidist_fit()}} does not call it, as a fit keeps the
-arguments it was fitted with and \code{update()} passes its own on to \code{brms}.
+drops one. \code{\link[=update.epidist_fit]{update.epidist_fit()}} calls it too, so a refit gets the same
+adjustments.
 }
 \examples{
 data <- sierra_leone_ebola_data |>
