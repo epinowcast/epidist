@@ -59,13 +59,23 @@ test_that("update keeps stan_model_args the caller gives", {
   expect_true(res$seen$args$stan_model_args$allow_undefined)
 })
 
-test_that("update passes its arguments on without epidist_fit_args()", {
+test_that("update applies epidist_fit_args() as epidist() does", {
   fit <- suppressMessages(
     epidist(prep_marginal_obs, backend = "rstan", empty = TRUE)
   )
+  seen <- new.env()
   local_mocked_bindings(epidist_fit_args = function(data, args, ...) {
-    stop("epidist_fit_args() was called", call. = FALSE)
+    assign("data", data, envir = seen)
+    assign("dots", list(...), envir = seen)
+    args$init <- 0
+    args$cores <- NULL
+    return(args)
   })
-  res <- capture_recompile(fit, init = 0)
+  res <- capture_recompile(fit, cores = 3)
   expect_identical(res$seen$args$init, 0)
+  expect_null(res$seen$args$cores)
+  # The method dispatches on the model the fit was made with.
+  expect_s3_class(seen$data, "epidist_marginal_model")
+  expect_identical(seen$dots$family, fit$family)
+  expect_identical(seen$dots$formula, fit$formula)
 })
