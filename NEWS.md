@@ -8,6 +8,7 @@
 - `epidist_primary()` and `epidist_primary_stancode()` describe the supported primary event distributions, and `epidist_draw_index()` numbers posterior draws by chain and iteration as `delay_parameter_draws()` does, for packages that build their own models on `epidist`.
 - `epidist_delay_family()` returns the delay distribution behind a model's family, or behind a family name such as `"lognormal"`.
 Packages with their own custom family can add a method for it, so that `delay_summary_draws()` and `add_summaries()` work on their fits without a `family` argument (#837).
+- `epidist()` passes the merged prior to `epidist_stancode()` as `prior`, so a model whose Stan code or data depend on the prior can read the one the fit will use (#849).
 - `epidist_family_dist()` gives the R distribution, density, quantile and random generation functions of a delay family, and maps its `brms` distributional parameters to their arguments, so packages extending `epidist` need not keep their own copies (#832).
 
 ## Bug fixes

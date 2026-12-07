@@ -5,6 +5,10 @@
 #' as a user you will need this function, but we export it nonetheless to be
 #' transparent about what exactly is happening inside of a call to [epidist()].
 #'
+#' [epidist()] passes the merged prior, the output of [epidist_prior()], as
+#' `prior` in `...`, so a method whose Stan code or data depend on the prior
+#' can read it. Methods that do not need it ignore it.
+#'
 #' @inheritParams epidist
 #' @rdname epidist_stancode
 #' @family stan
