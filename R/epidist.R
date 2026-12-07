@@ -126,6 +126,8 @@ epidist <- function(
 #' `brms` keeps the `stan_model_args` of a fit when it recompiles, but the
 #' `rstan` backend takes the header through the `PKG_CXXFLAGS` environment
 #' variable, which is set here while the model compiles.
+#' It does not call [epidist_fit_args()]: the arguments given here are passed
+#' on to `brms` as they are.
 #'
 #' @param object A fitted model of class `epidist_fit`.
 #'

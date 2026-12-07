@@ -1,11 +1,14 @@
 #' Adjust the arguments a model is fitted with
 #'
 #' This function is used within [epidist()] to adjust the arguments passed on
-#' to `fn`, such as [brms::brm()], before the model is fitted. A model that
-#' needs its own defaults, such as initial values, or that cannot use an
-#' option, such as threading, can add a method. A method should keep any
+#' to `fn`, such as [brms::brm()]. The default method returns them as they are.
+#'
+#' @details
+#' A model that needs its own defaults, such as initial values, or that cannot
+#' use an option, such as threading, can add a method. A method should keep any
 #' argument the user gave unless the model cannot use it, and say so when it
-#' drops one. The default method returns the arguments as they are.
+#' drops one. [update.epidist_fit()] does not call it, as a fit keeps the
+#' arguments it was fitted with and `update()` passes its own on to `brms`.
 #'
 #' @param data The transformed data, the output of
 #'   [epidist_transform_data_model()].

@@ -21,11 +21,14 @@ The named list of arguments to pass to \code{fn}.
 }
 \description{
 This function is used within \code{\link[=epidist]{epidist()}} to adjust the arguments passed on
-to \code{fn}, such as \code{\link[brms:brm]{brms::brm()}}, before the model is fitted. A model that
-needs its own defaults, such as initial values, or that cannot use an
-option, such as threading, can add a method. A method should keep any
+to \code{fn}, such as \code{\link[brms:brm]{brms::brm()}}. The default method returns them as they are.
+}
+\details{
+A model that needs its own defaults, such as initial values, or that cannot
+use an option, such as threading, can add a method. A method should keep any
 argument the user gave unless the model cannot use it, and say so when it
-drops one. The default method returns the arguments as they are.
+drops one. \code{\link[=update.epidist_fit]{update.epidist_fit()}} does not call it, as a fit keeps the
+arguments it was fitted with and \code{update()} passes its own on to \code{brms}.
 }
 \examples{
 data <- sierra_leone_ebola_data |>

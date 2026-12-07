@@ -22,6 +22,8 @@ both backends.
 \code{brms} keeps the \code{stan_model_args} of a fit when it recompiles, but the
 \code{rstan} backend takes the header through the \code{PKG_CXXFLAGS} environment
 variable, which is set here while the model compiles.
+It does not call \code{\link[=epidist_fit_args]{epidist_fit_args()}}: the arguments given here are passed
+on to \code{brms} as they are.
 }
 \seealso{
 Other fit:

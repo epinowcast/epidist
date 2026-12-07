@@ -58,3 +58,14 @@ test_that("update keeps stan_model_args the caller gives", {
   expect_true(res$seen$args$stan_model_args$verbose)
   expect_true(res$seen$args$stan_model_args$allow_undefined)
 })
+
+test_that("update passes its arguments on without epidist_fit_args()", {
+  fit <- suppressMessages(
+    epidist(prep_marginal_obs, backend = "rstan", empty = TRUE)
+  )
+  local_mocked_bindings(epidist_fit_args = function(data, args, ...) {
+    stop("epidist_fit_args() was called", call. = FALSE)
+  })
+  res <- capture_recompile(fit, init = 0)
+  expect_identical(res$seen$args$init, 0)
+})
