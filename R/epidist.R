@@ -82,8 +82,6 @@ epidist <- function(
     prior,
     merge = merge_priors
   )
-  # Passed on so a model whose Stan data depend on a prior, such as an
-  # array size, can read the prior the fit will use.
   epidist_stancode <- epidist_stancode(
     data = transformed_data,
     family = epidist_family,
