@@ -249,3 +249,21 @@ test_that("the marginal, meta and latent models define every Stan function they 
     expect_no_match(code, "(real|vector|int|void) \\w+\\([^(){};]*\\);")
   }
 })
+
+test_that("epidist() passes the merged prior to epidist_stancode()", { # nolint: line_length_linter.
+  seen <- new.env()
+  local_mocked_bindings(epidist_stancode = function(data, ...) {
+    assign("prior", list(...)$prior, envir = seen)
+    return(NULL)
+  })
+  user <- prior(normal(1, 0.5), class = "Intercept")
+  family <- epidist_family(prep_obs, lognormal())
+  formula <- epidist_formula(prep_obs, family = family, formula = mu ~ 1)
+  merged <- epidist_prior(
+    data = epidist_transform_data(prep_obs, family, formula),
+    family = family, formula = formula, user
+  )
+  epidist(prep_obs, prior = user, fn = function(...) list())
+  expect_s3_class(seen$prior, "brmsprior")
+  expect_identical(seen$prior, merged)
+})
