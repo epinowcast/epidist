@@ -90,7 +90,10 @@ epidist <- function(
     formula = epidist_formula,
     prior = epidist_prior
   )
-  dots <- list(...)
+  dots <- epidist_fit_args(
+    transformed_data, list(...),
+    family = epidist_family, formula = epidist_formula
+  )
   backend <- dots$backend
   if (is.null(backend)) {
     backend <- getOption("brms.backend", "rstan")

@@ -72,6 +72,8 @@ summary(fit)
 }
 \seealso{
 Other fit:
+\code{\link[=epidist_fit_args]{epidist_fit_args()}},
+\code{\link[=epidist_fit_args.default]{epidist_fit_args.default()}},
 \code{\link[=update.epidist_fit]{update.epidist_fit()}}
 }
 \concept{fit}
