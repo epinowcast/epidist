@@ -21,9 +21,10 @@ test_that("log_lik and posterior_predict leave out the excluded rows", {
   skip_if_not(fits_available)
   fit <- excluded_fit(fit_marginal)
   n <- nrow(fit_marginal$data)
-  ll <- brms::log_lik(fit, ndraws = 10)
+  ll <- brms::log_lik(fit, draw_ids = 1:10)
   expect_identical(dim(ll), c(10L, n - 2L))
-  expect_identical(ll, brms::log_lik(fit_marginal, ndraws = 10)[, -(1:2)])
+  full <- brms::log_lik(fit_marginal, draw_ids = 1:10)
+  expect_identical(ll, full[, -(1:2)])
   pp <- brms::posterior_predict(fit, ndraws = 5)
   expect_identical(dim(pp), c(5L, n - 2L))
   # A model type that leaves out no rows is unchanged.
