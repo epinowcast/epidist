@@ -20,6 +20,11 @@ is injected into \code{brms} via the \code{stanvars} argument. It is unlikely th
 as a user you will need this function, but we export it nonetheless to be
 transparent about what exactly is happening inside of a call to \code{\link[=epidist]{epidist()}}.
 }
+\details{
+\code{\link[=epidist]{epidist()}} passes the merged prior, the output of \code{\link[=epidist_prior]{epidist_prior()}}, as
+\code{prior} in \code{...}, so a method whose Stan code or data depend on the prior
+can read it. Methods that do not need it ignore it.
+}
 \examples{
 data <- sierra_leone_ebola_data |>
   as_epidist_linelist_data(

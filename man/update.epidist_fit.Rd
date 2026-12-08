@@ -22,9 +22,18 @@ both backends.
 \code{brms} keeps the \code{stan_model_args} of a fit when it recompiles, but the
 \code{rstan} backend takes the header through the \code{PKG_CXXFLAGS} environment
 variable, which is set here while the model compiles.
+It adjusts the arguments through \code{\link[=epidist_fit_args]{epidist_fit_args()}}, as \code{\link[=epidist]{epidist()}}
+does, so a refit gets the same model defaults.
 }
 \seealso{
 Other fit:
-\code{\link[=epidist]{epidist()}}
+\code{\link[=epidist]{epidist()}},
+\code{\link[=epidist_excluded_rows]{epidist_excluded_rows()}},
+\code{\link[=epidist_excluded_rows.default]{epidist_excluded_rows.default()}},
+\code{\link[=epidist_fit_args]{epidist_fit_args()}},
+\code{\link[=epidist_fit_args.default]{epidist_fit_args.default()}},
+\code{\link[=log_lik.epidist_fit]{log_lik.epidist_fit()}},
+\code{\link[=posterior_predict.epidist_fit]{posterior_predict.epidist_fit()}},
+\code{\link[=pp_check.epidist_fit]{pp_check.epidist_fit()}}
 }
 \concept{fit}
