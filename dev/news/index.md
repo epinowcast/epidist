@@ -36,6 +36,30 @@
   [`add_summaries()`](https://epidist.epinowcast.org/dev/reference/add_summaries.md)
   work on their fits without a `family` argument
   ([\#837](https://github.com/epinowcast/epidist/issues/837)).
+- [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+  passes the merged prior to
+  [`epidist_stancode()`](https://epidist.epinowcast.org/dev/reference/epidist_stancode.md)
+  as `prior`, so a model whose Stan code or data depend on the prior can
+  read the one the fit will use
+  ([\#849](https://github.com/epinowcast/epidist/issues/849)).
+- [`epidist_fit_args()`](https://epidist.epinowcast.org/dev/reference/epidist_fit_args.md)
+  lets a model adjust the arguments
+  [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+  and [`update()`](https://rdrr.io/r/stats/update.html) pass on to
+  `brms`, for example to set its own initial values or to fit without
+  threading when it cannot use it.
+- [`epidist_excluded_rows()`](https://epidist.epinowcast.org/dev/reference/epidist_excluded_rows.md)
+  lets a model type name rows of its data that are not observations,
+  such as rows `brms` only uses to evaluate a distributional parameter.
+  [`log_lik()`](https://mc-stan.org/rstantools/reference/log_lik.html),
+  [`posterior_predict()`](https://mc-stan.org/rstantools/reference/posterior_predict.html)
+  and
+  [`pp_check()`](https://mc-stan.org/bayesplot/reference/pp_check.html)
+  on fits from
+  [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+  leave them out, so
+  [`loo()`](https://mc-stan.org/loo/reference/loo.html) counts only the
+  observations.
 - [`epidist_family_dist()`](https://epidist.epinowcast.org/dev/reference/epidist_family_dist.md)
   gives the R distribution, density, quantile and random generation
   functions of a delay family, and maps its `brms` distributional

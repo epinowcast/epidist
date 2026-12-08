@@ -103,6 +103,7 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-draw_strata.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-drop_delay_draws_class.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-drop_epidist_class.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/dot-drop_excluded_cols.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-drop_study.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-epidist_classes.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-epidist_families.html</loc></url>
@@ -152,6 +153,7 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-estimates_vcov.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-estimates_vcov_rows.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-estimates_window_unit.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/dot-excluded_rows.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-expand_dot_formula.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-extract_dpar_terms.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-family_functions_stanvar.html</loc></url>
@@ -350,6 +352,7 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-study_window.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-summarise_n_by_formula.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-unsupported_families.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/dot-update_data.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-validate_data.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-validate_family.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-validate_formula.html</loc></url>
@@ -366,6 +369,8 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_estimates_epireview.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_estimates_parameters.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_estimates_summaries.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/epidist_excluded_rows.default.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/epidist_excluded_rows.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family_dist.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family_model.default.html</loc></url>
@@ -380,6 +385,8 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family_prior.gengamma.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family_prior.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family_prior.lognormal.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/epidist_fit_args.default.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/epidist_fit_args.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_formula.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_formula_model.default.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_formula_model.epidist_latent_model.html</loc></url>
@@ -428,6 +435,7 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/is_epidist_meta_model.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/is_epidist_multivariate.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/is_epidist_naive_model.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/log_lik.epidist_fit.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/new_epidist_aggregate_data.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/new_epidist_estimates_data.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/new_epidist_latent_model.html</loc></url>
@@ -443,6 +451,8 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/plot_delays.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/plot_delays.list.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/plot_events.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/posterior_predict.epidist_fit.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/pp_check.epidist_fit.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/print.epidist_multivariate.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/reexports.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/sierra_leone_ebola_data.html</loc></url>

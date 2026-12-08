@@ -655,6 +655,36 @@ Functions for fitting delay distribution models using `brms`
 
   Fit epidemiological delay distributions using a `brms` interface
 
+- [`epidist_excluded_rows()`](https://epidist.epinowcast.org/dev/reference/epidist_excluded_rows.md)
+  : Rows a model type leaves out of its pointwise summaries
+
+- [`epidist_excluded_rows(`*`<default>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_excluded_rows.default.md)
+  : Default method for the rows a model type leaves out
+
+- [`epidist_fit_args()`](https://epidist.epinowcast.org/dev/reference/epidist_fit_args.md)
+  : Adjust the arguments a model is fitted with
+
+- [`epidist_fit_args(`*`<default>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_fit_args.default.md)
+  : Default method for adjusting the arguments a model is fitted with
+
+- [`log_lik(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/log_lik.epidist_fit.md)
+  :
+
+  Pointwise log-likelihood of a fit from
+  [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+
+- [`posterior_predict(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/posterior_predict.epidist_fit.md)
+  :
+
+  Posterior predictions of a fit from
+  [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+
+- [`pp_check(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/pp_check.epidist_fit.md)
+  :
+
+  Posterior predictive checks of a fit from
+  [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+
 - [`update(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/update.epidist_fit.md)
   :
 

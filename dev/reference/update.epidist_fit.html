@@ -10,12 +10,16 @@ needs to compile, as epidist() does, so a recompiled model keeps it on
 both backends.
 brms keeps the stan_model_args of a fit when it recompiles, but the
 rstan backend takes the header through the PKG_CXXFLAGS environment
-variable, which is set here while the model compiles."><meta property="og:description" content="Calls brms::update.brmsfit() with what the primarycensored C++ header
+variable, which is set here while the model compiles.
+It adjusts the arguments through epidist_fit_args(), as epidist()
+does, so a refit gets the same model defaults."><meta property="og:description" content="Calls brms::update.brmsfit() with what the primarycensored C++ header
 needs to compile, as epidist() does, so a recompiled model keeps it on
 both backends.
 brms keeps the stan_model_args of a fit when it recompiles, but the
 rstan backend takes the header through the PKG_CXXFLAGS environment
-variable, which is set here while the model compiles."><meta property="og:image" content="https://epidist.epinowcast.org/logo.png"><meta name="robots" content="noindex"></head><body>
+variable, which is set here while the model compiles.
+It adjusts the arguments through epidist_fit_args(), as epidist()
+does, so a refit gets the same model defaults."><meta property="og:image" content="https://epidist.epinowcast.org/logo.png"><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -72,7 +76,9 @@ needs to compile, as <code><a href="epidist.html">epidist()</a></code> does, so 
 both backends.</p>
 <p><code>brms</code> keeps the <code>stan_model_args</code> of a fit when it recompiles, but the
 <code>rstan</code> backend takes the header through the <code>PKG_CXXFLAGS</code> environment
-variable, which is set here while the model compiles.</p>
+variable, which is set here while the model compiles.
+It adjusts the arguments through <code><a href="epidist_fit_args.html">epidist_fit_args()</a></code>, as <code><a href="epidist.html">epidist()</a></code>
+does, so a refit gets the same model defaults.</p>
     </div>
 
     <div class="section level2">
@@ -100,7 +106,14 @@ variable, which is set here while the model compiles.</p>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other fit:
-<code><a href="epidist.html">epidist()</a></code></p></div>
+<code><a href="epidist.html">epidist()</a></code>,
+<code><a href="epidist_excluded_rows.html">epidist_excluded_rows()</a></code>,
+<code><a href="epidist_excluded_rows.default.html">epidist_excluded_rows.default()</a></code>,
+<code><a href="epidist_fit_args.html">epidist_fit_args()</a></code>,
+<code><a href="epidist_fit_args.default.html">epidist_fit_args.default()</a></code>,
+<code><a href="log_lik.epidist_fit.html">log_lik.epidist_fit()</a></code>,
+<code><a href="posterior_predict.epidist_fit.html">posterior_predict.epidist_fit()</a></code>,
+<code><a href="pp_check.epidist_fit.html">pp_check.epidist_fit()</a></code></p></div>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
