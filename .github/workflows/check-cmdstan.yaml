@@ -77,11 +77,16 @@ jobs:
           stancode <- epidist::epidist(
             data = dummy_obs, fn = brms::make_stancode
           )
-          mod <- cmdstanr::cmdstan_model(
-            stan_file = cmdstanr::write_stan_file(stancode), compile = FALSE
-          )
+          path <- cmdstanr::write_stan_file(stancode)
+          # cmdstanr 1.0.0 dropped `cmdstan_model(compile = FALSE)`.
           message <- capture.output(
-            mod$check_syntax(pedantic = FALSE),
+            if ("check_syntax_stan_file" %in% getNamespaceExports("cmdstanr")) {
+              cmdstanr::check_syntax_stan_file(path, pedantic = FALSE)
+            } else {
+              cmdstanr::cmdstan_model(
+                stan_file = path, compile = FALSE
+              )$check_syntax(pedantic = FALSE)
+            },
             type = "message"
           )
           # We can't use TRUE here as pendatic check return lots of false
@@ -105,11 +110,16 @@ jobs:
           stancode <- epidist::epidist(
             data = dummy_obs, fn = brms::make_stancode
           )
-          mod <- cmdstanr::cmdstan_model(
-            stan_file = cmdstanr::write_stan_file(stancode), compile = FALSE
-          )
+          path <- cmdstanr::write_stan_file(stancode)
+          # cmdstanr 1.0.0 dropped `cmdstan_model(compile = FALSE)`.
           message <- capture.output(
-            mod$check_syntax(pedantic = FALSE),
+            if ("check_syntax_stan_file" %in% getNamespaceExports("cmdstanr")) {
+              cmdstanr::check_syntax_stan_file(path, pedantic = FALSE)
+            } else {
+              cmdstanr::cmdstan_model(
+                stan_file = path, compile = FALSE
+              )$check_syntax(pedantic = FALSE)
+            },
             type = "message"
           )
           stopifnot(
@@ -135,11 +145,16 @@ jobs:
           stancode <- epidist::epidist(
             data = dummy_obs, fn = brms::make_stancode
           )
-          mod <- cmdstanr::cmdstan_model(
-            stan_file = cmdstanr::write_stan_file(stancode), compile = FALSE
-          )
+          path <- cmdstanr::write_stan_file(stancode)
+          # cmdstanr 1.0.0 dropped `cmdstan_model(compile = FALSE)`.
           message <- capture.output(
-            mod$check_syntax(pedantic = FALSE),
+            if ("check_syntax_stan_file" %in% getNamespaceExports("cmdstanr")) {
+              cmdstanr::check_syntax_stan_file(path, pedantic = FALSE)
+            } else {
+              cmdstanr::cmdstan_model(
+                stan_file = path, compile = FALSE
+              )$check_syntax(pedantic = FALSE)
+            },
             type = "message"
           )
           stopifnot(
@@ -173,11 +188,16 @@ jobs:
           stancode <- epidist::epidist(
             data = dummy_obs, fn = brms::make_stancode
           )
-          mod <- cmdstanr::cmdstan_model(
-            stan_file = cmdstanr::write_stan_file(stancode), compile = FALSE
-          )
+          path <- cmdstanr::write_stan_file(stancode)
+          # cmdstanr 1.0.0 dropped `cmdstan_model(compile = FALSE)`.
           message <- capture.output(
-            mod$check_syntax(pedantic = FALSE),
+            if ("check_syntax_stan_file" %in% getNamespaceExports("cmdstanr")) {
+              cmdstanr::check_syntax_stan_file(path, pedantic = FALSE)
+            } else {
+              cmdstanr::cmdstan_model(
+                stan_file = path, compile = FALSE
+              )$check_syntax(pedantic = FALSE)
+            },
             type = "message"
           )
           stopifnot(
