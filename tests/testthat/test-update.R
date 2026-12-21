@@ -1,9 +1,13 @@
 # `brms::update.brmsfit()` rebuilds a fit through `brms::brm()`. Mocking
 # `brm()` shows what a recompile would be given without compiling a model.
 # The fits are empty, so they get a blank `stanfit` and the sampler settings
-# are given rather than read from the draws.
+# are given rather than read from the draws. The class is looked up in rstan,
+# as only a fit loads its namespace and the integration tests are skipped on
+# CRAN.
 capture_recompile <- function(fit, ...) {
-  fit$fit <- methods::new("stanfit")
+  fit$fit <- methods::new(
+    methods::getClass("stanfit", where = asNamespace("rstan"))
+  )
   seen <- new.env()
   local_mocked_bindings(
     brm = function(...) {
@@ -40,6 +44,9 @@ test_that("update passes rstan the primarycensored C++ header on recompile", {
 
 test_that("update passes cmdstanr the primarycensored C++ header on recompile", { # nolint: line_length_linter.
   skip_if_not_installed("cmdstanr")
+  # brms records the CmdStan version in the fit, even an empty one.
+  cmdstan_path <- getExportedValue("cmdstanr", "cmdstan_path")
+  skip_if(is.null(tryCatch(cmdstan_path(), error = function(e) NULL)))
   fit <- suppressMessages(
     epidist(prep_marginal_obs, backend = "cmdstanr", empty = TRUE)
   )
