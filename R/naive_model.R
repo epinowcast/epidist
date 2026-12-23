@@ -164,11 +164,7 @@ epidist_formula_model.epidist_naive_model <- function(
   ...
 ) {
   # data is only used to dispatch on
-  formula <- stats::update(
-    formula,
-    delay | weights(n) ~ .
-  )
-  return(formula)
+  return(.set_response(formula, quote(delay | weights(n))))
 }
 
 #' Transform data for the naive model

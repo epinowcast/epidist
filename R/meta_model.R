@@ -1161,8 +1161,7 @@ epidist_formula_model.epidist_meta_model <- function(
   ...
 ) {
   formula <- .meta_growth_formula(data, formula)
-  formula <- stats::update(
-    formula,
+  response <- quote(
     delay_lwr |
       weights(n) +
         vint(
@@ -1186,10 +1185,9 @@ epidist_formula_model.epidist_meta_model <- function(
           report_se,
           quantile_p,
           growth_rate
-        ) ~
-      .
+        )
   )
-  return(formula)
+  return(.set_response(formula, response))
 }
 
 #' Whether any summary row of a meta model estimates its growth rate

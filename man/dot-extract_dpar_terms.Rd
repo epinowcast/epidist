@@ -14,6 +14,6 @@ A character vector of unique terms.
 }
 \description{
 This function extracts all unique terms from the right-hand side of all
-distributional parameters in a brms formula.
+distributional and non-linear parameters in a brms formula.
 }
 \keyword{internal}
