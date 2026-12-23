@@ -132,6 +132,10 @@ epidist <- function(
 #' It adjusts the arguments through [epidist_fit_args()], as [epidist()]
 #' does, so a refit gets the same model defaults.
 #'
+#' A `prior` replaces the priors of the fit for the same parameters. The other
+#' priors of the fit are kept, both those the user gave and the defaults
+#' [epidist_prior()] added.
+#'
 #' @param object A fitted model of class `epidist_fit`.
 #'
 #' @param ... Additional arguments passed to [brms::update.brmsfit()].
@@ -145,8 +149,9 @@ update.epidist_fit <- function(object, ...) {
   compile_env <- .capture_compile_env()
   on.exit(.restore_compile_env(compile_env), add = TRUE)
   model <- attr(object, "epidist_model_class")
+  model_data <- .update_data(object, list(...)$newdata)
   fit_args <- epidist_fit_args(
-    .update_data(object, list(...)$newdata), list(...),
+    model_data, list(...),
     family = object$family, formula = object$formula
   )
   backend <- fit_args$backend
@@ -160,6 +165,11 @@ update.epidist_fit <- function(object, ...) {
   )
   if (!is.null(fit_args$stan_model_args)) {
     fit_args$stan_model_args <- stan_model_args
+  }
+  if (brms::is.brmsprior(fit_args$prior)) {
+    .check_model_prior(model_data, fit_args$prior)
+    object$prior <- .update_prior(object$prior, fit_args$prior)
+    fit_args$prior <- NULL
   }
   update_brmsfit <- utils::getS3method("update", "brmsfit")
   fit <- do.call(update_brmsfit, c(list(object), fit_args))
@@ -191,6 +201,26 @@ update.epidist_fit <- function(object, ...) {
   if (length(model) > 0 && !inherits(out, model[1])) {
     class(out) <- unique(c(model, class(out)))
   }
+  return(out)
+}
+
+#' The priors an `update()` with a new `prior` refits with
+#'
+#' `brms` only keeps the priors of a fit that it records as the user's, which
+#' leaves out the defaults of the model and family. Its own defaults are left
+#' out here, as it sets them again for the refit.
+#'
+#' @param old_prior The `brmsprior` object of the fit.
+#'
+#' @inheritParams .replace_prior
+#'
+#' @returns A `brmsprior` object, with the attributes of `old_prior`.
+#'
+#' @keywords internal
+.update_prior <- function(old_prior, prior) {
+  kept <- old_prior[old_prior$source != "default", ]
+  out <- .replace_prior(kept, prior, enforce_presence = FALSE)
+  attr(out, "sample_prior") <- attr(old_prior, "sample_prior")
   return(out)
 }
 

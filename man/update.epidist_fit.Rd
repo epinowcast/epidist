@@ -24,6 +24,10 @@ both backends.
 variable, which is set here while the model compiles.
 It adjusts the arguments through \code{\link[=epidist_fit_args]{epidist_fit_args()}}, as \code{\link[=epidist]{epidist()}}
 does, so a refit gets the same model defaults.
+
+A \code{prior} replaces the priors of the fit for the same parameters. The other
+priors of the fit are kept, both those the user gave and the defaults
+\code{\link[=epidist_prior]{epidist_prior()}} added.
 }
 \seealso{
 Other fit:
