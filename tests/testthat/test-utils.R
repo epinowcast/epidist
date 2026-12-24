@@ -208,6 +208,11 @@ test_that(
     expect_identical(result$y, c("a", "b", "a", "b"))
     expect_identical(result$n, c(2, 3, 4, 1))
 
+    # Test with a variable of a non-linear parameter
+    formula <- bf(mu ~ a * x, a ~ y, nl = TRUE)
+    result <- .summarise_n_by_formula(df, formula = formula)
+    expect_named(result, c("x", "y", "n"))
+
     # Test with both by and formula
     formula <- bf(mu ~ y)
     result <- .summarise_n_by_formula(df, by = "x", formula = formula)

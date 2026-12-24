@@ -91,6 +91,43 @@ test_that("epidist.epidist_marginal_model fits and recovers a sex effect", { # n
   )
 })
 
+test_that("epidist.epidist_marginal_model recovers a sex effect with center = FALSE", { # nolint: line_length_linter.
+  # Note: this test is stochastic. See note at the top of this script
+  skip_on_cran()
+  skip_if_no_fits()
+  fit <- suppressMessages(epidist(
+    data = prep_marginal_obs_sex,
+    formula = bf(mu ~ 1 + sex, center = FALSE) +
+      brms::lf(sigma ~ 1 + sex, center = FALSE),
+    seed = 1,
+    iter = 1000,
+    cores = 2,
+    chains = 2,
+    silent = 2,
+    refresh = 0
+  ))
+  expect_convergence(fit)
+
+  draws <- posterior::as_draws_df(fit$fit)
+  # The centred intercepts `brms` samples by default are not in the model.
+  expect_false(any(c("Intercept", "Intercept_sigma") %in% names(draws)))
+  expect_equal(mean(draws$b_Intercept), meanlog_m, tolerance = 0.3)
+  expect_equal(
+    mean(draws$b_Intercept + draws$b_sex), meanlog_f,
+    tolerance = 0.3
+  )
+  expect_equal(mean(exp(draws$b_sigma_Intercept)), sdlog_m, tolerance = 0.3)
+  expect_equal(
+    mean(exp(draws$b_sigma_Intercept + draws$b_sigma_sex)),
+    sdlog_f,
+    tolerance = 0.3
+  )
+
+  prior <- brms::prior_summary(fit)
+  intercepts <- prior[prior$class == "b" & prior$coef == "Intercept", ]
+  expect_setequal(intercepts$prior, c("normal(1, 1)", "normal(-0.7, 0.4)"))
+})
+
 test_that("epidist.epidist_marginal_model fits the gengamma family and recovers a gamma delay", { # nolint: line_length_linter.
   # Note: this test is stochastic. See note at the top of this script
   skip_on_cran()

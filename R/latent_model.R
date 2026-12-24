@@ -254,11 +254,8 @@ epidist_formula_model.epidist_latent_model <- function(
   formula,
   ...
 ) {
-  formula <- stats::update(
-    formula,
-    delay | vreal(relative_obs_time, pwindow, swindow) ~ .
-  )
-  return(formula)
+  response <- quote(delay | vreal(relative_obs_time, pwindow, swindow))
+  return(.set_response(formula, response))
 }
 
 #' Model specific prior distributions for latent models

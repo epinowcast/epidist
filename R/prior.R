@@ -20,6 +20,28 @@
 #' same parameter and is not checked against the parameters of the model. Note
 #' that the latent model requires a `uniform(0, 1)` prior on its event windows.
 #'
+#' @section Intercepts with `center = FALSE`:
+#' By default `brms` centres the covariates of a formula, so the prior on the
+#' `Intercept` class is a prior on the parameter at the mean of the covariates.
+#' With `center = FALSE` or `sparse = TRUE` in [brms::bf()] or [brms::lf()],
+#' the intercept is instead the coefficient named `Intercept`, which is the
+#' parameter where every covariate is zero and every factor is at its
+#' reference level. The default intercept priors of `epidist` then apply to
+#' this coefficient.
+#'
+#' These defaults describe a plausible delay, so they still make sense where
+#' zero is a value the covariate can take. Where zero is far from the data,
+#' such as for a year, the delay at zero is an extrapolation and the default
+#' also constrains the slope. Centre the covariate yourself, or set a prior
+#' with `set_prior(..., class = "b", coef = "Intercept")`. A prior for all
+#' coefficients (`class = "b"`) does not replace the default of the intercept.
+#' Adding `decomp = "QR"` puts the prior back on the parameter at close to the
+#' mean of the covariates.
+#'
+#' `epidist` has no intercept priors for some families, such as the Gamma and
+#' Weibull. The `brms` defaults they use do not cover the `Intercept`
+#' coefficient, so its prior is flat unless you set one.
+#'
 #' @inheritParams epidist
 #'
 #' @param family A description of the response distribution and link function to
@@ -100,7 +122,37 @@ epidist_prior <- function(
     family$source <- "family"
   }
   custom <- .replace_prior(family, model, enforce_presence = FALSE)
+  custom <- .match_intercept_prior(custom, default)
   return(.replace_prior(default, custom))
+}
+
+#' Match intercept priors to the way the formula writes the intercept
+#'
+#' `brms` has no parameter of class `Intercept` for a formula with
+#' `center = FALSE`. Its intercept is the coefficient named `Intercept`, which
+#' has a flat prior by default. This moves the intercept priors of `epidist` to
+#' that coefficient, unless it already has one.
+#'
+#' @inheritParams .internal_prior
+#'
+#' @param prior A `brmsprior` object, or `NULL`.
+#'
+#' @returns `prior`, with the class and coefficient of its intercept priors as
+#'   they are in `default`.
+#'
+#' @keywords internal
+.match_intercept_prior <- function(prior, default) {
+  if (is.null(prior)) {
+    return(prior)
+  }
+  coefs <- default[default$class == "b" & default$coef == "Intercept", ]
+  coefs <- dplyr::anti_join(coefs, prior, by = .prior_match_cols())
+  parameter <- function(x) paste(x$resp, x$dpar, x$nlpar, sep = "\r")
+  uncentred <- prior$class == "Intercept" &
+    parameter(prior) %in% parameter(coefs)
+  prior$class[uncentred] <- "b"
+  prior$coef[uncentred] <- "Intercept"
+  return(prior)
 }
 
 #' Warn about user priors which are not parameters of the model

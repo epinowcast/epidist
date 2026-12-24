@@ -320,7 +320,7 @@
 #' Extract distributional parameter terms from a brms formula
 #'
 #' This function extracts all unique terms from the right-hand side of all
-#' distributional parameters in a brms formula.
+#' distributional and non-linear parameters in a brms formula.
 #'
 #' @param formula A `brms` formula object.
 #'
@@ -329,9 +329,15 @@
 #' @keywords internal
 .extract_dpar_terms <- function(formula) {
   formula_terms <- brms::brmsterms(formula)
-  # Extract all terms from the right hand side of all dpars
-  dpar_terms <- purrr::map(formula_terms$dpars, \(x) all.vars(x$allvars))
-  dpar_terms <- unique(unlist(dpar_terms))
+  # Extract all terms from the right hand side of all dpars, and of the
+  # non-linear parameters they are written in
+  dpar_terms <- purrr::map(
+    c(formula_terms$dpars, formula_terms$nlpars),
+    \(x) all.vars(x$allvars)
+  )
+  # `brms` also needs the variables a formula lists as unused in the data
+  unused <- all.vars(formula_terms$unused)
+  dpar_terms <- unique(c(unlist(dpar_terms), unused))
   return(dpar_terms)
 }
 

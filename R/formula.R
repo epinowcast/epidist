@@ -60,9 +60,31 @@ epidist_formula_model <- function(data, formula, ...) {
 #'
 #' @export
 epidist_formula_model.default <- function(data, formula, ...) {
-  formula <- stats::update(
-    formula,
-    delay ~ .
-  )
-  return(formula)
+  return(.set_response(formula, quote(delay)))
+}
+
+#' Set the response of a model formula
+#'
+#' Only the left-hand side changes. The right-hand side is kept as the user
+#' wrote it, with the options given to [brms::bf()], such as `center`.
+#'
+#' @param formula A `brmsformula` object, or a plain formula.
+#'
+#' @param response An unevaluated expression for the response, with any
+#'  additional response information, such as `quote(delay | weights(n))`.
+#'
+#' @returns `formula` with its response set to `response`.
+#'
+#' @keywords internal
+.set_response <- function(formula, response) {
+  plain <- !brms::is.brmsformula(formula)
+  main <- if (plain) formula else formula$formula
+  main[[3]] <- main[[length(main)]]
+  main[[2]] <- response
+  if (plain) {
+    return(main)
+  }
+  formula$formula <- main
+  # `brms` also stores the name of the response, which this updates.
+  return(brms::bf(formula))
 }

@@ -6,7 +6,8 @@
 #'  (or one that can be coerced to those classes). A symbolic description of
 #'  the model to be fitted. A formula must be provided for the distributional
 #'  parameter `mu`, and may optionally be provided for other distributional
-#'  parameters.
+#'  parameters. Options given to [brms::bf()], such as `center`, are used. See
+#'  [epidist_prior()] for how `center = FALSE` changes the default priors.
 #'
 #' @param family A description of the response distribution and link function to
 #'  be used in the model. Every family function has a link argument allowing

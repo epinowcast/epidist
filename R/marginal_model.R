@@ -286,17 +286,15 @@ epidist_formula_model.epidist_marginal_model <- function(
   ...
 ) {
   # data is only used to dispatch on
-  formula <- stats::update(
-    formula,
+  response <- quote(
     delay_lwr |
       weights(n) +
         vreal(
           relative_obs_time, pwindow, swindow,
           delay_upr, delay_min
-        ) ~
-      .
+        )
   )
-  return(formula)
+  return(.set_response(formula, response))
 }
 
 #' Transform data for the marginal model

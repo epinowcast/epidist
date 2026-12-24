@@ -437,6 +437,14 @@ test_that("epidist_model_prior warns where a reported growth rate has no coeffic
   full <- suppressWarnings(epidist_prior(single, family, formula, prior = NULL))
   intercept <- full[full$dpar == "pgrowth" & full$class == "Intercept", ]
   expect_identical(intercept$prior, "normal(0.1, 0.02)")
+  # The same holds where the intercept is a coefficient.
+  uncentred <- epidist_formula(
+    single, family,
+    bf(mu ~ 1) + brms::lf(pgrowth ~ 1, center = FALSE)
+  )
+  full <- epidist_prior(single, family, uncentred, prior = NULL)
+  growth <- full[full$dpar == "pgrowth" & full$coef == "Intercept", ]
+  expect_identical(growth$prior, "normal(0.1, 0.02)")
 })
 
 test_that("epidist_model_prior matches a study id brms mangles by substitution", { # nolint: line_length_linter.
@@ -482,4 +490,58 @@ test_that("epidist_model_prior adds no growth prior where every rate is known", 
   family <- epidist_family(growing, lognormal())
   formula <- epidist_formula(growing, family, bf(mu ~ 1, pgrowth ~ 1))
   expect_null(epidist_model_prior(growing, formula))
+})
+
+test_that("epidist_prior puts the default intercept priors on the Intercept coefficient", { # nolint: line_length_linter.
+  data <- prep_marginal_obs
+  data$x <- rep_len(c(0.5, 1, 2), nrow(data))
+  family <- epidist_family(data, lognormal())
+  intercepts <- function(formula, prior = NULL) {
+    formula <- epidist_formula(data, family = family, formula = formula)
+    out <- epidist_prior(data, family, formula, prior = prior)
+    return(as.data.frame(out)[c("prior", "class", "coef", "dpar")])
+  }
+  expect_prior <- function(out, prior, class, coef, dpar = "") {
+    set <- out$class == class & out$coef == coef & out$dpar == dpar
+    return(expect_identical(out$prior[set], prior))
+  }
+
+  # Only `mu` has no centred intercept.
+  out <- intercepts(bf(mu ~ 1 + x, sigma ~ 1 + x, center = FALSE))
+  expect_prior(out, "normal(1, 1)", "b", "Intercept")
+  expect_prior(out, "normal(-0.7, 0.4)", "Intercept", "", "sigma")
+  expect_identical(nrow(out), 2L)
+
+  # Only `sigma` has no centred intercept.
+  out <- intercepts(
+    bf(mu ~ 1 + x) + brms::lf(sigma ~ 1 + x, center = FALSE)
+  )
+  expect_prior(out, "normal(1, 1)", "Intercept", "")
+  expect_prior(out, "normal(-0.7, 0.4)", "b", "Intercept", "sigma")
+  expect_identical(nrow(out), 2L)
+
+  # No intercept, so no prior for one.
+  out <- intercepts(mu ~ 0 + x)
+  expect_identical(out$dpar, "sigma")
+
+  # The user's prior is used in place of the default.
+  user <- set_prior("normal(2, 0.5)", class = "b", coef = "Intercept")
+  out <- expect_no_warning(
+    intercepts(bf(mu ~ 1 + x, center = FALSE), prior = user)
+  )
+  expect_prior(out, "normal(2, 0.5)", "b", "Intercept")
+})
+
+test_that("epidist_prior puts the gengamma priors on Intercept coefficients", {
+  data <- prep_marginal_obs
+  family <- epidist_family(data, gengamma())
+  formula <- epidist_formula(
+    data,
+    family = family,
+    formula = bf(mu ~ 1, center = FALSE) + brms::lf(Q ~ 1, center = FALSE)
+  )
+  out <- epidist_prior(data, family, formula, prior = NULL)
+  coefs <- out[out$class == "b" & out$coef == "Intercept", ]
+  expect_setequal(coefs$dpar, c("", "Q"))
+  expect_identical(coefs$prior[coefs$dpar == "Q"], "normal(0, 0.5)")
 })
