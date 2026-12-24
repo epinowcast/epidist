@@ -37,10 +37,12 @@ jobs:
         with:
           # epireview is not a dependency, but the meta vignette uses it when
           # it is precomputed.
+          # RcppEigen 0.5 breaks rstan compiles with AVX (stan-dev/rstan#1204).
           extra-packages: |
             local::.
             any::remotes
             any::epireview
+            RcppEigen@0.3.4.0.2
 
       - name: Install cmdstanr
         run: |
