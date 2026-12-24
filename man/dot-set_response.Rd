@@ -7,18 +7,16 @@
 .set_response(formula, response)
 }
 \arguments{
-\item{formula}{A \code{brmsformula} object.}
+\item{formula}{A \code{brmsformula} object, or a plain formula.}
 
 \item{response}{An unevaluated expression for the response, with any
 additional response information, such as \code{quote(delay | weights(n))}.}
 }
 \value{
-The \code{brmsformula} object with its response set to \code{response}.
+\code{formula} with its response set to \code{response}.
 }
 \description{
-Only the left-hand side of a non-linear formula changes, as \code{stats::update()}
-would treat its right-hand side as linear terms, so that \code{a - b * x} loses
-\code{b * x}. A linear formula is updated with \code{stats::update()}, which simplifies
-its terms and drops options such as \code{center}.
+Only the left-hand side changes. The right-hand side is kept as the user
+wrote it, with the options given to \code{\link[brms:bf]{brms::bf()}}, such as \code{center}.
 }
 \keyword{internal}

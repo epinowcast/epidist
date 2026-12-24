@@ -65,26 +65,25 @@ epidist_formula_model.default <- function(data, formula, ...) {
 
 #' Set the response of a model formula
 #'
-#' Only the left-hand side of a non-linear formula changes, as `stats::update()`
-#' would treat its right-hand side as linear terms, so that `a - b * x` loses
-#' `b * x`. A linear formula is updated with `stats::update()`, which simplifies
-#' its terms and drops options such as `center`.
+#' Only the left-hand side changes. The right-hand side is kept as the user
+#' wrote it, with the options given to [brms::bf()], such as `center`.
 #'
-#' @param formula A `brmsformula` object.
+#' @param formula A `brmsformula` object, or a plain formula.
 #'
 #' @param response An unevaluated expression for the response, with any
 #'  additional response information, such as `quote(delay | weights(n))`.
 #'
-#' @returns The `brmsformula` object with its response set to `response`.
+#' @returns `formula` with its response set to `response`.
 #'
 #' @keywords internal
 .set_response <- function(formula, response) {
-  if (!isTRUE(attr(formula$formula, "nl"))) {
-    return(stats::update(formula, as.formula(call("~", response, quote(.)))))
-  }
-  main <- formula$formula
+  plain <- !brms::is.brmsformula(formula)
+  main <- if (plain) formula else formula$formula
   main[[3]] <- main[[length(main)]]
   main[[2]] <- response
+  if (plain) {
+    return(main)
+  }
   formula$formula <- main
   # `brms` also stores the name of the response, which this updates.
   return(brms::bf(formula))

@@ -16,7 +16,8 @@ be used in the model created using \code{\link[=epidist_family]{epidist_family()
 (or one that can be coerced to those classes). A symbolic description of
 the model to be fitted. A formula must be provided for the distributional
 parameter \code{mu}, and may optionally be provided for other distributional
-parameters.}
+parameters. Options given to \code{\link[brms:bf]{brms::bf()}}, such as \code{center}, are used. See
+\code{\link[=epidist_prior]{epidist_prior()}} for how \code{center = FALSE} changes the default priors.}
 
 \item{...}{Additional arguments passed to \code{fn} method.}
 }

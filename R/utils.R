@@ -335,7 +335,9 @@
     c(formula_terms$dpars, formula_terms$nlpars),
     \(x) all.vars(x$allvars)
   )
-  dpar_terms <- unique(unlist(dpar_terms))
+  # `brms` also needs the variables a formula lists as unused in the data
+  unused <- all.vars(formula_terms$unused)
+  dpar_terms <- unique(c(unlist(dpar_terms), unused))
   return(dpar_terms)
 }
 
