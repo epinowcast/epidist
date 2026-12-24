@@ -33,7 +33,11 @@ epidist_formula_model(data, formula, ...)
   (or one that can be coerced to those classes). A symbolic description
   of the model to be fitted. A formula must be provided for the
   distributional parameter `mu`, and may optionally be provided for
-  other distributional parameters.
+  other distributional parameters. Options given to
+  [`brms::bf()`](https://paulbuerkner.com/brms/reference/brmsformula.html),
+  such as `center`, are used. See
+  [`epidist_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_prior.md)
+  for how `center = FALSE` changes the default priors.
 
 - ...:
 

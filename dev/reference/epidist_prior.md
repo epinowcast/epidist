@@ -84,6 +84,32 @@ existing prior for the same parameter and is not checked against the
 parameters of the model. Note that the latent model requires a
 `uniform(0, 1)` prior on its event windows.
 
+## Intercepts with `center = FALSE`
+
+By default `brms` centres the covariates of a formula, so the prior on
+the `Intercept` class is a prior on the parameter at the mean of the
+covariates. With `center = FALSE` or `sparse = TRUE` in
+[`brms::bf()`](https://paulbuerkner.com/brms/reference/brmsformula.html)
+or
+[`brms::lf()`](https://paulbuerkner.com/brms/reference/brmsformula-helpers.html),
+the intercept is instead the coefficient named `Intercept`, which is the
+parameter where every covariate is zero and every factor is at its
+reference level. The default intercept priors of `epidist` then apply to
+this coefficient.
+
+These defaults describe a plausible delay, so they still make sense
+where zero is a value the covariate can take. Where zero is far from the
+data, such as for a year, the delay at zero is an extrapolation and the
+default also constrains the slope. Centre the covariate yourself, or set
+a prior with `set_prior(..., class = "b", coef = "Intercept")`. A prior
+for all coefficients (`class = "b"`) does not replace the default of the
+intercept. Adding `decomp = "QR"` puts the prior back on the parameter
+at close to the mean of the covariates.
+
+`epidist` has no intercept priors for some families, such as the Gamma
+and Weibull. The `brms` defaults they use do not cover the `Intercept`
+coefficient, so its prior is flat unless you set one.
+
 ## See also
 
 Other prior:

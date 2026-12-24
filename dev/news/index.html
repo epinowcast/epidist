@@ -80,7 +80,11 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>
+<ul><li>A non-linear formula for the main parameter, such as <code>bf(mu ~ a * exp(-b * x), a ~ 1, b ~ 1, nl = TRUE)</code>, is fitted as it is written. Before, its right-hand side was read as linear terms, so <code>a - x</code> was fitted as <code>a</code> without a warning and most other formulas gave an error.</li>
+<li>The options given to <code><a href="https://paulbuerkner.com/brms/reference/brmsformula.html" class="external-link">bf()</a></code> for the main parameter, such as <code>center = FALSE</code>, <code>sparse</code>, <code>decomp</code>, <code>cmc</code> and <code>unused</code>, are used. Before, they were dropped without a warning.</li>
+<li>The default intercept priors of <code>epidist</code> apply to the <code>Intercept</code> coefficient of a formula with <code>center = FALSE</code>, for every distributional parameter. Before, its prior was flat.</li>
+<li>Covariates in the formulas of non-linear parameters now reach the naive, marginal and meta models, which gave an error for them.</li>
+<li>
 <code><a href="https://rdrr.io/r/stats/update.html" class="external-link">update()</a></code> with a <code>prior</code> keeps the default priors of the model and family for the parameters <code>prior</code> does not set, as <code><a href="../reference/epidist.html">epidist()</a></code> does. Before, these went back to the <code>brms</code> defaults.</li>
 <li>Merging priors keeps the <code>tag</code> of each prior, so tagged priors can be used with <code>priorsense</code>.</li>
 <li>

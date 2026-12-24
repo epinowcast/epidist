@@ -186,6 +186,7 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-log_lik_weight.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-make_intercepts_explicit.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-manual_prior_parameter.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/dot-match_intercept_prior.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-meta_accrual_density.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-meta_accrual_flag.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-meta_accrual_nodes.html</loc></url>
@@ -341,6 +342,7 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-revalidate_epidist.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-sample_summaries.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-set_compile_args.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/dot-set_response.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-simulate_delays.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-stan_chunk.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-stratum_names.html</loc></url>

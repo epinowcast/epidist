@@ -105,7 +105,9 @@ epidist_family_model.epidist_my_model <- function(data, family, ...) {
 #' @importFrom epidist epidist_formula_model
 #' @export
 epidist_formula_model.epidist_my_model <- function(data, formula, ...) {
-  return(stats::update(formula, delay | vreal(n) ~ .))
+  # Only the response changes, so the user's right-hand side and options stay.
+  formula$formula[[2]] <- quote(delay | vreal(n))
+  return(brms::bf(formula))
 }
 
 #' @importFrom epidist epidist_stancode

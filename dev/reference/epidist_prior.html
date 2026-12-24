@@ -148,6 +148,29 @@ same parameter and is not checked against the parameters of the model. Note
 that the latent model requires a <code>uniform(0, 1)</code> prior on its event windows.</p>
     </div>
     <div class="section level2">
+    <h2 id="intercepts-with-center-false">Intercepts with <code>center = FALSE</code><a class="anchor" aria-label="anchor" href="#intercepts-with-center-false"></a></h2>
+
+
+<p>By default <code>brms</code> centres the covariates of a formula, so the prior on the
+<code>Intercept</code> class is a prior on the parameter at the mean of the covariates.
+With <code>center = FALSE</code> or <code>sparse = TRUE</code> in <code><a href="https://paulbuerkner.com/brms/reference/brmsformula.html" class="external-link">brms::bf()</a></code> or <code><a href="https://paulbuerkner.com/brms/reference/brmsformula-helpers.html" class="external-link">brms::lf()</a></code>,
+the intercept is instead the coefficient named <code>Intercept</code>, which is the
+parameter where every covariate is zero and every factor is at its
+reference level. The default intercept priors of <code>epidist</code> then apply to
+this coefficient.</p>
+<p>These defaults describe a plausible delay, so they still make sense where
+zero is a value the covariate can take. Where zero is far from the data,
+such as for a year, the delay at zero is an extrapolation and the default
+also constrains the slope. Centre the covariate yourself, or set a prior
+with <code>set_prior(..., class = "b", coef = "Intercept")</code>. A prior for all
+coefficients (<code>class = "b"</code>) does not replace the default of the intercept.
+Adding <code>decomp = "QR"</code> puts the prior back on the parameter at close to the
+mean of the covariates.</p>
+<p><code>epidist</code> has no intercept priors for some families, such as the Gamma and
+Weibull. The <code>brms</code> defaults they use do not cover the <code>Intercept</code>
+coefficient, so its prior is flat unless you set one.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other prior:
 <code><a href="epidist_family_prior.html">epidist_family_prior()</a></code>,

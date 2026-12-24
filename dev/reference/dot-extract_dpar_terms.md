@@ -1,7 +1,7 @@
 # Extract distributional parameter terms from a brms formula
 
 This function extracts all unique terms from the right-hand side of all
-distributional parameters in a brms formula.
+distributional and non-linear parameters in a brms formula.
 
 ## Usage
 
