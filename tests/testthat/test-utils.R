@@ -90,6 +90,20 @@ test_that(".replace_prior handles custom ~ priors correctly", {
   expect_s3_class(prior, "data.frame")
 })
 
+test_that(".replace_prior keeps the tag of each prior", {
+  old_prior <- prior("normal(0, 1)", class = "Intercept", tag = "mean") +
+    prior("normal(0, 1)", class = "Intercept", dpar = "sigma", tag = "spread")
+  new_prior <- prior("normal(0, 5)", class = "Intercept", tag = "new")
+  out <- .replace_prior(old_prior, new_prior, enforce_presence = FALSE)
+  expect_identical(out$tag[out$dpar == ""], "new") # nolint: nzchar_linter.
+  expect_identical(out$tag[out$dpar == "sigma"], "spread")
+  # `brms` names a total after each tag, so a missing one would be used too.
+  code <- suppressMessages(
+    epidist(prep_marginal_obs, fn = brms::make_stancode)
+  )
+  expect_no_match(code, "lprior_NA", fixed = TRUE)
+})
+
 test_that(".replace_prior handles priors which are all manual", {
   old_prior <- brms::prior("mu ~ normal(0, 10)", check = FALSE)
   new_prior <- brms::prior("mu ~ normal(0, 5)", check = FALSE) +

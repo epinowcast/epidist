@@ -86,3 +86,125 @@ test_that("update applies epidist_fit_args() as epidist() does", {
   expect_identical(seen$dots$family, fit$family)
   expect_identical(seen$dots$formula, fit$formula)
 })
+
+empty_fit <- function(data, ...) {
+  return(suppressMessages(
+    epidist(data, ..., backend = "rstan", empty = TRUE)
+  ))
+}
+
+# The priors a first fit has and those an update() would refit with.
+prior_rows <- function(prior) {
+  cols <- c("prior", .prior_match_cols(), "lb", "ub")
+  rows <- as.data.frame(prior)[cols]
+  return(sort(do.call(paste, c(rows, sep = "|"))))
+}
+
+expect_first_fit_priors <- function(fit, first, ...) {
+  refit <- capture_recompile(fit, ...)$seen$args
+  prior <- brms::validate_prior(
+    refit$prior, refit$formula,
+    data = refit$data, stanvars = refit$stanvars
+  )
+  return(expect_identical(prior_rows(prior), prior_rows(first$prior)))
+}
+
+test_that("update puts the user's priors over the default ones, as a first fit does", { # nolint: line_length_linter.
+  mu <- prior("normal(2, 0.5)", class = "Intercept")
+  sigma <- prior("normal(-1, 0.2)", class = "Intercept", dpar = "sigma")
+  models <- list(
+    naive = prep_naive_obs, marginal = prep_marginal_obs, latent = prep_obs,
+    meta = prep_meta_obs
+  )
+  for (model in models) {
+    fit <- empty_fit(model)
+    expect_first_fit_priors(fit, empty_fit(model, prior = mu), prior = mu)
+    expect_first_fit_priors(fit, empty_fit(model, prior = sigma), prior = sigma)
+    # Priors the user gave the first fit are kept too.
+    fit <- empty_fit(model, prior = sigma)
+    both <- empty_fit(model, prior = mu + sigma)
+    expect_first_fit_priors(fit, both, prior = mu)
+    # Without the default priors, there are none to keep.
+    fit <- empty_fit(model, prior = sigma, merge_priors = FALSE)
+    both <- empty_fit(model, prior = mu + sigma, merge_priors = FALSE)
+    expect_first_fit_priors(fit, both, prior = mu)
+  }
+})
+
+test_that("update keeps the latent model's window priors", {
+  fit <- suppressMessages(epidist(prep_obs, backend = "rstan", empty = TRUE))
+  window <- set_prior("pwindow_raw ~ beta(2, 2)", check = FALSE)
+  res <- NULL
+  expect_warning(
+    {
+      res <- capture_recompile(fit, prior = window)
+    },
+    "not fully supported"
+  )
+  manual <- res$seen$args$prior
+  manual <- manual$prior[.is_manual_prior(manual)]
+  expect_setequal(
+    manual, c("pwindow_raw ~ beta(2, 2)", "swindow_raw ~ uniform(0, 1);")
+  )
+  # They stay through a second update with another prior.
+  fit$prior <- res$seen$args$prior
+  again <- capture_recompile(
+    fit,
+    prior = prior("normal(2, 0.5)", class = "Intercept")
+  )$seen$args$prior
+  expect_setequal(again$prior[.is_manual_prior(again)], manual)
+  expect_error(
+    capture_recompile(
+      fit,
+      prior = set_prior("swindow_raw ~ beta(2, 2)", check = FALSE)
+    ),
+    "must be uniform"
+  )
+})
+
+test_that("update leaves the priors alone when it is given none", {
+  fit <- suppressMessages(
+    epidist(prep_marginal_obs, backend = "rstan", empty = TRUE)
+  )
+  expect_identical(capture_recompile(fit)$seen$args$prior, fit$prior,
+    ignore_attr = TRUE
+  )
+  expect_error(capture_recompile(fit, prior = "normal(0, 1)"), "brmsprior")
+})
+
+test_that("update with a prior matches a first fit to new data or a new formula", { # nolint: line_length_linter.
+  sigma <- prior("normal(-1, 0.2)", class = "Intercept", dpar = "sigma")
+  # `brms` sets its own default for `mu` from the delays, so it changes too.
+  longer <- prep_naive_obs
+  longer$delay <- longer$delay * 4
+  for (merge in c(TRUE, FALSE)) {
+    fit <- empty_fit(prep_naive_obs, prior = sigma, merge_priors = merge)
+    first <- empty_fit(longer, prior = sigma, merge_priors = merge)
+    expect_first_fit_priors(fit, first, prior = sigma, newdata = first$data)
+  }
+
+  slope <- prior("normal(0, 1)", class = "b")
+  model <- prep_naive_obs
+  model$x <- rep_len(c(0.5, 1, 2), nrow(model))
+  with_x <- empty_fit(model, formula = mu ~ x, prior = slope + sigma)
+  expect_first_fit_priors(
+    empty_fit(model), with_x,
+    prior = slope + sigma, formula. = ~ . + x, newdata = model
+  )
+  expect_first_fit_priors(
+    with_x, empty_fit(model, prior = sigma),
+    prior = sigma, formula. = ~ . - x
+  )
+})
+
+test_that("a second update keeps the priors of the first and the defaults", {
+  mu <- prior("normal(2, 0.5)", class = "Intercept")
+  sigma <- prior("normal(-1, 0.2)", class = "Intercept", dpar = "sigma")
+  fit <- empty_fit(prep_obs)
+  once <- fit
+  once$prior <- capture_recompile(fit, prior = mu)$seen$args$prior
+  expect_first_fit_priors(
+    once, empty_fit(prep_obs, prior = mu + sigma),
+    prior = sigma
+  )
+})
