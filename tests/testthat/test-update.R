@@ -146,6 +146,13 @@ test_that("update keeps the latent model's window priors", {
   expect_setequal(
     manual, c("pwindow_raw ~ beta(2, 2)", "swindow_raw ~ uniform(0, 1);")
   )
+  # They stay through a second update with another prior.
+  fit$prior <- res$seen$args$prior
+  again <- capture_recompile(
+    fit,
+    prior = prior("normal(2, 0.5)", class = "Intercept")
+  )$seen$args$prior
+  expect_setequal(again$prior[.is_manual_prior(again)], manual)
   expect_error(
     capture_recompile(
       fit,
