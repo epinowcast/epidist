@@ -28,7 +28,8 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::covr
+          # RcppEigen 0.5 breaks rstan compiles with AVX (stan-dev/rstan#1204).
+          extra-packages: any::covr, RcppEigen@0.3.4.0.2
           needs: coverage
 
       - name: Test coverage

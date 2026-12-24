@@ -53,7 +53,9 @@ Imports:
     tidyr,
     utils
 Suggests:
+    BH,
     MASS,
+    RcppEigen,
     bayesplot,
     bookdown,
     collapse,
