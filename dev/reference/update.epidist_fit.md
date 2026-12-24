@@ -15,6 +15,12 @@ as
 [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
 does, so a refit gets the same model defaults.
 
+A `prior` replaces the priors of the fit for the same parameters. The
+other priors of the fit are kept, both those the user gave and the
+defaults
+[`epidist_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_prior.md)
+added.
+
 ## Usage
 
 ``` r

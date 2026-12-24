@@ -122,7 +122,7 @@ formula <- epidist_formula(data, family = family, formula = mu ~ 1)
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 epidist_prior(data, family = family, formula = formula, prior = NULL)
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
-#>              prior     class coef group resp  dpar nlpar   lb   ub source  tag
-#>       normal(1, 1) Intercept                             <NA> <NA> family <NA>
-#>  normal(-0.7, 0.4) Intercept                 sigma       <NA> <NA> family <NA>
+#>              prior     class coef group resp  dpar nlpar   lb   ub tag source
+#>       normal(1, 1) Intercept                             <NA> <NA>     family
+#>  normal(-0.7, 0.4) Intercept                 sigma       <NA> <NA>     family
 ```

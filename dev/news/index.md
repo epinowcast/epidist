@@ -69,6 +69,13 @@
 
 ### Bug fixes
 
+- [`update()`](https://rdrr.io/r/stats/update.html) with a `prior` keeps
+  the default priors of the model and family for the parameters `prior`
+  does not set, as
+  [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+  does. Before, these went back to the `brms` defaults.
+- Merging priors keeps the `tag` of each prior, so tagged priors can be
+  used with `priorsense`.
 - [`update()`](https://rdrr.io/r/stats/update.html) on an `epidist` fit
   keeps the `primarycensored` C++ header when it recompiles with
   `rstan`, so the refit runs as fast as the original. `epidist_fit` is

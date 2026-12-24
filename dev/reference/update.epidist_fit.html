@@ -12,14 +12,20 @@ brms keeps the stan_model_args of a fit when it recompiles, but the
 rstan backend takes the header through the PKG_CXXFLAGS environment
 variable, which is set here while the model compiles.
 It adjusts the arguments through epidist_fit_args(), as epidist()
-does, so a refit gets the same model defaults."><meta property="og:description" content="Calls brms::update.brmsfit() with what the primarycensored C++ header
+does, so a refit gets the same model defaults.
+A prior replaces the priors of the fit for the same parameters. The other
+priors of the fit are kept, both those the user gave and the defaults
+epidist_prior() added."><meta property="og:description" content="Calls brms::update.brmsfit() with what the primarycensored C++ header
 needs to compile, as epidist() does, so a recompiled model keeps it on
 both backends.
 brms keeps the stan_model_args of a fit when it recompiles, but the
 rstan backend takes the header through the PKG_CXXFLAGS environment
 variable, which is set here while the model compiles.
 It adjusts the arguments through epidist_fit_args(), as epidist()
-does, so a refit gets the same model defaults."><meta property="og:image" content="https://epidist.epinowcast.org/logo.png"><meta name="robots" content="noindex"></head><body>
+does, so a refit gets the same model defaults.
+A prior replaces the priors of the fit for the same parameters. The other
+priors of the fit are kept, both those the user gave and the defaults
+epidist_prior() added."><meta property="og:image" content="https://epidist.epinowcast.org/logo.png"><meta name="robots" content="noindex"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -79,6 +85,9 @@ both backends.</p>
 variable, which is set here while the model compiles.
 It adjusts the arguments through <code><a href="epidist_fit_args.html">epidist_fit_args()</a></code>, as <code><a href="epidist.html">epidist()</a></code>
 does, so a refit gets the same model defaults.</p>
+<p>A <code>prior</code> replaces the priors of the fit for the same parameters. The other
+priors of the fit are kept, both those the user gave and the defaults
+<code><a href="epidist_prior.html">epidist_prior()</a></code> added.</p>
     </div>
 
     <div class="section level2">

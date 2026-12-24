@@ -81,7 +81,7 @@ epidist_primary("expgrowth")
 #>         return(result)
 #>     }
 #> }
-#> <bytecode: 0x564e933be288>
+#> <bytecode: 0x55da1aa1e7e0>
 #> <environment: namespace:primarycensored>
 #> attr(,"name")
 #> [1] "dexpgrowth"
@@ -98,7 +98,7 @@ epidist_primary("expgrowth")
 #>     }
 #>     return(samples)
 #> }
-#> <bytecode: 0x564e933c0330>
+#> <bytecode: 0x55da1a9fcdc8>
 #> <environment: namespace:primarycensored>
 #> 
 #> $args
