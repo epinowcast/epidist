@@ -130,9 +130,24 @@ fit <- sierra_leone_ebola_data |>
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Compiling Stan program...
-#> Error in .fun(allow_undefined = .x1, model_code = .x2): Boost not found; call install.packages('BH')
+#> Start sampling
 
 summary(fit)
-#> Error: object 'fit' not found
+#>  Family: marginal_lognormal 
+#>   Links: mu = identity; sigma = log 
+#> Formula: delay_lwr | weights(n) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min) ~ 1 
+#>          sigma ~ 1
+#>    Data: structure(list(delay_lwr = c(5, 5, 5, 5, 5, 5, 7,  (Number of observations: 272) 
+#>   Draws: 2 chains, each with iter = 2000; warmup = 1000; thin = 1;
+#>          total post-warmup draws = 2000
+#> 
+#> Regression Coefficients:
+#>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+#> Intercept           1.62      0.01     1.61     1.63 1.00     1234     1224
+#> sigma_Intercept    -0.53      0.01    -0.54    -0.51 1.00     1716     1320
+#> 
+#> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+#> and Tail_ESS are effective sample size measures, and Rhat is the potential
+#> scale reduction factor on split chains (at convergence, Rhat = 1).
 # }
 ```

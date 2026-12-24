@@ -149,6 +149,19 @@ if (requireNamespace("distspec", quietly = TRUE)) {
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Warning: Found infinite values in the data, which may cause issues for Stan.
 #> Compiling Stan program...
-#> Error in .fun(allow_undefined = .x1, model_code = .x2): Boost not found; call install.packages('BH')
+#> Start sampling
+#> - lognormal distribution (max: 60):
+#>   meanlog:
+#>     - normal distribution:
+#>       mean:
+#>         1.6
+#>       sd:
+#>         0.0067
+#>   sdlog:
+#>     - normal distribution:
+#>       mean:
+#>         0.59
+#>       sd:
+#>         0.005
 # }
 ```
