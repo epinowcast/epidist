@@ -17,6 +17,10 @@ Packages with their own custom family can add a method for it, so that `delay_su
 
 - A non-linear formula for the main parameter, such as `bf(mu ~ a * exp(-b * x), a ~ 1, b ~ 1, nl = TRUE)`, is fitted as it is written.
 Before, its right-hand side was read as linear terms, so `a - x` was fitted as `a` without a warning and most other formulas gave an error.
+- The options given to `bf()` for the main parameter, such as `center = FALSE`, `sparse`, `decomp`, `cmc` and `unused`, are used.
+Before, they were dropped without a warning.
+- The default intercept priors of `epidist` apply to the `Intercept` coefficient of a formula with `center = FALSE`, for every distributional parameter.
+Before, its prior was flat.
 - Covariates in the formulas of non-linear parameters now reach the naive, marginal and meta models, which gave an error for them.
 - `update()` with a `prior` keeps the default priors of the model and family for the parameters `prior` does not set, as `epidist()` does.
 Before, these went back to the `brms` defaults.
