@@ -36,7 +36,7 @@ test_that("epidist_formula with custom formulas produces a brmsformula with corr
   expect_s3_class(form_sex, "brmsformula")
   expect_identical(
     as_string_formula(form_sex$formula),
-    "delay | vreal(relative_obs_time, pwindow, swindow) ~ sex"
+    "delay | vreal(relative_obs_time, pwindow, swindow) ~ 1 + sex"
   )
   expect_identical(
     as_string_formula(form_sex$pforms$sigma),
@@ -124,13 +124,61 @@ test_that("epidist passes the covariates of a non-linear formula to Stan", {
   }
 })
 
-test_that("epidist keeps the default intercept prior with center = FALSE", {
-  prep_marginal_obs$x <- rep_len(c(0.5, 1, 2), nrow(prep_marginal_obs))
-  code <- suppressMessages(epidist(
-    prep_marginal_obs,
-    formula = bf(mu ~ 1 + x, center = FALSE), fn = brms::make_stancode
-  ))
-  expect_match(code, "normal_lpdf(Intercept | 1, 1)", fixed = TRUE)
+test_that("epidist_formula keeps the options of a linear formula", {
+  models <- list(
+    naive = prep_naive_obs, marginal = prep_marginal_obs, latent = prep_obs,
+    meta = prep_meta_obs
+  )
+  for (model in models) {
+    model$x <- rep_len(c(0.5, 1, 2), nrow(model))
+    form <- epidist_formula(
+      model,
+      family = epidist_family(model, family = lognormal()),
+      formula = bf(
+        mu ~ 1 + x,
+        center = FALSE, cmc = FALSE, sparse = TRUE, decomp = "QR"
+      )
+    )
+    options <- attributes(form$formula)
+    expect_false(options$center)
+    expect_false(options$cmc)
+    expect_true(options$sparse)
+    expect_identical(options$decomp, "QR")
+    expect_identical(form$formula[[3]], quote(1 + x))
+  }
+})
+
+test_that("epidist passes center = FALSE to Stan for every parameter", {
+  models <- list(
+    naive = prep_naive_obs, marginal = prep_marginal_obs, latent = prep_obs,
+    meta = prep_meta_obs
+  )
+  formula <- bf(mu ~ 1 + x, center = FALSE) +
+    brms::lf(sigma ~ 1 + x, center = FALSE)
+  for (model in models) {
+    model$x <- rep_len(c(0.5, 1, 2), nrow(model))
+    code <- suppressMessages(
+      epidist(model, formula = formula, fn = brms::make_stancode)
+    )
+    expect_no_match(code, "Intercept;", fixed = TRUE)
+    expect_no_match(code, "Xc", fixed = TRUE)
+    expect_match(code, "normal_lpdf(b[1] | 1, 1)", fixed = TRUE)
+    expect_match(code, "normal_lpdf(b_sigma[1] | -0.7, 0.4)", fixed = TRUE)
+  }
+})
+
+test_that("epidist keeps the unused variables of a formula in the data", {
+  models <- list(
+    naive = prep_naive_obs, marginal = prep_marginal_obs, latent = prep_obs,
+    meta = prep_meta_obs
+  )
+  for (model in models) {
+    model$x <- rep_len(c(0.5, 1, 2), nrow(model))
+    expect_no_error(suppressMessages(epidist(
+      model,
+      formula = bf(mu ~ 1, unused = ~x), fn = brms::make_standata
+    )))
+  }
 })
 
 test_that("epidist_formula_model accepts a plain formula", {
