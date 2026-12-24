@@ -132,3 +132,14 @@ test_that("epidist keeps the default intercept prior with center = FALSE", {
   ))
   expect_match(code, "normal_lpdf(Intercept | 1, 1)", fixed = TRUE)
 })
+
+test_that("epidist_formula_model accepts a plain formula", {
+  models <- list(
+    naive = prep_naive_obs, marginal = prep_marginal_obs, latent = prep_obs
+  )
+  for (model in models) {
+    form <- epidist_formula_model(model, mu ~ sex)
+    expect_identical(form[[3]], quote(sex))
+    expect_match(as_string_formula(form), "^delay")
+  }
+})
