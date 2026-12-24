@@ -36,7 +36,7 @@ test_that("epidist_formula with custom formulas produces a brmsformula with corr
   expect_s3_class(form_sex, "brmsformula")
   expect_identical(
     as_string_formula(form_sex$formula),
-    "delay | vreal(relative_obs_time, pwindow, swindow) ~ 1 + sex"
+    "delay | vreal(relative_obs_time, pwindow, swindow) ~ sex"
   )
   expect_identical(
     as_string_formula(form_sex$pforms$sigma),
@@ -124,19 +124,11 @@ test_that("epidist passes the covariates of a non-linear formula to Stan", {
   }
 })
 
-test_that("epidist_formula keeps the options of the main formula", {
-  models <- list(
-    naive = prep_naive_obs, marginal = prep_marginal_obs, latent = prep_obs,
-    meta = prep_meta_obs
-  )
-  for (model in models) {
-    model$x <- rep_len(c(0.5, 1, 2), nrow(model))
-    form <- epidist_formula(
-      model,
-      family = epidist_family(model, family = lognormal()),
-      formula = bf(mu ~ 1 + x, center = FALSE, decomp = "QR")
-    )
-    expect_false(attr(form$formula, "center"))
-    expect_identical(attr(form$formula, "decomp"), "QR")
-  }
+test_that("epidist keeps the default intercept prior with center = FALSE", {
+  prep_marginal_obs$x <- rep_len(c(0.5, 1, 2), nrow(prep_marginal_obs))
+  code <- suppressMessages(epidist(
+    prep_marginal_obs,
+    formula = bf(mu ~ 1 + x, center = FALSE), fn = brms::make_stancode
+  ))
+  expect_match(code, "normal_lpdf(Intercept | 1, 1)", fixed = TRUE)
 })

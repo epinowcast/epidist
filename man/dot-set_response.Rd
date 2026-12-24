@@ -16,8 +16,9 @@ additional response information, such as \code{quote(delay | weights(n))}.}
 The \code{brmsformula} object with its response set to \code{response}.
 }
 \description{
-Only the left-hand side changes. \code{stats::update()} would treat the right-hand
-side of a non-linear formula as linear terms, so that \code{a - b * x} loses
-\code{b * x}, and would drop options of the formula such as \code{loop}.
+Only the left-hand side of a non-linear formula changes, as \code{stats::update()}
+would treat its right-hand side as linear terms, so that \code{a - b * x} loses
+\code{b * x}. A linear formula is updated with \code{stats::update()}, which simplifies
+its terms and drops options such as \code{center}.
 }
 \keyword{internal}

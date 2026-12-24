@@ -65,9 +65,10 @@ epidist_formula_model.default <- function(data, formula, ...) {
 
 #' Set the response of a model formula
 #'
-#' Only the left-hand side changes. `stats::update()` would treat the right-hand
-#' side of a non-linear formula as linear terms, so that `a - b * x` loses
-#' `b * x`, and would drop options of the formula such as `loop`.
+#' Only the left-hand side of a non-linear formula changes, as `stats::update()`
+#' would treat its right-hand side as linear terms, so that `a - b * x` loses
+#' `b * x`. A linear formula is updated with `stats::update()`, which simplifies
+#' its terms and drops options such as `center`.
 #'
 #' @param formula A `brmsformula` object.
 #'
@@ -78,6 +79,9 @@ epidist_formula_model.default <- function(data, formula, ...) {
 #'
 #' @keywords internal
 .set_response <- function(formula, response) {
+  if (!isTRUE(attr(formula$formula, "nl"))) {
+    return(stats::update(formula, as.formula(call("~", response, quote(.)))))
+  }
   main <- formula$formula
   main[[3]] <- main[[length(main)]]
   main[[2]] <- response
