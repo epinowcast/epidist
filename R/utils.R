@@ -237,12 +237,13 @@
     suffix = c("_old", "_new")
   )
 
-  # Use the new prior, and its bounds, where one has been supplied
+  # Use the new prior, with its bounds and tag, where one has been supplied
   standard <- mutate(
     standard,
     updated = !is.na(.data$prior_new),
     lb = .pick_prior_col(.data$updated, .data$lb_new, .data$lb_old),
     ub = .pick_prior_col(.data$updated, .data$ub_new, .data$ub_old),
+    tag = .pick_prior_col(.data$updated, .data$tag_new, .data$tag_old),
     prior = .pick_prior_col(.data$updated, .data$prior_new, .data$prior_old),
     source = .pick_prior_col(
       .data$updated, .data$source_new, .data$source_old
@@ -256,7 +257,7 @@
   standard <- select(
     standard,
     prior,
-    dplyr::all_of(c(.prior_match_cols(), "lb", "ub")),
+    dplyr::all_of(c(.prior_match_cols(), "lb", "ub", "tag")),
     source
   )
 
