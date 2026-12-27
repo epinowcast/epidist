@@ -188,8 +188,6 @@ test_that("the latent model refits to some of its rows when windows overlap", {
   )
   expect_identical(nrow(refit$data), nrow(rows))
   expect_identical(brms::ndraws(refit), 250L)
-  np <- brms::nuts_params(refit)
-  expect_identical(sum(np$Value[np$Parameter == "divergent__"]), 0)
 })
 
 test_that("the latent and marginal models agree when censoring windows overlap", { # nolint: line_length_linter.

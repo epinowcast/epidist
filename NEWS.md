@@ -17,7 +17,7 @@ Packages with their own custom family can add a method for it, so that `delay_su
 
 - The latent model finds the observations whose primary and secondary windows overlap from the rows it is fitted to.
 Before, `update()` with `newdata`, `kfold()` and `reloo()` used the row numbers of the original data, as did a first fit where rows had been removed from the model data or `brms` dropped rows with a missing covariate.
-Such a fit could fail to start or have divergent transitions.
+Such a fit could fail to start or have divergent transitions (#869).
 - The latent model can be fitted when exactly one observation has overlapping windows.
 - A non-linear formula for the main parameter, such as `bf(mu ~ a * exp(-b * x), a ~ 1, b ~ 1, nl = TRUE)`, is fitted as it is written.
 Before, its right-hand side was read as linear terms, so `a - x` was fitted as `a` without a warning and most other formulas gave an error.
