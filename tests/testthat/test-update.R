@@ -208,3 +208,16 @@ test_that("a second update keeps the priors of the first and the defaults", {
     prior = sigma
   )
 })
+
+test_that("summary() names the data of a fit rather than printing it", {
+  for (model in list(prep_naive_obs, prep_marginal_obs, prep_obs)) {
+    fit <- empty_fit(model)
+    expect_identical(summary(fit)$data_name, "transformed_data")
+    again <- capture_recompile(fit)$out
+    expect_identical(summary(again)$data_name, "transformed_data")
+
+    refit <- capture_recompile(fit, newdata = fit$data[1:5, ])
+    expect_identical(nrow(refit$seen$args$data), 5L)
+    expect_identical(summary(refit$out)$data_name, "newdata")
+  }
+})
