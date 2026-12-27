@@ -102,13 +102,15 @@ epidist <- function(
     backend = backend,
     stan_model_args = dots$stan_model_args
   )
+  # The data are passed by name, as `brms` prints the expression it is given
+  # for them in `summary()`.
   fit <- do.call(fn, c(
     list(
       formula = epidist_formula,
       family = epidist_family,
       prior = epidist_prior,
       stanvars = epidist_stancode,
-      data = transformed_data
+      data = quote(transformed_data)
     ),
     dots
   ))
@@ -171,6 +173,11 @@ update.epidist_fit <- function(object, ...) {
     .check_model_prior(model_data, fit_args$prior)
     object$prior <- .update_prior(object$prior, fit_args$prior)
     fit_args$prior <- NULL
+  }
+  newdata <- fit_args$newdata
+  if (!is.null(newdata)) {
+    # By name, for the reason given in `epidist()`.
+    fit_args$newdata <- quote(newdata)
   }
   update_brmsfit <- utils::getS3method("update", "brmsfit")
   fit <- do.call(update_brmsfit, c(list(object), fit_args))

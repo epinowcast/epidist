@@ -15,6 +15,8 @@ Packages with their own custom family can add a method for it, so that `delay_su
 
 ## Bug fixes
 
+- `summary()` of a fit from `epidist()` or `update()` names the data, as it does for a `brms` fit.
+Before, it printed the start of the data as code (#858).
 - A non-linear formula for the main parameter, such as `bf(mu ~ a * exp(-b * x), a ~ 1, b ~ 1, nl = TRUE)`, is fitted as it is written.
 Before, its right-hand side was read as linear terms, so `a - x` was fitted as `a` without a warning and most other formulas gave an error.
 - The options given to `bf()` for the main parameter, such as `center = FALSE`, `sparse`, `decomp`, `cmc` and `unused`, are used.
