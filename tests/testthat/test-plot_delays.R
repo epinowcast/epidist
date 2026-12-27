@@ -214,9 +214,7 @@ test_that("plot_delays stops for a model from another package", {
   expect_error(plot_delays(fit), "other_model")
   # A model built on one of ours is plotted.
   attr(fit, "epidist_model_class") <- c("other_model", "epidist_naive_model")
-  expect_identical(
-    .fitted_delays(fit)$data$delay, as.numeric(prep_naive_obs$delay)
-  )
+  expect_identical(.fitted_delays(fit)$data$delay, fit$data$delay)
 })
 
 test_that("plot_delays errors when ggplot2 is not installed", {

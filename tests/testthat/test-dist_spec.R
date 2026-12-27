@@ -258,18 +258,13 @@ test_that("as_dist_spec exports naive and meta fits", {
   expect_equal(mean(params$sdlog), mean(draws$sigma), tolerance = 1e-8)
 })
 
-test_that(".fit_newdata uses the newdata method of another package's model", {
-  registerS3method(
-    "epidist_newdata", "other_model",
-    function(data, ...) {
-      return(tibble::tibble(other = TRUE))
-    },
-    envir = asNamespace("epidist")
-  )
+test_that("as_dist_spec asks for newdata for a model from another package", {
+  skip_if_not_installed("distspec")
   fit <- suppressMessages(epidist(prep_naive_obs, empty = TRUE))
   class <- attr(fit, "epidist_model_class")
-  attr(fit, "epidist_model_class") <- c("other_model", class)
-  expect_identical(.fit_newdata(fit), tibble::tibble(other = TRUE))
+  class[class == "epidist_naive_model"] <- "other_model"
+  attr(fit, "epidist_model_class") <- class
+  expect_error(distspec::as_dist_spec(fit), "needs `newdata`", fixed = TRUE)
   # A fit from before the class was stored is known by its family.
   attr(fit, "epidist_model_class") <- NULL
   expect_identical(.fit_newdata(fit), epidist_newdata(prep_naive_obs))

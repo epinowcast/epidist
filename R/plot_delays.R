@@ -250,6 +250,29 @@ plot_delays.epidist_fit <- function(
   return(.delay_plot_labs(p))
 }
 
+#' Stop for a fit of a model a function does not know
+#'
+#' @param x A model fit with [epidist()].
+#'
+#' @param models The names of the models the function knows, such as `"naive"`.
+#'
+#' @param message,hint The error, which can use `{model}` for the class of the
+#'  model of the fit.
+#'
+#' @returns `NULL`, invisibly. A fit that does not store the class of its
+#'  model passes.
+#'
+#' @keywords internal
+.assert_fit_model <- function(x, models, message, hint) {
+  model <- attr(x, "epidist_model_class")
+  known <- paste0("epidist_", models, "_model")
+  if (!is.null(model) && !any(known %in% model)) {
+    model <- model[1]
+    cli_abort(c(message, i = hint), call = NULL)
+  }
+  return(invisible(NULL))
+}
+
 #' Take the observed delays of a fitted model
 #'
 #' Reads the response and the case weights of the model data, and the strata
@@ -278,6 +301,11 @@ plot_delays.epidist_fit <- function(
       i = "It is fitted to summary estimates rather than to observed delays."
     ))
   }
+  .assert_fit_model(
+    x, c("naive", "latent", "marginal"),
+    "{.fn plot_delays} cannot plot a fit of an {.cls {model}}.",
+    "The response of this model may not be a delay."
+  )
   model_data <- tibble::as_tibble(model_data)
   if (is.null(by)) {
     by <- intersect(.extract_dpar_terms(x$formula), names(model_data))
