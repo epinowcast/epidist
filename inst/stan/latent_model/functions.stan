@@ -17,13 +17,12 @@
   * @param swindow_width Array of secondary window widths (actual time scale)
   * @param pwindow_raw Vector of primary window positions (0-1 scale)
   * @param swindow_raw Vector of secondary window positions (0-1 scale)
-  * @param woverlap Array of indices for overlapping windows
-  * @param wN Number of overlapping windows
   *
   * 'primary_lpdf_term' is 0 for a uniform primary event, or the log density
   * of a tilted one. See vignette("model").
   *
-  * For observations where the primary and secondary windows overlap the
+  * The primary and secondary windows of an observation overlap when its delay
+  * is shorter than its primary window. For these observations the
   * primary offset is bounded by the sampled secondary offset, so the change of
   * variables pwindow = swindow * pwindow_raw has a parameter dependent
   * Jacobian. Its log determinant is log(swindow) (the log(swindow_width) part
@@ -37,22 +36,21 @@
 real latent_family_lpdf(vector y, dpars_A,
                         array[] real relative_obs_t,
                         array[] real pwindow_width, array[] real swindow_width,
-                        vector pwindow_raw, vector swindow_raw,
-                        array[] int woverlap, int wN) {
+                        vector pwindow_raw, vector swindow_raw) {
   int n = num_elements(y);
-  vector[n] pwindow = to_vector(pwindow_width) .* pwindow_raw;
   vector[n] swindow = to_vector(swindow_width) .* swindow_raw;
 
   vector[n] pbound = to_vector(pwindow_width);
-  if (wN) {
-    pbound[woverlap] = fmin(
-      to_vector(pwindow_width)[woverlap], y[woverlap] + swindow[woverlap]
-    );
-    pwindow[woverlap] = pbound[woverlap] .* pwindow_raw[woverlap];
+  real log_jacobian = 0;
+  for (i in 1:n) {
+    if (pwindow_width[i] > y[i]) {
+      pbound[i] = fmin(pwindow_width[i], y[i] + swindow[i]);
+      log_jacobian += log(pbound[i]);
+    }
   }
+  vector[n] pwindow = pbound .* pwindow_raw;
   vector[n] d = y - pwindow + swindow;
   vector[n] obs_time = to_vector(relative_obs_t) - pwindow;
-  real log_jacobian = wN ? sum(log(pbound[woverlap])) : 0;
   real log_primary = primary_lpdf_term;
   return family_lpdf(d | dpars_B) - family_lcdf(obs_time | dpars_B) +
     log_jacobian + log_primary;
