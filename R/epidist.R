@@ -1,5 +1,9 @@
 #' Fit epidemiological delay distributions using a `brms` interface
 #'
+#' @details
+#' Some `brms` terms look up an object in `data2`, such as the matrix `A` of
+#' `(1 | gr(site, cov = A))`. Give it in `...`, as `data2 = list(A = A)`.
+#'
 #' @param data An object with class corresponding to an implemented model.
 #'
 #' @param formula An object of class [stats::formula] or [brms::brmsformula]
@@ -65,6 +69,9 @@ epidist <- function(
   assert_epidist(data)
   compile_env <- .capture_compile_env()
   on.exit(.restore_compile_env(compile_env), add = TRUE)
+  # `brms` looks up what some terms need in `data2`, such as the matrix of
+  # `gr(site, cov = A)`, so each step that calls it needs `data2` too.
+  data2 <- list(...)$data2
   epidist_family <- epidist_family(data, family)
   epidist_formula <- epidist_formula(
     data = data,
@@ -81,13 +88,15 @@ epidist <- function(
     family = epidist_family,
     formula = epidist_formula,
     prior,
-    merge = merge_priors
+    merge = merge_priors,
+    data2 = data2
   )
   epidist_stancode <- epidist_stancode(
     data = transformed_data,
     family = epidist_family,
     formula = epidist_formula,
-    prior = epidist_prior
+    prior = epidist_prior,
+    data2 = data2
   )
   dots <- epidist_fit_args(
     transformed_data, list(...),

@@ -58,6 +58,9 @@
 #'   existing default priors. If `FALSE` then allow user priors that are not
 #'   present in the default set. Defaults to `FALSE`.
 #'
+#' @param data2 A named list of the objects `brms` looks up for terms such as
+#'   `gr(site, cov = A)`, as given to [brms::brm()]. Defaults to `NULL`.
+#'
 #' @returns A `brmsprior` object containing the combined custom prior
 #'  distributions.
 #'
@@ -81,7 +84,8 @@ epidist_prior <- function(
   formula,
   prior,
   merge = TRUE,
-  enforce_presence = FALSE
+  enforce_presence = FALSE,
+  data2 = NULL
 ) {
   assert_epidist(data)
   .check_model_prior(data, prior)
@@ -90,8 +94,8 @@ epidist_prior <- function(
     return(prior)
   }
 
-  default <- brms::default_prior(formula, data = data)
-  internal <- .internal_prior(data, family, formula, default)
+  default <- brms::default_prior(formula, data = data, data2 = data2)
+  internal <- .internal_prior(data, family, formula, default, data2)
   .warn_unmatched_prior(prior, bind_rows(default, internal))
 
   return(.replace_prior(internal, prior, enforce_presence = enforce_presence))
@@ -112,8 +116,11 @@ epidist_prior <- function(
 #' @returns A `brmsprior` object, or `NULL` when there are no internal priors.
 #'
 #' @keywords internal
-.internal_prior <- function(data, family, formula, default) {
-  model <- epidist_model_prior(data, formula, default = default)
+.internal_prior <- function(data, family, formula, default, data2 = NULL) {
+  model <- epidist_model_prior(
+    data, formula,
+    default = default, data2 = data2
+  )
   if (!is.null(model)) {
     model$source <- "model"
   }
@@ -308,6 +315,8 @@ epidist_model_prior.default <- function(data, formula, ...) {
 #' @param default The default prior distributions from
 #'  [brms::default_prior()], which [epidist_prior()] passes so that they are
 #'  not built twice. Built here where missing.
+#' @param data2 The `data2` given to [epidist_prior()], used to build
+#'  `default` where it is missing.
 #' @method epidist_model_prior epidist_meta_model
 #' @family prior
 #' @family meta_model
@@ -318,9 +327,10 @@ epidist_model_prior.epidist_meta_model <- function(
   data,
   formula,
   default = NULL,
+  data2 = NULL,
   ...
 ) {
-  growth <- .meta_growth_prior(data, formula, default)
+  growth <- .meta_growth_prior(data, formula, default, data2)
   link <- formula$family$link
   if (all(data$obs_type == 1L) || is.null(link)) {
     return(growth)
@@ -361,11 +371,18 @@ epidist_model_prior.epidist_meta_model <- function(
 #' @param default The result of `brms::default_prior()` on `data` and
 #'  `formula`, or `NULL` to compute it here.
 #'
+#' @param data2 The `data2` to compute `default` with, or `NULL`.
+#'
 #' @returns A `brmsprior` object, or `NULL` where no summary row estimates
 #'  its growth rate.
 #'
 #' @keywords internal
-.meta_growth_prior <- function(data, formula, default = NULL) {
+.meta_growth_prior <- function(
+  data,
+  formula,
+  default = NULL,
+  data2 = NULL
+) {
   if (
     !"pgrowth" %in% formula$family$dpars || !.meta_growth_estimated(data)
   ) {
@@ -388,7 +405,7 @@ epidist_model_prior.epidist_meta_model <- function(
     return(prior)
   }
   if (is.null(default)) {
-    default <- brms::default_prior(formula, data = data)
+    default <- brms::default_prior(formula, data = data, data2 = data2)
   }
   growth <- default[default$dpar == "pgrowth", , drop = FALSE]
   coefs <- growth$coef[growth$class == "b" & nzchar(growth$coef)]

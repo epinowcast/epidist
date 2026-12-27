@@ -23,7 +23,8 @@ transparent about what exactly is happening inside of a call to \code{\link[=epi
 \details{
 \code{\link[=epidist]{epidist()}} passes the merged prior, the output of \code{\link[=epidist_prior]{epidist_prior()}}, as
 \code{prior} in \code{...}, so a method whose Stan code or data depend on the prior
-can read it. Methods that do not need it ignore it.
+can read it. The \code{data2} given to \code{\link[=epidist]{epidist()}} is passed in the same way.
+Methods that do not need them ignore them.
 }
 \examples{
 data <- sierra_leone_ebola_data |>
