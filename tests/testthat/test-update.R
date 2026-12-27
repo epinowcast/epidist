@@ -242,3 +242,14 @@ test_that("the latent model has the overlaps of the rows it is fitted to", {
     ignore_attr = TRUE
   )
 })
+
+test_that("update() uses the stanvars it is given", {
+  # A package that extends epidist can rebuild them for the new data.
+  fit <- empty_fit(prep_obs_overlap)
+  own <- fit$stanvars + brms::stanvar(3, name = "extra", scode = "int extra;")
+  args <- capture_recompile(
+    fit,
+    newdata = fit$data[-(1:10), ], stanvars = own
+  )$seen$args
+  expect_identical(args$stanvars, own)
+})
