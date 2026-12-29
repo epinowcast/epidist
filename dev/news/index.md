@@ -69,6 +69,18 @@
 
 ### Bug fixes
 
+- [`plot_delays()`](https://epidist.epinowcast.org/dev/reference/plot_delays.md)
+  stops for a fit of a model from another package, whose response may
+  not be a delay. Before, it could plot that response as a delay
+  ([\#867](https://github.com/epinowcast/epidist/issues/867)).
+- `as_dist_spec()` asks for `newdata` for such a fit, in place of an
+  unclear error
+  ([\#867](https://github.com/epinowcast/epidist/issues/867)).
+- [`summary()`](https://rdrr.io/r/base/summary.html) of a fit from
+  [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+  or [`update()`](https://rdrr.io/r/stats/update.html) names the data,
+  as it does for a `brms` fit. Before, it printed the start of the data
+  as code ([\#858](https://github.com/epinowcast/epidist/issues/858)).
 - A non-linear formula for the main parameter, such as
   `bf(mu ~ a * exp(-b * x), a ~ 1, b ~ 1, nl = TRUE)`, is fitted as it
   is written. Before, its right-hand side was read as linear terms, so

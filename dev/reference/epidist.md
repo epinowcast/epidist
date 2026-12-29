@@ -143,14 +143,14 @@ summary(fit)
 #>   Links: mu = identity; sigma = log 
 #> Formula: delay_lwr | weights(n) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min) ~ 1 
 #>          sigma ~ 1
-#>    Data: structure(list(delay_lwr = c(5, 5, 5, 5, 5, 5, 7,  (Number of observations: 272) 
+#>    Data: transformed_data (Number of observations: 272) 
 #>   Draws: 2 chains, each with iter = 2000; warmup = 1000; thin = 1;
 #>          total post-warmup draws = 2000
 #> 
 #> Regression Coefficients:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept           1.62      0.01     1.60     1.63 1.00     2153     1319
-#> sigma_Intercept    -0.53      0.01    -0.54    -0.51 1.00     1867     1201
+#> Intercept           1.62      0.01     1.60     1.63 1.00     1992     1280
+#> sigma_Intercept    -0.53      0.01    -0.54    -0.51 1.00     1641     1111
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
