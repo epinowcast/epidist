@@ -180,12 +180,12 @@ epidist_meta_leave_one_out(fit, data = meta, refresh = 0)
 #> # A tibble: 6 × 12
 #>   study  .row summary estimate lower upper full_estimate full_lower full_upper
 #>   <chr> <int> <chr>      <dbl> <dbl> <dbl>         <dbl>      <dbl>      <dbl>
-#> 1 A         1 mean        7.73  7.25  8.36          7.75       7.35       8.29
-#> 2 A         1 sd          4.02  3.42  5.22          4.10       3.56       5.00
-#> 3 B         1 mean        8.06  7.57  8.70          7.75       7.35       8.29
-#> 4 B         1 sd          4.22  3.62  5.29          4.10       3.56       5.00
-#> 5 C         1 mean        7.26  6.76  7.97          7.75       7.35       8.29
-#> 6 C         1 sd          3.84  3.21  4.86          4.10       3.56       5.00
+#> 1 A         1 mean        7.73  7.25  8.34          7.75       7.34       8.26
+#> 2 A         1 sd          4.02  3.43  5.18          4.10       3.54       5.02
+#> 3 B         1 mean        8.06  7.57  8.75          7.75       7.34       8.26
+#> 4 B         1 sd          4.24  3.60  5.41          4.10       3.54       5.02
+#> 5 C         1 mean        7.27  6.74  7.95          7.75       7.34       8.26
+#> 6 C         1 sd          3.84  3.20  4.82          4.10       3.54       5.02
 #> # ℹ 3 more variables: difference <dbl>, difference_lower <dbl>,
 #> #   difference_upper <dbl>
 # }

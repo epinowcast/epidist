@@ -14,7 +14,7 @@ with a 95% range of roughly 0.4 to 20 days.
 
 ``` r
 # S3 method for class 'epidist_meta_model'
-epidist_model_prior(data, formula, default = NULL, ...)
+epidist_model_prior(data, formula, default = NULL, data2 = NULL, ...)
 ```
 
 ## Arguments
@@ -44,6 +44,12 @@ epidist_model_prior(data, formula, default = NULL, ...)
   which
   [`epidist_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_prior.md)
   passes so that they are not built twice. Built here where missing.
+
+- data2:
+
+  The `data2` given to
+  [`epidist_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_prior.md),
+  used to build `default` where it is missing.
 
 - ...:
 

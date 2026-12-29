@@ -132,6 +132,11 @@ These two later options may be useful for model debugging and extensions.</p></d
     <p>A fitted model of class <code>epidist_fit</code>.</p>
     </div>
     <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Some <code>brms</code> terms look up an object in <code>data2</code>, such as the matrix <code>A</code> of
+<code>(1 | gr(site, cov = A))</code>. Give it in <code>...</code>, as <code>data2 = list(A = A)</code>.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other fit:
 <code><a href="epidist_excluded_rows.html">epidist_excluded_rows()</a></code>,
@@ -188,8 +193,8 @@ These two later options may be useful for model debugging and extensions.</p></d
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Regression Coefficients:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> Intercept           1.62      0.01     1.61     1.63 1.00     1234     1224</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> sigma_Intercept    -0.53      0.01    -0.54    -0.51 1.00     1716     1320</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Intercept           1.62      0.01     1.60     1.63 1.00     2153     1319</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> sigma_Intercept    -0.53      0.01    -0.54    -0.51 1.00     1867     1201</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> and Tail_ESS are effective sample size measures, and Rhat is the potential</span>

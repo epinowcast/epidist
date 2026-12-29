@@ -86,6 +86,12 @@ epidist(
 
 A fitted model of class `epidist_fit`.
 
+## Details
+
+Some `brms` terms look up an object in `data2`, such as the matrix `A`
+of `(1 | gr(site, cov = A))`. Give it in `...`, as
+`data2 = list(A = A)`.
+
 ## See also
 
 Other fit:
@@ -143,8 +149,8 @@ summary(fit)
 #> 
 #> Regression Coefficients:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept           1.62      0.01     1.61     1.63 1.00     1234     1224
-#> sigma_Intercept    -0.53      0.01    -0.54    -0.51 1.00     1716     1320
+#> Intercept           1.62      0.01     1.60     1.63 1.00     2153     1319
+#> sigma_Intercept    -0.53      0.01    -0.54    -0.51 1.00     1867     1201
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential

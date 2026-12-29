@@ -86,7 +86,8 @@ will be shown.</p>
 <span>  <span class="va">formula</span>,</span>
 <span>  <span class="va">prior</span>,</span>
 <span>  merge <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  enforce_presence <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  enforce_presence <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  data2 <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -127,6 +128,11 @@ case.</p></dd>
 <dd><p>If <code>TRUE</code> then only allow user priors that match
 existing default priors. If <code>FALSE</code> then allow user priors that are not
 present in the default set. Defaults to <code>FALSE</code>.</p></dd>
+
+
+<dt id="arg-data-">data2<a class="anchor" aria-label="anchor" href="#arg-data-"></a></dt>
+<dd><p>A named list of the objects <code>brms</code> looks up for terms such as
+<code>gr(site, cov = A)</code>, as given to <code><a href="https://paulbuerkner.com/brms/reference/brm.html" class="external-link">brms::brm()</a></code>. Defaults to <code>NULL</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

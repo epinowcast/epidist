@@ -82,6 +82,18 @@
 - The default intercept priors of `epidist` apply to the `Intercept`
   coefficient of a formula with `center = FALSE`, for every
   distributional parameter. Before, its prior was flat.
+- [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+  fits terms that need `data2`, such as `(1 | gr(site, cov = A))` with
+  `data2 = list(A = A)`. Before, it stopped with an error that `A` was
+  not found.
+  [`epidist_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_prior.md)
+  takes `data2`, and
+  [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+  passes it to
+  [`epidist_model_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.md)
+  and
+  [`epidist_stancode()`](https://epidist.epinowcast.org/dev/reference/epidist_stancode.md)
+  too ([\#859](https://github.com/epinowcast/epidist/issues/859)).
 - Covariates in the formulas of non-linear parameters now reach the
   naive, marginal and meta models, which gave an error for them.
 - [`update()`](https://rdrr.io/r/stats/update.html) with a `prior` keeps

@@ -19,7 +19,8 @@ epidist_prior(
   formula,
   prior,
   merge = TRUE,
-  enforce_presence = FALSE
+  enforce_presence = FALSE,
+  data2 = NULL
 )
 ```
 
@@ -63,6 +64,13 @@ epidist_prior(
   If `TRUE` then only allow user priors that match existing default
   priors. If `FALSE` then allow user priors that are not present in the
   default set. Defaults to `FALSE`.
+
+- data2:
+
+  A named list of the objects `brms` looks up for terms such as
+  `gr(site, cov = A)`, as given to
+  [`brms::brm()`](https://paulbuerkner.com/brms/reference/brm.html).
+  Defaults to `NULL`.
 
 ## Value
 

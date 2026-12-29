@@ -6,7 +6,7 @@ See
 ## Usage
 
 ``` r
-.meta_growth_prior(data, formula, default = NULL)
+.meta_growth_prior(data, formula, default = NULL, data2 = NULL)
 ```
 
 ## Arguments
@@ -26,6 +26,10 @@ See
   The result of
   [`brms::default_prior()`](https://paulbuerkner.com/brms/reference/default_prior.html)
   on `data` and `formula`, or `NULL` to compute it here.
+
+- data2:
+
+  The `data2` to compute `default` with, or `NULL`.
 
 ## Value
 

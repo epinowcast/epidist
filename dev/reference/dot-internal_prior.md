@@ -10,7 +10,7 @@ that priors for parameters which are not in the model are dropped.
 ## Usage
 
 ``` r
-.internal_prior(data, family, formula, default)
+.internal_prior(data, family, formula, default, data2 = NULL)
 ```
 
 ## Arguments
@@ -34,6 +34,13 @@ that priors for parameters which are not in the model are dropped.
 
   The default prior distributions from
   [`brms::default_prior()`](https://paulbuerkner.com/brms/reference/default_prior.html).
+
+- data2:
+
+  A named list of the objects `brms` looks up for terms such as
+  `gr(site, cov = A)`, as given to
+  [`brms::brm()`](https://paulbuerkner.com/brms/reference/brm.html).
+  Defaults to `NULL`.
 
 ## Value
 

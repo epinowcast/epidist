@@ -62,7 +62,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">.meta_growth_prior</span><span class="op">(</span><span class="va">data</span>, <span class="va">formula</span>, default <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">.meta_growth_prior</span><span class="op">(</span><span class="va">data</span>, <span class="va">formula</span>, default <span class="op">=</span> <span class="cn">NULL</span>, data2 <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -82,6 +82,10 @@ the model estimates <code>pgrowth</code>.</p></dd>
 <dt id="arg-default">default<a class="anchor" aria-label="anchor" href="#arg-default"></a></dt>
 <dd><p>The result of <code><a href="https://paulbuerkner.com/brms/reference/default_prior.html" class="external-link">brms::default_prior()</a></code> on <code>data</code> and
 <code>formula</code>, or <code>NULL</code> to compute it here.</p></dd>
+
+
+<dt id="arg-data-">data2<a class="anchor" aria-label="anchor" href="#arg-data-"></a></dt>
+<dd><p>The <code>data2</code> to compute <code>default</code> with, or <code>NULL</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
