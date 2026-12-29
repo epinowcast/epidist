@@ -12,7 +12,7 @@ Packages with their own custom family can add a method for it, so that `delay_su
 - `epidist_fit_args()` lets a model adjust the arguments `epidist()` and `update()` pass on to `brms`, for example to set its own initial values or to fit without threading when it cannot use it.
 - `epidist_excluded_rows()` lets a model type name rows of its data that are not observations, such as rows `brms` only uses to evaluate a distributional parameter. `log_lik()`, `posterior_predict()` and `pp_check()` on fits from `epidist()` leave them out, so `loo()` counts only the observations.
 - `epidist_family_dist()` gives the R distribution, density, quantile and random generation functions of a delay family, and maps its `brms` distributional parameters to their arguments, so packages extending `epidist` need not keep their own copies (#832).
-- `log_lik()` and `loo()` are faster for the marginal model with a lognormal, gamma, Weibull or generalised gamma delay, with unchanged results.
+- `log_lik()` and `loo()` are faster for the marginal and latent models with a lognormal, gamma, Weibull or generalised gamma delay, with unchanged results.
 
 ## Bug fixes
 
