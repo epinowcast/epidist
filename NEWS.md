@@ -15,20 +15,26 @@ Packages with their own custom family can add a method for it, so that `delay_su
 
 ## Bug fixes
 
-- The latent model finds the observations whose primary and secondary windows overlap from the rows it is fitted to.
-Before, `update()` with `newdata`, `kfold()` and `reloo()` used the row numbers of the original data, as did a first fit where rows had been removed from the model data or `brms` dropped rows with a missing covariate.
-Such a fit could fail to start or have divergent transitions (#869).
-- The latent model can be fitted when exactly one observation has overlapping windows.
+- `plot_delays()` stops for a fit of a model from another package, whose response may not be a delay.
+Before, it could plot that response as a delay (#867).
+- `as_dist_spec()` asks for `newdata` for such a fit, in place of an unclear error (#867).
 - A non-linear formula for the main parameter, such as `bf(mu ~ a * exp(-b * x), a ~ 1, b ~ 1, nl = TRUE)`, is fitted as it is written.
 Before, its right-hand side was read as linear terms, so `a - x` was fitted as `a` without a warning and most other formulas gave an error.
 - The options given to `bf()` for the main parameter, such as `center = FALSE`, `sparse`, `decomp`, `cmc` and `unused`, are used.
 Before, they were dropped without a warning.
 - The default intercept priors of `epidist` apply to the `Intercept` coefficient of a formula with `center = FALSE`, for every distributional parameter.
 Before, its prior was flat.
+- `epidist()` fits terms that need `data2`, such as `(1 | gr(site, cov = A))` with `data2 = list(A = A)`.
+Before, it stopped with an error that `A` was not found.
+`epidist_prior()` takes `data2`, and `epidist()` passes it to `epidist_model_prior()` and `epidist_stancode()` too (#859).
 - Covariates in the formulas of non-linear parameters now reach the naive, marginal and meta models, which gave an error for them.
 - `update()` with a `prior` keeps the default priors of the model and family for the parameters `prior` does not set, as `epidist()` does.
 Before, these went back to the `brms` defaults.
 - Merging priors keeps the `tag` of each prior, so tagged priors can be used with `priorsense`.
+- The latent model finds the observations whose primary and secondary windows overlap from the rows it is fitted to.
+Before, `update()` with `newdata`, `kfold()` and `reloo()` used the row numbers of the original data, as did a first fit where rows had been removed from the model data or `brms` dropped rows with a missing covariate.
+Such a fit could fail to start or have divergent transitions (#869).
+- The latent model can be fitted when exactly one observation has overlapping windows.
 - `update()` on an `epidist` fit keeps the `primarycensored` C++ header when it recompiles with `rstan`, so the refit runs as fast as the original. `epidist_fit` is now the first class of a fit, so its methods come before those of `brmsfit`. See epinowcast/primarycensored#456.
 - `epidist_family()` keeps the `brms` default link of `sigma` and `shape` when the family is given as a name, such as `"lognormal"`, or as a `stats` family, such as `Gamma(link = "log")`. Before, these took the link of `mu`, so `family = "lognormal"` fitted `sigma` on the identity scale. Closes #831.
 - The marginal, meta and latent models compile against `primarycensored` 1.6.0.1000 again, and the marginal and meta models compile with its C++ header on both backends through `primarycensored::pcd_stan_compile_args()`, which halves the time per gradient (#830).

@@ -10,7 +10,8 @@ epidist_prior(
   formula,
   prior,
   merge = TRUE,
-  enforce_presence = FALSE
+  enforce_presence = FALSE,
+  data2 = NULL
 )
 }
 \arguments{
@@ -36,6 +37,9 @@ case.}
 \item{enforce_presence}{If \code{TRUE} then only allow user priors that match
 existing default priors. If \code{FALSE} then allow user priors that are not
 present in the default set. Defaults to \code{FALSE}.}
+
+\item{data2}{A named list of the objects \code{brms} looks up for terms such as
+\code{gr(site, cov = A)}, as given to \code{\link[brms:brm]{brms::brm()}}. Defaults to \code{NULL}.}
 }
 \value{
 A \code{brmsprior} object containing the combined custom prior
