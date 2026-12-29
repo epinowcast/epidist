@@ -7,7 +7,8 @@
 #'
 #' [epidist()] passes the merged prior, the output of [epidist_prior()], as
 #' `prior` in `...`, so a method whose Stan code or data depend on the prior
-#' can read it. Methods that do not need it ignore it.
+#' can read it. The `data2` given to [epidist()] is passed in the same way.
+#' Methods that do not need them ignore them.
 #'
 #' @inheritParams epidist
 #' @rdname epidist_stancode

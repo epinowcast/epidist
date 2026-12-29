@@ -4,7 +4,7 @@
 \alias{.internal_prior}
 \title{Combine the model and family specific prior distributions}
 \usage{
-.internal_prior(data, family, formula, default)
+.internal_prior(data, family, formula, default, data2 = NULL)
 }
 \arguments{
 \item{data}{An object with class corresponding to an implemented model.}
@@ -17,6 +17,9 @@ be used in the model created using \code{\link[=epidist_family]{epidist_family()
 
 \item{default}{The default prior distributions from
 \code{\link[brms:default_prior]{brms::default_prior()}}.}
+
+\item{data2}{A named list of the objects \code{brms} looks up for terms such as
+\code{gr(site, cov = A)}, as given to \code{\link[brms:brm]{brms::brm()}}. Defaults to \code{NULL}.}
 }
 \value{
 A \code{brmsprior} object, or \code{NULL} when there are no internal priors.

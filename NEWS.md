@@ -21,6 +21,9 @@ Before, its right-hand side was read as linear terms, so `a - x` was fitted as `
 Before, they were dropped without a warning.
 - The default intercept priors of `epidist` apply to the `Intercept` coefficient of a formula with `center = FALSE`, for every distributional parameter.
 Before, its prior was flat.
+- `epidist()` fits terms that need `data2`, such as `(1 | gr(site, cov = A))` with `data2 = list(A = A)`.
+Before, it stopped with an error that `A` was not found.
+`epidist_prior()` takes `data2`, and `epidist()` passes it to `epidist_model_prior()` and `epidist_stancode()` too (#859).
 - Covariates in the formulas of non-linear parameters now reach the naive, marginal and meta models, which gave an error for them.
 - `update()` with a `prior` keeps the default priors of the model and family for the parameters `prior` does not set, as `epidist()` does.
 Before, these went back to the `brms` defaults.

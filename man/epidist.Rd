@@ -57,6 +57,10 @@ A fitted model of class \code{epidist_fit}.
 \description{
 Fit epidemiological delay distributions using a \code{brms} interface
 }
+\details{
+Some \code{brms} terms look up an object in \code{data2}, such as the matrix \code{A} of
+\code{(1 | gr(site, cov = A))}. Give it in \code{...}, as \code{data2 = list(A = A)}.
+}
 \examples{
 \dontrun{
 fit <- sierra_leone_ebola_data |>
