@@ -161,6 +161,9 @@ epidist_gen_log_lik <- function(family) {
     # Get distribution-specific parameters
     dist_args <- .get_supported_dist_args(dist, prep, i)
     primary <- .primary_spec_from_prep(prep, spec)
+    # These are the same for every draw, so look them up once.
+    pdist <- .pdist(dist)
+    primary_args_name <- .primary_args_name()
 
     # Calculate density for each draw using primarycensored::dpcens().
     # `check = FALSE` because `pdist` comes from `stats`, or from `flexsurv`
@@ -173,7 +176,7 @@ epidist_gen_log_lik <- function(family) {
           c(
             list(
               x = y,
-              pdist = .pdist(dist),
+              pdist = pdist,
               pwindow = pwindow,
               swindow = swindow,
               L = delay_min,
@@ -184,7 +187,7 @@ epidist_gen_log_lik <- function(family) {
             ),
             stats::setNames(
               list(.primary_args(primary, prep, i, draw)),
-              .primary_args_name()
+              primary_args_name
             ),
             dist_args[[draw]]
           )
