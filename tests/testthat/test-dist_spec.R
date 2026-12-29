@@ -257,3 +257,15 @@ test_that("as_dist_spec exports naive and meta fits", {
   expect_equal(mean(params$meanlog), mean(draws$mu), tolerance = 1e-8)
   expect_equal(mean(params$sdlog), mean(draws$sigma), tolerance = 1e-8)
 })
+
+test_that("as_dist_spec asks for newdata for a model from another package", {
+  skip_if_not_installed("distspec")
+  fit <- suppressMessages(epidist(prep_naive_obs, empty = TRUE))
+  class <- attr(fit, "epidist_model_class")
+  class[class == "epidist_naive_model"] <- "other_model"
+  attr(fit, "epidist_model_class") <- class
+  expect_error(distspec::as_dist_spec(fit), "needs `newdata`", fixed = TRUE)
+  # A fit from before the class was stored is known by its family.
+  attr(fit, "epidist_model_class") <- NULL
+  expect_identical(.fit_newdata(fit), epidist_newdata(prep_naive_obs))
+})

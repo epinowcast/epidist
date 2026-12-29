@@ -207,6 +207,11 @@ as_dist_spec.epidist_fit <- function(
 #'
 #' @keywords internal
 .fit_newdata <- function(object) {
+  .assert_fit_model(
+    object, c("naive", "latent", "marginal", "meta"),
+    "{.fn as_dist_spec} needs {.arg newdata} for a fit of an {.cls {model}}.",
+    "Give the rows to predict the delay for."
+  )
   name <- object$family$name
   if (is.null(name)) {
     name <- object$family$family

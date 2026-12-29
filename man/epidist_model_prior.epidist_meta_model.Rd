@@ -4,7 +4,7 @@
 \alias{epidist_model_prior.epidist_meta_model}
 \title{Model specific prior distributions for the meta model}
 \usage{
-\method{epidist_model_prior}{epidist_meta_model}(data, formula, default = NULL, ...)
+\method{epidist_model_prior}{epidist_meta_model}(data, formula, default = NULL, data2 = NULL, ...)
 }
 \arguments{
 \item{data}{An object with class corresponding to an implemented model.}
@@ -19,6 +19,9 @@ parameters. Options given to \code{\link[brms:bf]{brms::bf()}}, such as \code{ce
 \item{default}{The default prior distributions from
 \code{\link[brms:default_prior]{brms::default_prior()}}, which \code{\link[=epidist_prior]{epidist_prior()}} passes so that they are
 not built twice. Built here where missing.}
+
+\item{data2}{The \code{data2} given to \code{\link[=epidist_prior]{epidist_prior()}}, used to build
+\code{default} where it is missing.}
 
 \item{...}{Additional arguments passed to \code{fn} method.}
 }

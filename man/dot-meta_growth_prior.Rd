@@ -4,7 +4,7 @@
 \alias{.meta_growth_prior}
 \title{Prior distributions for the growth rate of summary rows}
 \usage{
-.meta_growth_prior(data, formula, default = NULL)
+.meta_growth_prior(data, formula, default = NULL, data2 = NULL)
 }
 \arguments{
 \item{data}{An \code{epidist_meta_model} object, optionally holding a \code{study}
@@ -15,6 +15,8 @@ the model estimates \code{pgrowth}.}
 
 \item{default}{The result of \code{brms::default_prior()} on \code{data} and
 \code{formula}, or \code{NULL} to compute it here.}
+
+\item{data2}{The \code{data2} to compute \code{default} with, or \code{NULL}.}
 }
 \value{
 A \code{brmsprior} object, or \code{NULL} where no summary row estimates

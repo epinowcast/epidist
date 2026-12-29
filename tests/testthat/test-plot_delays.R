@@ -204,6 +204,19 @@ test_that("plot_delays errors on a fitted model it cannot plot", {
   expect_error(plot_delays(fit_meta_estimates), "meta analytic")
 })
 
+test_that("plot_delays stops for a model from another package", {
+  skip_if_not_installed("ggplot2")
+  fit <- suppressMessages(epidist(prep_naive_obs, empty = TRUE))
+  # The response of another model may not be a delay.
+  class <- attr(fit, "epidist_model_class")
+  class[class == "epidist_naive_model"] <- "other_model"
+  attr(fit, "epidist_model_class") <- class
+  expect_error(plot_delays(fit), "other_model")
+  # A model built on one of ours is plotted.
+  attr(fit, "epidist_model_class") <- c("other_model", "epidist_naive_model")
+  expect_identical(.fitted_delays(fit)$data$delay, fit$data$delay)
+})
+
 test_that("plot_delays errors when ggplot2 is not installed", {
   with_mocked_bindings(
     requireNamespace = function(...) FALSE,
