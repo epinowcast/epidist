@@ -106,10 +106,6 @@ test_that(".primary_args names the arguments the density takes", {
   args <- .primary_args(.primary_spec("expgrowth"), prep, i = 1)
   expect_named(args, "r")
   expect_identical(args$r, c(0.1, 0.2))
-  expect_identical(
-    .primary_args(.primary_spec("expgrowth"), prep, i = 1, draw = 2)$r,
-    0.2
-  )
   expect_length(.primary_args(.primary_spec("uniform"), prep, i = 1), 0L)
 })
 

@@ -161,8 +161,9 @@ epidist_gen_log_lik <- function(family) {
     # Get distribution-specific parameters
     dist_args <- .get_supported_dist_args(dist, prep, i)
     primary <- .primary_spec_from_prep(prep, spec)
-    # These are the same for every draw, so look them up once.
+    # Look these up once rather than for every draw.
     pdist <- .pdist(dist)
+    primary_args <- .primary_args(primary, prep, i)
     primary_args_name <- .primary_args_name()
 
     # Calculate density for each draw using primarycensored::dpcens().
@@ -186,7 +187,7 @@ epidist_gen_log_lik <- function(family) {
               check = FALSE
             ),
             stats::setNames(
-              list(.primary_args(primary, prep, i, draw)),
+              list(lapply(primary_args, function(x) x[[min(draw, length(x))]])),
               primary_args_name
             ),
             dist_args[[draw]]
