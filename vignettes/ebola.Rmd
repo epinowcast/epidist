@@ -236,12 +236,12 @@ fit <- epidist(
 )
 #> Running MCMC with 2 parallel chains...
 #>
-#> Chain 1 finished in 4.6 seconds.
-#> Chain 2 finished in 4.5 seconds.
+#> Chain 2 finished in 3.0 seconds.
+#> Chain 1 finished in 3.1 seconds.
 #>
 #> Both chains finished successfully.
-#> Mean chain execution time: 4.5 seconds.
-#> Total execution time: 4.6 seconds.
+#> Mean chain execution time: 3.0 seconds.
+#> Total execution time: 3.2 seconds.
 ```
 
 The `fit` object is a [`brmsfit`](https://paulbuerkner.com/brms/reference/brmsfit-class.html) object, and has the associated range of methods.
@@ -288,12 +288,12 @@ fit_sex <- epidist(
 )
 #> Running MCMC with 2 parallel chains...
 #>
-#> Chain 2 finished in 8.4 seconds.
-#> Chain 1 finished in 9.3 seconds.
+#> Chain 2 finished in 5.8 seconds.
+#> Chain 1 finished in 6.6 seconds.
 #>
 #> Both chains finished successfully.
-#> Mean chain execution time: 8.8 seconds.
-#> Total execution time: 9.4 seconds.
+#> Mean chain execution time: 6.2 seconds.
+#> Total execution time: 6.6 seconds.
 ```
 
 A summary of the model shows that males tend to have longer delays (the posterior mean of `sexMale` is 0.04) and greater delay variation (the posterior mean of `sigma_sexMale` is 0.02).
@@ -348,12 +348,12 @@ fit_sex_district <- epidist(
 )
 #> Running MCMC with 2 parallel chains...
 #>
-#> Chain 2 finished in 112.8 seconds.
-#> Chain 1 finished in 121.2 seconds.
+#> Chain 2 finished in 79.6 seconds.
+#> Chain 1 finished in 84.7 seconds.
 #>
 #> Both chains finished successfully.
-#> Mean chain execution time: 117.0 seconds.
-#> Total execution time: 121.3 seconds.
+#> Mean chain execution time: 82.2 seconds.
+#> Total execution time: 84.8 seconds.
 ```
 
 **As this is a longer running model (~ 2 minutes) we have reduced the number of iterations but for real world use cases this may not be sufficient.**

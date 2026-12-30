@@ -338,19 +338,19 @@ times <- list(
 times
 #> $HMC
 #>    user  system elapsed
-#>   5.498   0.459   6.148
+#>   3.934   0.317   4.278
 #>
 #> $Laplace
 #>    user  system elapsed
-#>   0.946   0.301   1.367
+#>   0.685   0.225   1.076
 #>
 #> $ADVI
 #>    user  system elapsed
-#>   0.990   0.196   1.180
+#>   0.690   0.143   0.835
 #>
 #> $Pathfinder
 #>    user  system elapsed
-#>   0.509   0.201   0.770
+#>   0.386   0.135   0.525
 ```
 
 # Conclusion
