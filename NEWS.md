@@ -18,6 +18,8 @@ Packages with their own custom family can add a method for it, so that `delay_su
 
 ## Bug fixes
 
+- The function from `epidist_gen_posterior_epred()` works when it is called on the output of `brms::prepare_predictions()`.
+Before, it gave an error for a lognormal delay and an unevaluated object for the others (#463).
 - `posterior_epred()`, `fitted()`, `predictive_error()` and `residuals()` leave out the rows named by `epidist_excluded_rows()`, as `posterior_predict()` does.
 Before, the first two kept them and `residuals()` stopped with an error (#868).
 - `epidist_stancode()` works without a `formula`, which it takes as `mu ~ 1`.

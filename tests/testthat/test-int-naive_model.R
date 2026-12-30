@@ -11,17 +11,9 @@ test_that("epidist.epidist_naive_model fits and the MCMC converges in the defaul
   # Note: this test is stochastic. See note at the top of this script
   skip_on_cran()
   skip_if_no_fits()
-  withr::local_seed(1)
-  fit <- epidist(
-    data = prep_naive_obs,
-    seed = 1,
-    silent = 2, refresh = 0,
-    cores = 2,
-    chains = 2
-  )
-  expect_s3_class(fit, "brmsfit")
-  expect_s3_class(fit, "epidist_fit")
-  expect_convergence(fit)
+  expect_s3_class(fit_naive, "brmsfit")
+  expect_s3_class(fit_naive, "epidist_fit")
+  expect_convergence(fit_naive)
 })
 
 test_that("epidist.epidist_naive_model fits the gengamma family and predicts from it", { # nolint: line_length_linter.
