@@ -37,4 +37,5 @@ vignettes/figures/*
 !vignettes/figures/epidist-*.png
 !vignettes/figures/left-truncation-*.png
 !vignettes/figures/primary-events-*.png
+!vignettes/figures/when-latent-*.png
 design/

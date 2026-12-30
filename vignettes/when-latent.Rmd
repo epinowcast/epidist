@@ -1,0 +1,232 @@
+---
+title: "When to use the latent model"
+description: |
+  "How the latent and marginal models compare, and when the latent model is
+  the better choice."
+output:
+  bookdown::html_vignette2:
+    fig_caption: yes
+    code_folding: show
+    number_sections: true
+pkgdown:
+  as_is: true
+link-citations: true
+vignette: >
+  %\VignetteIndexEntry{When to use the latent model}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+bibliography: references.bib
+---
+
+
+
+# Background
+
+Dates tell us the day of an event but not its time.
+`epidist` has two models of individual data that account for this, and they differ in how they treat the unknown times.
+
+* The latent model samples the time of both events of every person [@park2024estimating].
+* The marginal model integrates over these times, so it samples only the parameters of the delay [@brand2026scalable].
+
+Both also adjust for right truncation, and `vignette("model")` gives their mathematics.
+Start with the marginal model.
+The latent model is worth using in two cases.
+
+* The dataset is small, and the delay and primary event distributions have no closed form for the marginal model to use.
+* You want the event times themselves.
+
+
+``` r
+library(epidist)
+library(brms)
+library(dplyr)
+library(ggplot2)
+```
+
+# Comparing the two models
+
+@brand2026scalable compared the two approaches on simulated data and on data from the 2014 to 2016 Ebola epidemic in Sierra Leone.
+Their estimates were similarly accurate, and the marginal model could be used on larger datasets.
+Here we compare them on one small simulated dataset, with and without a closed form.
+
+The data are 200 people whose primary events happen over 60 days, with a lognormal delay.
+The delay depends on a covariate `x` that differs for everyone, so no two people share a row in the marginal model.
+
+
+``` r
+set.seed(486)
+n <- 200
+cases <- tibble(
+  x = rnorm(n),
+  ptime = runif(n, 0, 60),
+  stime = ptime + rlnorm(n, meanlog = 1.6 + 0.2 * x, sdlog = 0.5)
+) |>
+  mutate(
+    pdate_lwr = as.Date("2025-01-01") + floor(ptime),
+    sdate_lwr = as.Date("2025-01-01") + floor(stime)
+  )
+
+linelist <- as_epidist_linelist_data(
+  cases,
+  pdate_lwr = "pdate_lwr", sdate_lwr = "sdate_lwr"
+)
+```
+
+We fit both models to these data in two settings.
+
+* A lognormal delay with a uniform primary event has a closed form.
+* A generalised gamma delay with an exponentially growing primary event has none, so the marginal model integrates numerically.
+
+
+``` r
+fit_both <- function(family, primary) {
+  models <- list(
+    Marginal = as_epidist_marginal_model(linelist, primary = primary),
+    Latent = as_epidist_latent_model(linelist, primary = primary)
+  )
+  fits <- lapply(models, function(model) {
+    return(epidist(
+      model,
+      formula = bf(mu ~ 1 + x), family = family,
+      chains = 2, cores = 2, seed = 1, refresh = 0, silent = 2
+    ))
+  })
+  return(fits)
+}
+
+closed_form <- fit_both(lognormal(), "uniform")
+no_closed_form <- fit_both(gengamma(), "expgrowth")
+```
+
+<details><summary>Click to expand for code to plot the estimates</summary>
+
+
+``` r
+settings <- list(
+  "Closed form" = closed_form, "No closed form" = no_closed_form
+)
+estimates <- lapply(settings, function(fits) {
+  out <- lapply(fits, function(fit) {
+    return(as_draws_df(fit, variable = "b_x"))
+  })
+  return(bind_rows(out, .id = "model"))
+}) |>
+  bind_rows(.id = "setting")
+
+estimates_plot <- ggplot(estimates, aes(x = b_x, y = model, fill = model)) +
+  tidybayes::stat_halfeye(.width = c(0.5, 0.95)) +
+  geom_vline(xintercept = 0.2, linetype = "dashed") +
+  facet_wrap(vars(setting)) +
+  scale_fill_manual(values = c(Marginal = "#56B4E9", Latent = "#E69F00")) +
+  labs(x = "Effect of x on mu", y = NULL) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+</details>
+
+The two models give the same estimate of the effect of `x` in both settings (Figure \@ref(fig:estimates)).
+
+<div class="figure">
+<img src="figures/when-latent-estimates-1.png" alt="The posterior of the effect of `x` on `mu` from each model. The dashed line marks the value used to simulate."  />
+<p class="caption">(\#fig:estimates)The posterior of the effect of `x` on `mu` from each model. The dashed line marks the value used to simulate.</p>
+</div>
+
+They differ in how fast they sample.
+Table \@ref(tab:speed) gives the effective sample size of the parameter that sampled worst, and that number for each second of warmup and sampling, summed over the chains.
+
+<details><summary>Click to expand for code to make the table</summary>
+
+
+``` r
+sampling_speed <- function(fit) {
+  pars <- grep("^b_", variables(fit), value = TRUE)
+  ess <- posterior::summarise_draws(
+    as_draws_array(fit, variable = pars), "ess_bulk", "ess_tail"
+  )
+  seconds <- sum(rstan::get_elapsed_time(fit$fit))
+  out <- tibble(
+    seconds = seconds,
+    ess = min(ess$ess_bulk, ess$ess_tail),
+    ess_per_second = ess / seconds
+  )
+  return(out)
+}
+speed <- lapply(settings, function(fits) {
+  return(bind_rows(lapply(fits, sampling_speed), .id = "Model"))
+}) |>
+  bind_rows(.id = "Setting")
+```
+
+</details>
+
+
+
+Table: (\#tab:speed)How fast each model sampled.
+
+|Setting        |Model    | Seconds| Effective samples| Effective samples per second|
+|:--------------|:--------|-------:|-----------------:|----------------------------:|
+|Closed form    |Marginal |       6|              1435|                        224.6|
+|Closed form    |Latent   |       8|              1370|                        173.6|
+|No closed form |Marginal |     456|              1352|                          3.0|
+|No closed form |Latent   |      93|              1043|                         11.2|
+
+
+
+The marginal model is faster with a closed form.
+The gap grows with the number of people, as the latent model adds two parameters for each of them.
+It also grows when people share dates and covariates, as the marginal model then calculates the likelihood of each distinct row once.
+
+The latent model is faster here without a closed form.
+It needs the density of each delay at a sampled time, where the marginal model needs an integral for each row.
+This advantage gets smaller with more people, and at 1,000 people the two models sampled at about the same speed.
+
+Which settings have a closed form depends on both distributions.
+With a uniform primary event, which is the default, there is one for the lognormal, gamma, Weibull and generalised gamma delays (`vignette("analytic-solutions", package = "primarycensored")`).
+
+# The time of each event
+
+The latent model samples where in its window each event happened.
+`pwindow_raw` and `swindow_raw` hold these positions for the primary and secondary events, from 0 at the start of the window to 1 at its end.
+Multiplying by the width of the window, `pwindow` or `swindow` in the model data, gives a time in days.
+The exception is a primary event whose window overlaps the secondary window, such as when both are recorded on the same day.
+The primary event can then be no later than the secondary event, so its position is a share of the time up to the secondary event, or of its window if that is shorter.
+
+Most people's dates say little about the time of day (Figure \@ref(fig:event-times)).
+For people whose two events are recorded a day apart, the delay distribution favours an early primary event.
+
+
+``` r
+fit <- closed_form$Latent
+people <- fit$data |>
+  mutate(person = row_number()) |>
+  arrange(delay) |>
+  slice(c(1:3, (n() - 2):n()))
+
+times <- as_draws_df(
+  fit,
+  variable = paste0("pwindow_raw[", people$person, "]")
+) |>
+  tidyr::pivot_longer(starts_with("pwindow_raw"), values_to = "position") |>
+  mutate(person = as.integer(gsub("[^0-9]", "", name))) |>
+  left_join(people, by = "person") |>
+  mutate(
+    time = position * pwindow,
+    label = paste0("Person ", person, ", delay of ", delay),
+    label = reorder(label, delay)
+  )
+
+ggplot(times, aes(x = time, y = label)) +
+  tidybayes::stat_halfeye(fill = "#E69F00", .width = c(0.5, 0.95)) +
+  labs(x = "Time of the primary event (days into its window)", y = NULL) +
+  theme_minimal()
+```
+
+<div class="figure">
+<img src="figures/when-latent-event-times-1.png" alt="The posterior time of the primary event within its day, for the three people with the shortest recorded delays and the three with the longest. Delays are in days."  />
+<p class="caption">(\#fig:event-times)The posterior time of the primary event within its day, for the three people with the shortest recorded delays and the three with the longest. Delays are in days.</p>
+</div>
+
+Having these times in the model also makes it easier to extend, as new Stan code can use them directly (`vignette("extending-epidist")`).
+
+# References

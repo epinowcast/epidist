@@ -16,6 +16,10 @@ Packages with their own custom family can add a method for it, so that `delay_su
 - `epidist_family_dist()` gives the R distribution, density, quantile and random generation functions of a delay family, and maps its `brms` distributional parameters to their arguments, so packages extending `epidist` need not keep their own copies (#832).
 - `log_lik()` and `loo()` are faster for the marginal and latent models, and for individual level rows of the meta model, with a lognormal, gamma, Weibull or generalised gamma delay, with unchanged results.
 
+## Documentation
+
+- A new vignette, `vignette("when-latent")`, compares the latent and marginal models and says when to use the latent model (#486).
+
 ## Bug fixes
 
 - The function from `epidist_gen_posterior_epred()` works when it is called on the output of `brms::prepare_predictions()`.
