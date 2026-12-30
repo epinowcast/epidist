@@ -66,6 +66,11 @@
   parameters to their arguments, so packages extending `epidist` need
   not keep their own copies
   ([\#832](https://github.com/epinowcast/epidist/issues/832)).
+- [`log_lik()`](https://mc-stan.org/rstantools/reference/log_lik.html)
+  and [`loo()`](https://mc-stan.org/loo/reference/loo.html) are faster
+  for the marginal and latent models, and for individual level rows of
+  the meta model, with a lognormal, gamma, Weibull or generalised gamma
+  delay, with unchanged results.
 
 ### Bug fixes
 

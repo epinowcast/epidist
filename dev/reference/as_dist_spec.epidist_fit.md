@@ -156,7 +156,7 @@ if (requireNamespace("distspec", quietly = TRUE)) {
 #>       mean:
 #>         1.6
 #>       sd:
-#>         0.0067
+#>         0.0063
 #>   sdlog:
 #>     - normal distribution:
 #>       mean:

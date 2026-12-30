@@ -7,7 +7,7 @@ post-processed as though it were uniform.
 ## Usage
 
 ``` r
-.primary_args(spec, prep, i, draw = NULL)
+.primary_args(spec, prep, i)
 ```
 
 ## Arguments
@@ -25,10 +25,7 @@ post-processed as though it were uniform.
 
   The observation index.
 
-- draw:
-
-  The posterior draw index, or `NULL` for all draws.
-
 ## Value
 
-A named list of arguments for `spec$ddist` and `spec$rdist`.
+A named list of arguments for `spec$ddist` and `spec$rdist`, with a
+value for each draw.
