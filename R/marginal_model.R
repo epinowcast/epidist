@@ -76,7 +76,9 @@ as_epidist_marginal_model <- function(data, ...) {
 #' @param primary The distribution of the primary event within its censoring
 #'  window. `"uniform"`, the default, assumes it is equally likely at any
 #'  point. `"expgrowth"` tilts it, with the growth rate estimated as the
-#'  `pgrowth` distributional parameter.
+#'  `pgrowth` distributional parameter. Its default prior is
+#'  `normal(0, 0.25)` per day. Give your own where the rate is known from case
+#'  counts.
 #'
 #' @param ... Not used in this method.
 #'

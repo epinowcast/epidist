@@ -23,7 +23,9 @@ A \code{brmsprior} object, or \code{NULL} when the model adds no priors.
 }
 \description{
 Defines prior distributions for the latent model parameters \code{pwindow_raw} and
-\code{swindow_raw} which control the width of the observation windows.
+\code{swindow_raw} which control the width of the observation windows. With
+\code{primary = "expgrowth"} the growth rate \code{pgrowth} gets the same prior as in
+the marginal model, see \code{\link[=epidist_model_prior.epidist_marginal_model]{epidist_model_prior.epidist_marginal_model()}}.
 }
 \seealso{
 Other latent_model:

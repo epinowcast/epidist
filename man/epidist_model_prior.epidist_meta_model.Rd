@@ -45,8 +45,8 @@ small review where the data already sit and understate how much the
 studies disagree. The prior is added where \code{mu} is on the log scale, which
 is the lognormal family, whose \code{mu} is the log of the median under an
 identity link, and any family with a log link. Nothing is added for other
-links, and a model with individual level rows only adds no prior, so the
-family or \code{brms} default applies as it does for the marginal model.
+links or for a model with individual level rows only, so the family or
+\code{brms} default applies as it does for the marginal model.
 
 The between study spread of any group level term, such as \code{(1 | study)},
 gets a half normal prior with a standard deviation of 0.25 on the scale of
@@ -55,11 +55,11 @@ almost nothing under the wide \code{brms} default. It is dropped where the
 formula has no group level term. The prior on the intercept of the other
 distributional parameters is left to the family or to \code{brms}.
 
-Where a summary row estimates its growth rate as the \code{pgrowth}
+Where the model estimates a growth rate as the \code{pgrowth}
 distributional parameter, see \code{\link[=as_epidist_meta_model]{as_epidist_meta_model()}}, the coefficients
 and intercept of \code{pgrowth} get a \code{normal(0, 0.25)} prior, which is weakly
 informative for a delay measured in days, because the \code{brms} default is
-flat and the summaries carry little information about the rate. A study
+flat and the data carry little information about the rate. A study
 that reported its rate with a \code{growth_rate_sd} gets a normal prior with
 that centre and spread on its own coefficient, which exists under the
 default \code{pgrowth ~ 0 + study} formula, or on the intercept of \code{pgrowth}
@@ -75,6 +75,7 @@ Other prior:
 \code{\link[=epidist_family_prior.lognormal]{epidist_family_prior.lognormal()}},
 \code{\link[=epidist_model_prior]{epidist_model_prior()}},
 \code{\link[=epidist_model_prior.default]{epidist_model_prior.default()}},
+\code{\link[=epidist_model_prior.epidist_marginal_model]{epidist_model_prior.epidist_marginal_model()}},
 \code{\link[=epidist_prior]{epidist_prior()}}
 
 Other meta_model:
