@@ -120,6 +120,18 @@
   does. Before, these went back to the `brms` defaults.
 - Merging priors keeps the `tag` of each prior, so tagged priors can be
   used with `priorsense`.
+- The latent model finds the observations whose primary and secondary
+  windows overlap from the rows it is fitted to. Before,
+  [`update()`](https://rdrr.io/r/stats/update.html) with `newdata`,
+  [`kfold()`](https://mc-stan.org/loo/reference/kfold-generic.html) and
+  [`reloo()`](https://paulbuerkner.com/brms/reference/reloo.brmsfit.html)
+  used the row numbers of the original data, as did a first fit where
+  rows had been removed from the model data or `brms` dropped rows with
+  a missing covariate. Such a fit could fail to start or have divergent
+  transitions
+  ([\#869](https://github.com/epinowcast/epidist/issues/869)).
+- The latent model can be fitted when exactly one observation has
+  overlapping windows.
 - [`update()`](https://rdrr.io/r/stats/update.html) on an `epidist` fit
   keeps the `primarycensored` C++ header when it recompiles with
   `rstan`, so the refit runs as fast as the original. `epidist_fit` is
