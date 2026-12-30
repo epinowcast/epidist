@@ -32,6 +32,15 @@ jobs:
           extra-packages: any::covr, RcppEigen@0.3.4.0.2
           needs: coverage
 
+      # Debug symbols make up most of the size of a compiled Stan model, and
+      # the tests keep many models in memory at once.
+      - name: Compile Stan models without debug symbols
+        run: |
+          makevars="${RUNNER_TEMP//\\//}/Makevars"
+          echo "CXX17FLAGS += -g0" > "$makevars"
+          echo "R_MAKEVARS_USER=$makevars" >> "$GITHUB_ENV"
+        shell: bash
+
       - name: Test coverage
         run: |
           cov <- covr::package_coverage(
