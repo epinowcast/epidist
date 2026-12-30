@@ -40,7 +40,7 @@ Both also adjust for right truncation, and `vignette("model")` gives their mathe
 Start with the marginal model.
 The latent model is worth using in two cases.
 
-* The delay and primary event distributions have no closed form for the marginal model to use.
+* The dataset is small, and the delay and primary event distributions have no closed form for the marginal model to use.
 * You want the event times themselves.
 
 ```{r libraries}
@@ -178,8 +178,9 @@ The marginal model is faster with a closed form.
 The gap grows with the number of people, as the latent model adds two parameters for each of them.
 It also grows when people share dates and covariates, as the marginal model then calculates the likelihood of each distinct row once.
 
-The latent model is faster without a closed form.
+The latent model is faster here without a closed form.
 It needs the density of each delay at a sampled time, where the marginal model needs an integral for each row.
+This advantage gets smaller with more people, and at 1,000 people the two models sampled at about the same speed.
 
 Which settings have a closed form depends on both distributions.
 With a uniform primary event, which is the default, there is one for the lognormal, gamma, Weibull and generalised gamma delays (`vignette("analytic-solutions", package = "primarycensored")`).
