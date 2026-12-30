@@ -2,7 +2,9 @@
 
 Defines prior distributions for the latent model parameters
 `pwindow_raw` and `swindow_raw` which control the width of the
-observation windows.
+observation windows. With `primary = "expgrowth"` the growth rate
+`pgrowth` gets the same prior as in the marginal model, see
+[`epidist_model_prior.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_marginal_model.md).
 
 ## Usage
 

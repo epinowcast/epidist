@@ -131,19 +131,19 @@ small review where the data already sit and understate how much the
 studies disagree. The prior is added where <code>mu</code> is on the log scale, which
 is the lognormal family, whose <code>mu</code> is the log of the median under an
 identity link, and any family with a log link. Nothing is added for other
-links, and a model with individual level rows only adds no prior, so the
-family or <code>brms</code> default applies as it does for the marginal model.</p>
+links or for a model with individual level rows only, so the family or
+<code>brms</code> default applies as it does for the marginal model.</p>
 <p>The between study spread of any group level term, such as <code>(1 | study)</code>,
 gets a half normal prior with a standard deviation of 0.25 on the scale of
 the linear predictor, so that a small review cannot fit that spread from
 almost nothing under the wide <code>brms</code> default. It is dropped where the
 formula has no group level term. The prior on the intercept of the other
 distributional parameters is left to the family or to <code>brms</code>.</p>
-<p>Where a summary row estimates its growth rate as the <code>pgrowth</code>
+<p>Where the model estimates a growth rate as the <code>pgrowth</code>
 distributional parameter, see <code><a href="as_epidist_meta_model.html">as_epidist_meta_model()</a></code>, the coefficients
 and intercept of <code>pgrowth</code> get a <code>normal(0, 0.25)</code> prior, which is weakly
 informative for a delay measured in days, because the <code>brms</code> default is
-flat and the summaries carry little information about the rate. A study
+flat and the data carry little information about the rate. A study
 that reported its rate with a <code>growth_rate_sd</code> gets a normal prior with
 that centre and spread on its own coefficient, which exists under the
 default <code>pgrowth ~ 0 + study</code> formula, or on the intercept of <code>pgrowth</code>
@@ -160,6 +160,7 @@ set their priors yourself.</p>
 <code><a href="epidist_family_prior.lognormal.html">epidist_family_prior.lognormal()</a></code>,
 <code><a href="epidist_model_prior.html">epidist_model_prior()</a></code>,
 <code><a href="epidist_model_prior.default.html">epidist_model_prior.default()</a></code>,
+<code><a href="epidist_model_prior.epidist_marginal_model.html">epidist_model_prior.epidist_marginal_model()</a></code>,
 <code><a href="epidist_prior.html">epidist_prior()</a></code></p>
 <p>Other meta_model:
 <code><a href="as_epidist_meta_model.html">as_epidist_meta_model()</a></code>,

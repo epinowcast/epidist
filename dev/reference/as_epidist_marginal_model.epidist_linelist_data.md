@@ -56,7 +56,9 @@ as_epidist_marginal_model(
   The distribution of the primary event within its censoring window.
   `"uniform"`, the default, assumes it is equally likely at any point.
   `"expgrowth"` tilts it, with the growth rate estimated as the
-  `pgrowth` distributional parameter.
+  `pgrowth` distributional parameter. Its default prior is
+  `normal(0, 0.25)` per day. Give your own where the rate is known from
+  case counts.
 
 - delay_min:
 
@@ -103,6 +105,7 @@ Other marginal_model:
 [`as_epidist_marginal_model.epidist_aggregate_data()`](https://epidist.epinowcast.org/dev/reference/as_epidist_marginal_model.epidist_aggregate_data.md),
 [`epidist_family_model.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.epidist_marginal_model.md),
 [`epidist_formula_model.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_formula_model.epidist_marginal_model.md),
+[`epidist_model_prior.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_marginal_model.md),
 [`epidist_newdata.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_marginal_model.md),
 [`epidist_transform_data_model.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_transform_data_model.epidist_marginal_model.md),
 [`is_epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/is_epidist_marginal_model.md),

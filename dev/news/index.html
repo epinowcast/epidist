@@ -82,7 +82,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>
+<ul><li>The growth rate <code>pgrowth</code> has a <code>normal(0, 0.25)</code> prior by default in every model fitted with <code>primary = "expgrowth"</code>. Before, it was flat unless the model had summary rows, and a fit could take very long (<a href="https://github.com/epinowcast/epidist/issues/874" class="external-link">#874</a>).</li>
+<li>
 <code><a href="../reference/plot_delays.html">plot_delays()</a></code> stops for a fit of a model from another package, whose response may not be a delay. Before, it could plot that response as a delay (<a href="https://github.com/epinowcast/epidist/issues/867" class="external-link">#867</a>).</li>
 <li>
 <code>as_dist_spec()</code> asks for <code>newdata</code> for such a fit, in place of an unclear error (<a href="https://github.com/epinowcast/epidist/issues/867" class="external-link">#867</a>).</li>

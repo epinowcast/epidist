@@ -74,6 +74,10 @@
 
 ### Bug fixes
 
+- The growth rate `pgrowth` has a `normal(0, 0.25)` prior by default in
+  every model fitted with `primary = "expgrowth"`. Before, it was flat
+  unless the model had summary rows, and a fit could take very long
+  ([\#874](https://github.com/epinowcast/epidist/issues/874)).
 - [`plot_delays()`](https://epidist.epinowcast.org/dev/reference/plot_delays.md)
   stops for a fit of a model from another package, whose response may
   not be a delay. Before, it could plot that response as a delay

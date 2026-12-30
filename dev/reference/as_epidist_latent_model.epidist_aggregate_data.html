@@ -93,7 +93,9 @@ observations before fitting the latent model.</p>
 <dd><p>The distribution of the primary event within its censoring
 window. <code>"uniform"</code>, the default, assumes it is equally likely at any
 point. <code>"expgrowth"</code> tilts it, with the growth rate estimated as the
-<code>pgrowth</code> distributional parameter.</p></dd>
+<code>pgrowth</code> distributional parameter. Its default prior is
+<code>normal(0, 0.25)</code> per day. Give your own where the rate is known from case
+counts.</p></dd>
 
 
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>

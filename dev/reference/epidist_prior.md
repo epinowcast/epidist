@@ -127,6 +127,7 @@ Other prior:
 [`epidist_family_prior.lognormal()`](https://epidist.epinowcast.org/dev/reference/epidist_family_prior.lognormal.md),
 [`epidist_model_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.md),
 [`epidist_model_prior.default()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.default.md),
+[`epidist_model_prior.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_marginal_model.md),
 [`epidist_model_prior.epidist_meta_model()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_meta_model.md)
 
 ## Examples

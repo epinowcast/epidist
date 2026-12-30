@@ -92,7 +92,7 @@ growing <- as_epidist_marginal_model(
 
 With `primary = "expgrowth"` the growth rate becomes a distributional
 parameter called `pgrowth`. It takes a formula and a prior in the same
-way as `mu` and `sigma`.
+way as `mu` and `sigma`. Its default prior is `normal(0, 0.25)` per day.
 
 One set of delays carries little information about the growth rate, so
 here the prior does most of the work. Epidemic growth is normally

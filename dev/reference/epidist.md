@@ -149,8 +149,8 @@ summary(fit)
 #> 
 #> Regression Coefficients:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept           1.62      0.01     1.60     1.63 1.00     2128     1244
-#> sigma_Intercept    -0.53      0.01    -0.54    -0.51 1.00     1713     1364
+#> Intercept           1.62      0.01     1.60     1.63 1.00     1696     1390
+#> sigma_Intercept    -0.53      0.01    -0.54    -0.51 1.00     1666     1268
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential

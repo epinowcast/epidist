@@ -159,7 +159,8 @@ Figure 2.1: The event windows of 100 of the 500 simulated cases, ordered by prim
 <span>  primary <span class="op">=</span> <span class="st">"expgrowth"</span>, obs_time_threshold <span class="op">=</span> <span class="fl">0</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </details><p>With <code>primary = "expgrowth"</code> the growth rate becomes a distributional parameter called <code>pgrowth</code>.
-It takes a formula and a prior in the same way as <code>mu</code> and <code>sigma</code>.</p>
+It takes a formula and a prior in the same way as <code>mu</code> and <code>sigma</code>.
+Its default prior is <code>normal(0, 0.25)</code> per day.</p>
 <p>One set of delays carries little information about the growth rate, so here the prior does most of the work.
 Epidemic growth is normally estimated separately, from case counts over the same period.
 That estimate is then passed here as an informative prior centred on it, which is the approach taken in <span class="citation">Brand et al. (<a href="#ref-brand2026scalable">2026</a>)</span>.

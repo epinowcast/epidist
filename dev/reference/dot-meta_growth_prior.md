@@ -1,4 +1,4 @@
-# Prior distributions for the growth rate of summary rows
+# Prior distributions for the growth rate of a meta model
 
 See
 [`epidist_model_prior.epidist_meta_model()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_meta_model.md).
@@ -33,5 +33,5 @@ See
 
 ## Value
 
-A `brmsprior` object, or `NULL` where no summary row estimates its
-growth rate.
+A `brmsprior` object, or `NULL` where the model has no `pgrowth`
+parameter.

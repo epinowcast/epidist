@@ -31,5 +31,6 @@ Other prior:
 [`epidist_family_prior.gengamma()`](https://epidist.epinowcast.org/dev/reference/epidist_family_prior.gengamma.md),
 [`epidist_family_prior.lognormal()`](https://epidist.epinowcast.org/dev/reference/epidist_family_prior.lognormal.md),
 [`epidist_model_prior.default()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.default.md),
+[`epidist_model_prior.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_marginal_model.md),
 [`epidist_model_prior.epidist_meta_model()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_meta_model.md),
 [`epidist_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_prior.md)

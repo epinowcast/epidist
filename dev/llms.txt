@@ -559,6 +559,9 @@ Specific methods for the marginal model
   Define the model-specific component of an `epidist` custom formula for
   the marginal model
 
+- [`epidist_model_prior(`*`<epidist_marginal_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_marginal_model.md)
+  : Model specific prior distributions for the marginal model
+
 - [`epidist_newdata(`*`<epidist_marginal_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_newdata.epidist_marginal_model.md)
   :
 
@@ -881,6 +884,8 @@ Functions for specifying prior distributions
   : Model specific prior distributions
 - [`epidist_model_prior(`*`<default>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.default.md)
   : Default model specific prior distributions
+- [`epidist_model_prior(`*`<epidist_marginal_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_marginal_model.md)
+  : Model specific prior distributions for the marginal model
 - [`epidist_model_prior(`*`<epidist_meta_model>`*`)`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_meta_model.md)
   : Model specific prior distributions for the meta model
 - [`epidist_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_prior.md)

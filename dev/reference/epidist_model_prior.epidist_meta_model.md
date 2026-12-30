@@ -67,9 +67,8 @@ of a small review where the data already sit and understate how much the
 studies disagree. The prior is added where `mu` is on the log scale,
 which is the lognormal family, whose `mu` is the log of the median under
 an identity link, and any family with a log link. Nothing is added for
-other links, and a model with individual level rows only adds no prior,
-so the family or `brms` default applies as it does for the marginal
-model.
+other links or for a model with individual level rows only, so the
+family or `brms` default applies as it does for the marginal model.
 
 The between study spread of any group level term, such as `(1 | study)`,
 gets a half normal prior with a standard deviation of 0.25 on the scale
@@ -78,15 +77,15 @@ from almost nothing under the wide `brms` default. It is dropped where
 the formula has no group level term. The prior on the intercept of the
 other distributional parameters is left to the family or to `brms`.
 
-Where a summary row estimates its growth rate as the `pgrowth`
-distributional parameter, see
+Where the model estimates a growth rate as the `pgrowth` distributional
+parameter, see
 [`as_epidist_meta_model()`](https://epidist.epinowcast.org/dev/reference/as_epidist_meta_model.md),
 the coefficients and intercept of `pgrowth` get a `normal(0, 0.25)`
 prior, which is weakly informative for a delay measured in days, because
-the `brms` default is flat and the summaries carry little information
-about the rate. A study that reported its rate with a `growth_rate_sd`
-gets a normal prior with that centre and spread on its own coefficient,
-which exists under the default `pgrowth ~ 0 + study` formula, or on the
+the `brms` default is flat and the data carry little information about
+the rate. A study that reported its rate with a `growth_rate_sd` gets a
+normal prior with that centre and spread on its own coefficient, which
+exists under the default `pgrowth ~ 0 + study` formula, or on the
 intercept of `pgrowth` where it is the only study. Under another
 `pgrowth` formula the reported rates have no coefficient to act on and
 are dropped with a warning, so set their priors yourself.
@@ -100,6 +99,7 @@ Other prior:
 [`epidist_family_prior.lognormal()`](https://epidist.epinowcast.org/dev/reference/epidist_family_prior.lognormal.md),
 [`epidist_model_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.md),
 [`epidist_model_prior.default()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.default.md),
+[`epidist_model_prior.epidist_marginal_model()`](https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_marginal_model.md),
 [`epidist_prior()`](https://epidist.epinowcast.org/dev/reference/epidist_prior.md)
 
 Other meta_model:

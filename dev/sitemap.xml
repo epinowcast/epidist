@@ -171,6 +171,7 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-gengamma_mean.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-gengamma_stacy.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-get_brms_fn.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/dot-growth_prior.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-has_non_uniform_window_prior.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-inf_is_obs_time_only.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-infinite_data_warning.html</loc></url>
@@ -406,6 +407,7 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_meta_leave_one_out.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_model_prior.default.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_latent_model.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_marginal_model.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_model_prior.epidist_meta_model.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_model_prior.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_newdata.default.html</loc></url>
