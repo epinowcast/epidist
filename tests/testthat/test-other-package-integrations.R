@@ -36,22 +36,20 @@ test_that("Integration with marginaleffects works as expected", {
   skip_on_cran()
   skip_if_no_fits()
 
-  # Test that avg_comparisons works for stratified models
-  expect_error(
-    marginaleffects::avg_comparisons(
-      fit_sex,
-      variables = list(sex = c(0, 1))
-    ),
-    NA
-  )
-
-  expect_error(
-    marginaleffects::avg_comparisons(
-      fit_marginal_sex,
-      variables = list(sex = c(0, 1))
-    ),
-    NA
-  )
+  # The delay is shorter for sex 1 in the simulated data, see setup.R. Every
+  # row costs a prediction per draw, so the comparison averages over a few.
+  for (fit in list(fit_sex, fit_marginal_sex)) {
+    comparison <- marginaleffects::avg_comparisons(
+      fit,
+      variables = list(sex = c(0, 1)), newdata = fit$data[1:5, ]
+    )
+    expect_s3_class(comparison, "data.frame")
+    expect_identical(nrow(comparison), 1L)
+    expect_identical(comparison$term, "sex")
+    expect_lt(comparison$estimate, 0)
+    expect_lt(comparison$conf.low, comparison$estimate)
+    expect_gt(comparison$conf.high, comparison$estimate)
+  }
 })
 
 test_that("Integration with loo works as expected", {
