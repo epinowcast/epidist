@@ -1,7 +1,11 @@
 # Rows a model type leaves out of its pointwise summaries
 
-This function is used by the `log_lik()`, `posterior_predict()` and
-`pp_check()` methods for fits from
+This function is used by the `log_lik()`, `posterior_predict()`,
+`posterior_epred()`,
+[`fitted()`](https://rdrr.io/r/stats/fitted.values.html),
+`predictive_error()`,
+[`residuals()`](https://rdrr.io/r/stats/residuals.html) and `pp_check()`
+methods for fits from
 [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
 to drop rows of the data that are not observations. The default method
 leaves out none.
@@ -55,8 +59,10 @@ Other fit:
 [`epidist_fit_args()`](https://epidist.epinowcast.org/dev/reference/epidist_fit_args.md),
 [`epidist_fit_args.default()`](https://epidist.epinowcast.org/dev/reference/epidist_fit_args.default.md),
 [`log_lik.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/log_lik.epidist_fit.md),
+[`posterior_epred.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/posterior_epred.epidist_fit.md),
 [`posterior_predict.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/posterior_predict.epidist_fit.md),
 [`pp_check.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/pp_check.epidist_fit.md),
+[`predictive_error.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/predictive_error.epidist_fit.md),
 [`update.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/update.epidist_fit.md)
 
 ## Examples

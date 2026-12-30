@@ -60,6 +60,10 @@
 <div class="section level3">
 <h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
 <ul><li>
+<code><a href="../reference/epidist_brmsfamily.html">epidist_brmsfamily()</a></code> converts a family name, function or <code>stats</code> family to a <code>brms</code> family, for packages that attach their own elements to a family (<a href="https://github.com/epinowcast/epidist/issues/854" class="external-link">#854</a>).</li>
+<li>
+<code><a href="../reference/epidist_family_dpars.html">epidist_family_dpars()</a></code> gives the <code>brms</code> parameters of a lognormal, gamma, Weibull or exponential delay from its mean and standard deviation (<a href="https://github.com/epinowcast/epidist/issues/851" class="external-link">#851</a>).</li>
+<li>
 <code><a href="../reference/epidist_family.html">epidist_family()</a></code> takes <code>data = NULL</code> to resolve a family’s distributional parameters, links and Stan parameterisation without a model, for packages that build their own models on the <code>epidist</code> families.</li>
 <li>
 <code><a href="../reference/add_summaries.html">add_summaries()</a></code> summarises the exponential family analytically rather than by simulation.</li>
@@ -82,7 +86,11 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>The growth rate <code>pgrowth</code> has a <code>normal(0, 0.25)</code> prior by default in every model fitted with <code>primary = "expgrowth"</code>. Before, it was flat unless the model had summary rows, and a fit could take very long (<a href="https://github.com/epinowcast/epidist/issues/874" class="external-link">#874</a>).</li>
+<ul><li>
+<code><a href="https://mc-stan.org/rstantools/reference/posterior_epred.html" class="external-link">posterior_epred()</a></code>, <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code>, <code><a href="https://mc-stan.org/rstantools/reference/predictive_error.html" class="external-link">predictive_error()</a></code> and <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> leave out the rows named by <code><a href="../reference/epidist_excluded_rows.html">epidist_excluded_rows()</a></code>, as <code><a href="https://mc-stan.org/rstantools/reference/posterior_predict.html" class="external-link">posterior_predict()</a></code> does. Before, the first two kept them and <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> stopped with an error (<a href="https://github.com/epinowcast/epidist/issues/868" class="external-link">#868</a>).</li>
+<li>
+<code><a href="../reference/epidist_stancode.html">epidist_stancode()</a></code> works without a <code>formula</code>, which it takes as <code>mu ~ 1</code>. Before, the latent model gave an error (<a href="https://github.com/epinowcast/epidist/issues/853" class="external-link">#853</a>).</li>
+<li>The growth rate <code>pgrowth</code> has a <code>normal(0, 0.25)</code> prior by default in every model fitted with <code>primary = "expgrowth"</code>. Before, it was flat unless the model had summary rows, and a fit could take very long (<a href="https://github.com/epinowcast/epidist/issues/874" class="external-link">#874</a>).</li>
 <li>
 <code><a href="../reference/plot_delays.html">plot_delays()</a></code> stops for a fit of a model from another package, whose response may not be a delay. Before, it could plot that response as a delay (<a href="https://github.com/epinowcast/epidist/issues/867" class="external-link">#867</a>).</li>
 <li>

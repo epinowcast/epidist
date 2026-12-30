@@ -100,8 +100,10 @@ Other fit:
 [`epidist_fit_args()`](https://epidist.epinowcast.org/dev/reference/epidist_fit_args.md),
 [`epidist_fit_args.default()`](https://epidist.epinowcast.org/dev/reference/epidist_fit_args.default.md),
 [`log_lik.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/log_lik.epidist_fit.md),
+[`posterior_epred.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/posterior_epred.epidist_fit.md),
 [`posterior_predict.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/posterior_predict.epidist_fit.md),
 [`pp_check.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/pp_check.epidist_fit.md),
+[`predictive_error.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/predictive_error.epidist_fit.md),
 [`update.epidist_fit()`](https://epidist.epinowcast.org/dev/reference/update.epidist_fit.md)
 
 ## Examples
@@ -149,8 +151,8 @@ summary(fit)
 #> 
 #> Regression Coefficients:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept           1.62      0.01     1.60     1.63 1.00     1696     1390
-#> sigma_Intercept    -0.53      0.01    -0.54    -0.51 1.00     1666     1268
+#> Intercept           1.62      0.01     1.60     1.63 1.00     1489     1208
+#> sigma_Intercept    -0.53      0.01    -0.54    -0.51 1.00     1212     1066
 #> 
 #> Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential

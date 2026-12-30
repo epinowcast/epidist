@@ -4,6 +4,14 @@
 
 ### New features
 
+- [`epidist_brmsfamily()`](https://epidist.epinowcast.org/dev/reference/epidist_brmsfamily.md)
+  converts a family name, function or `stats` family to a `brms` family,
+  for packages that attach their own elements to a family
+  ([\#854](https://github.com/epinowcast/epidist/issues/854)).
+- [`epidist_family_dpars()`](https://epidist.epinowcast.org/dev/reference/epidist_family_dpars.md)
+  gives the `brms` parameters of a lognormal, gamma, Weibull or
+  exponential delay from its mean and standard deviation
+  ([\#851](https://github.com/epinowcast/epidist/issues/851)).
 - [`epidist_family()`](https://epidist.epinowcast.org/dev/reference/epidist_family.md)
   takes `data = NULL` to resolve a family’s distributional parameters,
   links and Stan parameterisation without a model, for packages that
@@ -74,6 +82,21 @@
 
 ### Bug fixes
 
+- [`posterior_epred()`](https://mc-stan.org/rstantools/reference/posterior_epred.html),
+  [`fitted()`](https://rdrr.io/r/stats/fitted.values.html),
+  [`predictive_error()`](https://mc-stan.org/rstantools/reference/predictive_error.html)
+  and [`residuals()`](https://rdrr.io/r/stats/residuals.html) leave out
+  the rows named by
+  [`epidist_excluded_rows()`](https://epidist.epinowcast.org/dev/reference/epidist_excluded_rows.md),
+  as
+  [`posterior_predict()`](https://mc-stan.org/rstantools/reference/posterior_predict.html)
+  does. Before, the first two kept them and
+  [`residuals()`](https://rdrr.io/r/stats/residuals.html) stopped with
+  an error ([\#868](https://github.com/epinowcast/epidist/issues/868)).
+- [`epidist_stancode()`](https://epidist.epinowcast.org/dev/reference/epidist_stancode.md)
+  works without a `formula`, which it takes as `mu ~ 1`. Before, the
+  latent model gave an error
+  ([\#853](https://github.com/epinowcast/epidist/issues/853)).
 - The growth rate `pgrowth` has a `normal(0, 0.25)` prior by default in
   every model fitted with `primary = "expgrowth"`. Before, it was flat
   unless the model had summary rows, and a fit could take very long

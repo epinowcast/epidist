@@ -12,7 +12,7 @@ whose density `brms` calls by name.
 epidist_stancode(
   data,
   family = epidist_family(data),
-  formula = epidist_formula(data),
+  formula = epidist_formula(data, family, mu ~ 1),
   ...
 )
 ```

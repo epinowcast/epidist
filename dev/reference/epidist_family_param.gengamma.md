@@ -36,6 +36,7 @@ The family with `param` and `pcd_param` elements.
 ## See also
 
 Other family:
+[`epidist_brmsfamily()`](https://epidist.epinowcast.org/dev/reference/epidist_brmsfamily.md),
 [`epidist_family()`](https://epidist.epinowcast.org/dev/reference/epidist_family.md),
 [`epidist_family_model()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.md),
 [`epidist_family_model.default()`](https://epidist.epinowcast.org/dev/reference/epidist_family_model.default.md),

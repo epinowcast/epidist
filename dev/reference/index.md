@@ -433,6 +433,13 @@ Functions for fitting delay distribution models using `brms`
   Pointwise log-likelihood of a fit from
   [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
 
+- [`posterior_epred(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/posterior_epred.epidist_fit.md)
+  [`fitted(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/posterior_epred.epidist_fit.md)
+  :
+
+  Expected values of a fit from
+  [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+
 - [`posterior_predict(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/posterior_predict.epidist_fit.md)
   :
 
@@ -443,6 +450,13 @@ Functions for fitting delay distribution models using `brms`
   :
 
   Posterior predictive checks of a fit from
+  [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
+
+- [`predictive_error(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/predictive_error.epidist_fit.md)
+  [`residuals(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/predictive_error.epidist_fit.md)
+  :
+
+  Errors of the predictions of a fit from
   [`epidist()`](https://epidist.epinowcast.org/dev/reference/epidist.md)
 
 - [`update(`*`<epidist_fit>`*`)`](https://epidist.epinowcast.org/dev/reference/update.epidist_fit.md)
@@ -523,6 +537,10 @@ Functions for postprocessing model output
 - [`epidist_family_dist()`](https://epidist.epinowcast.org/dev/reference/epidist_family_dist.md)
   : The R distribution functions of a delay family
 
+- [`epidist_family_dpars()`](https://epidist.epinowcast.org/dev/reference/epidist_family_dpars.md)
+  : The parameters of a delay family from its mean and standard
+  deviation
+
 - [`epidist_strata()`](https://epidist.epinowcast.org/dev/reference/epidist_strata.md)
   : Unique combinations of the predictors in a model
 
@@ -569,6 +587,11 @@ Functions for plotting data and posterior draws
 ### Family
 
 Functions related to specifying custom `brms` families
+
+- [`epidist_brmsfamily()`](https://epidist.epinowcast.org/dev/reference/epidist_brmsfamily.md)
+  :
+
+  Convert a family to a `brms` family
 
 - [`epidist_family()`](https://epidist.epinowcast.org/dev/reference/epidist_family.md)
   :

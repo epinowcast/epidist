@@ -363,9 +363,11 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-validate_formula.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-version_stanvar.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-warn_unmatched_prior.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/dot-weibull_shape_from_cv.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/dot-zero_padded_quantile.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist-package.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/epidist_brmsfamily.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_data.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_delay_draws.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_delay_family.html</loc></url>
@@ -378,6 +380,7 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_excluded_rows.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family_dist.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family_dpars.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family_model.default.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family_model.epidist_latent_model.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/epidist_family_model.epidist_marginal_model.html</loc></url>
@@ -457,8 +460,10 @@
 <url><loc>https://epidist.epinowcast.org/dev/reference/plot_delays.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/plot_delays.list.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/plot_events.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/posterior_epred.epidist_fit.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/posterior_predict.epidist_fit.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/pp_check.epidist_fit.html</loc></url>
+<url><loc>https://epidist.epinowcast.org/dev/reference/predictive_error.epidist_fit.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/print.epidist_multivariate.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/reexports.html</loc></url>
 <url><loc>https://epidist.epinowcast.org/dev/reference/sierra_leone_ebola_data.html</loc></url>

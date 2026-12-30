@@ -289,6 +289,22 @@ the reported summary itself rather than a delay, so restrict
 [`pp_check()`](https://mc-stan.org/bayesplot/reference/pp_check.html) to
 the individual level rows of a mixed fit.
 
+### Can I compare fits of the marginal model with `loo()`?
+
+Only when both fits group the data in the same way. The marginal and
+naive models put identical delays in one row with their number, and
+which delays are identical depends on the formula.
+[`brms::log_lik()`](https://mc-stan.org/rstantools/reference/log_lik.html)
+and [`loo::loo()`](https://mc-stan.org/loo/reference/loo.html) have one
+value for each row, so a fit with `mu ~ 1` can have fewer values than a
+fit to the same people with `mu ~ sex`.
+[`loo::loo_compare()`](https://mc-stan.org/loo/reference/loo_compare.html)
+then stops with an error. Fits with the same covariates have the same
+rows, for example two fits that differ only in their delay family. Each
+value then leaves out a whole row of people, so the estimates and
+standard errors are about rows and not people. The latent model has one
+row for each person.
+
 ### I’d like to run a simulation study
 
 We recommend use of the [`purrr`](https://purrr.tidyverse.org/) package
