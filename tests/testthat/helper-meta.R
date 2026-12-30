@@ -250,6 +250,10 @@ meta_check_code <- function() {
   ))
 }
 
+meta_check_model <- once(function() {
+  return(rstan::stan_model(model_code = meta_check_code()))
+})
+
 # Evaluate one check for a family. `params` has one row per parameter set and
 # `...` gives the data of the check's own section.
 meta_check_draws <- function(family, params, n_quad, ...) {
@@ -262,7 +266,7 @@ meta_check_draws <- function(family, params, n_quad, ...) {
     cutoff = none, growth = none, n_node = none, K = 0, probs = none
   )
   fit <- rstan::sampling(
-    rstan::stan_model(model_code = meta_check_code()),
+    meta_check_model(),
     data = utils::modifyList(stan_data, list(...)),
     algorithm = "Fixed_param", chains = 1, iter = 1, warmup = 0, refresh = 0
   )
