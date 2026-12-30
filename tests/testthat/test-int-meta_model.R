@@ -339,43 +339,13 @@ test_that("the Stan grid and truncated moments match independent references", { 
       }
     )
   )
-  estimates <- suppressMessages(as_epidist_estimates_data(data.frame(
-    study = "A", type = c("mean", "sd"), value = c(7, 3), n = 100,
-    trunc_adjusted = TRUE, cens_adjusted = 1, stringsAsFactors = FALSE
-  )))
-  meta <- suppressMessages(as_epidist_meta_model(estimates = estimates))
   for (family_name in names(families)) {
     family_spec <- families[[family_name]]
-    family <- epidist_family(meta, family = family_name)
-    formula <- epidist_formula(meta, family, formula = bf(mu ~ 1))
-    stanvars <- epidist_stancode(meta, family = family, formula = formula)
-    fn <- function(x) paste0("meta_", family_name, "_", x)
-    mod <- rstan::stan_model(model_code = paste0(
-      "functions {\n", stanvars[[3]]$scode, "\n", stanvars[[2]]$scode,
-      "\n}\n",
-      "data {\n  int S;\n  array[S, 2] real params;\n  int n_quad;\n}\n",
-      "generated quantities {\n  array[0] real primary_params;\n",
-      "  array[S] vector[", cutoff, "] pmf0;\n",
-      "  array[S] vector[", cutoff - 2, "] pmf2;\n",
-      "  array[S] vector[4] moments;\n",
-      "  for (s in 1:S) {\n",
-      "    pmf0[s] = ", fn("grid_pmf"), "(params[s], 0, ", cutoff,
-      ", 1, 1, 1, primary_params, 0, 0);\n",
-      "    pmf2[s] = ", fn("grid_pmf"), "(params[s], 2, ", cutoff,
-      ", 1, 1, 1, primary_params, 0, 0);\n",
-      "    moments[s] = ", fn("implied_moments"), "(params[s], 0, ", cutoff,
-      ", 1, 1, 0, 1, 1, primary_params, 0, 0, n_quad);\n",
-      "  }\n}\n"
-    ))
-    fit <- rstan::sampling(
-      mod,
-      data = list(
-        S = length(family_spec$sets),
-        params = do.call(rbind, family_spec$sets), n_quad = n_quad
-      ),
-      algorithm = "Fixed_param", chains = 1, iter = 1, warmup = 0, refresh = 0
+    draws <- meta_check_draws(
+      family_name,
+      params = do.call(rbind, family_spec$sets), n_quad = n_quad,
+      S = length(family_spec$sets), ref_cutoff = cutoff
     )
-    draws <- posterior::as_draws_matrix(fit)
     for (s in seq_along(family_spec$sets)) {
       set <- family_spec$sets[[s]]
       args <- stats::setNames(as.list(set), family_spec$names)
@@ -399,7 +369,7 @@ test_that("the Stan grid and truncated moments match independent references", { 
       ))
       expect_lt(max(abs(pmf0 - reference0)), 1e-12)
       expect_lt(max(abs(pmf2 - reference2)), 1e-12)
-      moments <- as.numeric(draws[1, paste0("moments[", s, ",", 1:4, "]")])
+      moments <- as.numeric(draws[1, paste0("ref_moments[", s, ",", 1:4, "]")])
       total <- do.call(
         .pdist(family_spec$dist), c(list(q = cutoff), args)
       )
@@ -441,39 +411,11 @@ test_that("the Stan naive grid stays finite on a grid that runs into the tail", 
   cutoff <- c(30, 60, 100, 200)
   accrual <- c(0L, 0L, 0L, 1L)
   n_case <- length(cutoff)
-  estimates <- suppressMessages(as_epidist_estimates_data(data.frame(
-    study = "A", type = c("mean", "sd"), value = c(20, 12), n = 100,
-    trunc_adjusted = TRUE, cens_adjusted = 0, max_delay = 400,
-    stringsAsFactors = FALSE
-  )))
-  meta <- suppressMessages(as_epidist_meta_model(estimates = estimates))
-  stanvars <- epidist_stancode(meta)
-  mod <- rstan::stan_model(model_code = paste0(
-    "functions {\n", stanvars[[3]]$scode, "\n", stanvars[[2]]$scode, "\n}\n",
-    "data {\n  int<lower=1> N;\n  array[N] real cutoff;\n",
-    "  array[N] int accrual;\n  real mu;\n  real sigma;\n}\n",
-    "generated quantities {\n  array[0] real primary_params;\n",
-    "  array[N] vector[4] moments;\n",
-    "  array[N] real mass_min;\n  array[N] real mass_total;\n",
-    "  for (n in 1:N) {\n",
-    "    vector[to_int(floor(cutoff[n]))] mass = meta_lognormal_grid_pmf(\n",
-    "      {mu, sigma}, 0, cutoff[n], 1, 1, 1, primary_params, accrual[n], 0\n",
-    "    );\n",
-    "    mass_min[n] = min(mass);\n    mass_total[n] = sum(mass);\n",
-    "    moments[n] = meta_lognormal_implied_moments(\n",
-    "      {mu, sigma}, 0, cutoff[n], 1, 1, 0, 0, 1, primary_params,\n",
-    "      accrual[n], 0, ", .meta_n_quad(), "\n",
-    "    );\n  }\n}\n"
-  ))
-  fit <- rstan::sampling(
-    mod,
-    data = list(
-      N = n_case, cutoff = cutoff, accrual = accrual, mu = meanlog,
-      sigma = sdlog
-    ),
-    algorithm = "Fixed_param", chains = 1, iter = 1, warmup = 0, refresh = 0
+  draws <- meta_check_draws(
+    "lognormal",
+    params = cbind(meanlog, sdlog), n_quad = .meta_n_quad(),
+    T = n_case, tail_cutoff = cutoff, tail_accrual = accrual
   )
-  draws <- posterior::as_draws_matrix(fit)
   stan_moments <- vapply(
     seq_len(n_case),
     function(n) {
@@ -535,11 +477,6 @@ test_that("the R and Stan implied quantiles agree for every family and design", 
     gamma = list(dist = "pgamma", args = list(shape = 3, rate = 0.5)),
     weibull = list(dist = "pweibull", args = list(shape = 2, scale = 7))
   )
-  estimates <- suppressMessages(as_epidist_estimates_data(data.frame(
-    study = "A", type = c("mean", "sd"), value = c(7, 3), n = 100,
-    trunc_adjusted = TRUE, cens_adjusted = 1, stringsAsFactors = FALSE
-  )))
-  meta <- suppressMessages(as_epidist_meta_model(estimates = estimates))
   design_slots <- function(i) {
     return(list(
       lower = designs$lower[i], cutoff = designs$cutoff[i], pwindow = 1,
@@ -551,34 +488,6 @@ test_that("the R and Stan implied quantiles agree for every family and design", 
   for (family_name in names(families)) {
     dist <- families[[family_name]]$dist
     args <- families[[family_name]]$args
-    family <- epidist_family(meta, family = family_name)
-    formula <- epidist_formula(meta, family, formula = bf(mu ~ 1))
-    stanvars <- epidist_stancode(meta, family = family, formula = formula)
-    fn <- function(x) paste0("meta_", family_name, "_", x)
-    mod <- rstan::stan_model(model_code = paste0(
-      "functions {\n", stanvars[[3]]$scode, "\n", stanvars[[2]]$scode,
-      "\n}\n",
-      "data {\n  int N;\n  array[N] int cens;\n  array[N] int trunc_adj;\n",
-      "  array[N] int design;\n  array[N] real delay_min;\n",
-      "  array[N] real cutoff;\n  array[N] real growth;\n",
-      "  array[N] int n_node;\n  int K;\n  vector[K] probs;\n",
-      "  array[2] real params;\n  int n_quad;\n}\n",
-      "generated quantities {\n  array[N] vector[K] q;\n",
-      "  for (n in 1:N) {\n",
-      "    int prim_id = growth[n] == 0 ? 1 : 2;\n",
-      "    array[growth[n] == 0 ? 0 : 1] real prim_params;\n",
-      "    int accrual = (trunc_adj[n] != 1 && design[n] == 1) ? 1 : 0;\n",
-      "    vector[2 + n_node[n]] nodes;\n",
-      "    if (growth[n] != 0) prim_params[1] = growth[n];\n",
-      "    nodes = ", fn("implied_nodes"), "(params, delay_min[n], ",
-      "cutoff[n], 1, 1, trunc_adj[n], cens[n], prim_id, prim_params, ",
-      "accrual, growth[n], n_quad);\n",
-      "    for (k in 1:K) {\n",
-      "      q[n, k] = ", fn("node_quantile"), "(nodes, probs[k], params, ",
-      "delay_min[n], cutoff[n], 1, 1, trunc_adj[n], cens[n], prim_id, ",
-      "prim_params, accrual, growth[n]);\n",
-      "    }\n  }\n}\n"
-    ))
     n_node <- vapply(
       seq_len(nrow(designs)),
       function(i) {
@@ -586,18 +495,15 @@ test_that("the R and Stan implied quantiles agree for every family and design", 
       },
       numeric(1)
     )
-    fit <- rstan::sampling(
-      mod,
-      data = list(
-        N = nrow(designs), cens = designs$cens,
-        trunc_adj = designs$trunc_adj, design = designs$design,
-        delay_min = designs$lower, cutoff = designs$cutoff,
-        growth = designs$growth, n_node = n_node, K = length(probs),
-        probs = probs, params = unname(unlist(args)), n_quad = .meta_n_quad()
-      ),
-      algorithm = "Fixed_param", chains = 1, iter = 1, warmup = 0, refresh = 0
+    draws <- meta_check_draws(
+      family_name,
+      params = matrix(unlist(args), nrow = 1), n_quad = .meta_n_quad(),
+      N = nrow(designs), cens = designs$cens,
+      trunc_adj = designs$trunc_adj, design = designs$design,
+      delay_min = designs$lower, cutoff = designs$cutoff,
+      growth = designs$growth, n_node = n_node, K = length(probs),
+      probs = probs
     )
-    draws <- posterior::as_draws_matrix(fit)
     for (i in seq_len(nrow(designs))) {
       slots <- design_slots(i)
       nodes <- .meta_implied_nodes(dist, args, slots)
@@ -946,14 +852,9 @@ test_that("epidist.epidist_meta_model with an expgrowth primary event recovers t
     simulate_secondary(meanlog = meanlog, sdlog = sdlog) |>
     simulate_dates(outbreak_start_date = as.Date("2024-01-01"))
   linelist <- suppressMessages(as_epidist_linelist_data(obs))
-  growth_prior <- brms::prior(
-    normal(0.5, 0.1),
-    class = "Intercept", dpar = "pgrowth"
-  )
   fit_meta_growth <- suppressMessages(epidist(
     data = as_epidist_meta_model(linelist, primary = "expgrowth"),
     formula = bf(mu ~ 1, pgrowth ~ 1),
-    prior = growth_prior,
     seed = 1,
     chains = 2,
     cores = 2,
@@ -964,7 +865,6 @@ test_that("epidist.epidist_meta_model with an expgrowth primary event recovers t
   fit_marginal_growth <- suppressMessages(epidist(
     data = as_epidist_marginal_model(linelist, primary = "expgrowth"),
     formula = bf(mu ~ 1, pgrowth ~ 1),
-    prior = growth_prior,
     seed = 1,
     chains = 2,
     cores = 2,
