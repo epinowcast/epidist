@@ -34,7 +34,9 @@ This is passed as the \code{L} parameter to
 \item{primary}{The distribution of the primary event within its censoring
 window. \code{"uniform"}, the default, assumes it is equally likely at any
 point. \code{"expgrowth"} tilts it, with the growth rate estimated as the
-\code{pgrowth} distributional parameter.}
+\code{pgrowth} distributional parameter. Its default prior is
+\code{normal(0, 0.25)} per day. Give your own where the rate is known from case
+counts.}
 
 \item{...}{Not used in this method.}
 }
@@ -63,6 +65,7 @@ Other marginal_model:
 \code{\link[=as_epidist_marginal_model.epidist_linelist_data]{as_epidist_marginal_model.epidist_linelist_data()}},
 \code{\link[=epidist_family_model.epidist_marginal_model]{epidist_family_model.epidist_marginal_model()}},
 \code{\link[=epidist_formula_model.epidist_marginal_model]{epidist_formula_model.epidist_marginal_model()}},
+\code{\link[=epidist_model_prior.epidist_marginal_model]{epidist_model_prior.epidist_marginal_model()}},
 \code{\link[=epidist_newdata.epidist_marginal_model]{epidist_newdata.epidist_marginal_model()}},
 \code{\link[=epidist_transform_data_model.epidist_marginal_model]{epidist_transform_data_model.epidist_marginal_model()}},
 \code{\link[=is_epidist_marginal_model]{is_epidist_marginal_model()}},

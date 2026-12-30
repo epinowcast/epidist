@@ -482,14 +482,48 @@ test_that("epidist_model_prior adds no growth prior where every rate is known", 
   formula <- epidist_formula(prep_meta_estimates, family, bf(mu ~ 1))
   prior <- epidist_model_prior(prep_meta_estimates, formula)
   expect_false(any(prior$dpar == "pgrowth"))
-  # Individual level rows with an exponential growth primary event are left
-  # to the family or brms default, as in the marginal model.
-  growing <- suppressMessages(
-    as_epidist_meta_model(sim_obs, primary = "expgrowth")
+})
+
+test_that("epidist_prior gives an estimated growth rate the same prior in every model", { # nolint: line_length_linter.
+  models <- list(
+    as_epidist_marginal_model(sim_obs_sex, primary = "expgrowth"),
+    as_epidist_latent_model(sim_obs_sex, primary = "expgrowth"),
+    suppressMessages(as_epidist_meta_model(sim_obs_sex, primary = "expgrowth"))
   )
-  family <- epidist_family(growing, lognormal())
-  formula <- epidist_formula(growing, family, bf(mu ~ 1, pgrowth ~ 1))
-  expect_null(epidist_model_prior(growing, formula))
+  for (model in models) {
+    family <- epidist_family(model, Gamma(link = "log"))
+    growth <- function(formula, prior = NULL) {
+      formula <- epidist_formula(model, family, formula)
+      full <- epidist_prior(model, family, formula, prior = prior)
+      full <- full[full$dpar == "pgrowth" & nzchar(full$prior), ]
+      return(stats::setNames(full$prior, full$class))
+    }
+    # The formula leaves pgrowth out, so epidist adds its intercept.
+    expect_identical(growth(bf(mu ~ 1)), c(Intercept = "normal(0, 0.25)"))
+    expect_mapequal(
+      growth(bf(mu ~ 1, pgrowth ~ 1 + sex)),
+      c(b = "normal(0, 0.25)", Intercept = "normal(0, 0.25)")
+    )
+    # A prior from the user replaces the default.
+    expect_identical(
+      growth(
+        bf(mu ~ 1, pgrowth ~ 1),
+        prior(normal(0.1, 0.02), class = "Intercept", dpar = "pgrowth")
+      ),
+      c(Intercept = "normal(0.1, 0.02)")
+    )
+    # A fixed growth rate has no parameter to put a prior on.
+    expect_length(growth(bf(mu ~ 1, pgrowth = 0.1)), 0)
+  }
+})
+
+test_that("epidist_model_prior adds no growth prior with a uniform primary event", { # nolint: line_length_linter.
+  family <- epidist_family(prep_marginal_obs, lognormal())
+  formula <- epidist_formula(prep_marginal_obs, family, bf(mu ~ 1))
+  expect_null(epidist_model_prior(prep_marginal_obs, formula))
+  family <- epidist_family(prep_obs, lognormal())
+  formula <- epidist_formula(prep_obs, family, bf(mu ~ 1))
+  expect_false("pgrowth" %in% epidist_model_prior(prep_obs, formula)$dpar)
 })
 
 test_that("epidist_prior puts the default intercept priors on the Intercept coefficient", { # nolint: line_length_linter.

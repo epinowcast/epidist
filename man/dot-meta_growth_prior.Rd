@@ -2,7 +2,7 @@
 % Please edit documentation in R/prior.R
 \name{.meta_growth_prior}
 \alias{.meta_growth_prior}
-\title{Prior distributions for the growth rate of summary rows}
+\title{Prior distributions for the growth rate of a meta model}
 \usage{
 .meta_growth_prior(data, formula, default = NULL, data2 = NULL)
 }
@@ -19,8 +19,8 @@ the model estimates \code{pgrowth}.}
 \item{data2}{The \code{data2} to compute \code{default} with, or \code{NULL}.}
 }
 \value{
-A \code{brmsprior} object, or \code{NULL} where no summary row estimates
-its growth rate.
+A \code{brmsprior} object, or \code{NULL} where the model has no \code{pgrowth}
+parameter.
 }
 \description{
 See \code{\link[=epidist_model_prior.epidist_meta_model]{epidist_model_prior.epidist_meta_model()}}.

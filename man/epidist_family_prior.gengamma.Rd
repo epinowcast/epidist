@@ -39,6 +39,7 @@ Other prior:
 \code{\link[=epidist_family_prior.lognormal]{epidist_family_prior.lognormal()}},
 \code{\link[=epidist_model_prior]{epidist_model_prior()}},
 \code{\link[=epidist_model_prior.default]{epidist_model_prior.default()}},
+\code{\link[=epidist_model_prior.epidist_marginal_model]{epidist_model_prior.epidist_marginal_model()}},
 \code{\link[=epidist_model_prior.epidist_meta_model]{epidist_model_prior.epidist_meta_model()}},
 \code{\link[=epidist_prior]{epidist_prior()}}
 }
