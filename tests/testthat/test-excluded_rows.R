@@ -47,3 +47,54 @@ test_that("pp_check plots only the rows a model type keeps", {
   expect_s3_class(p, "ggplot")
   expect_length(p$data$value[p$data$is_y], nrow(fit_marginal$data) - 2L)
 })
+
+test_that("posterior_epred and fitted leave out the excluded rows", {
+  skip_if_not(fits_available)
+  fit <- excluded_fit(fit_marginal)
+  n <- nrow(fit_marginal$data)
+  full <- brms::posterior_epred(fit_marginal, draw_ids = 1:10)
+  expect_identical(
+    brms::posterior_epred(fit, draw_ids = 1:10), full[, -(1:2)]
+  )
+  # The parameters of the excluded rows are kept.
+  expect_identical(
+    dim(brms::posterior_epred(fit, draw_ids = 1:10, dpar = "sigma")),
+    c(10L, n)
+  )
+  full <- fitted(fit_marginal, draw_ids = 1:10)
+  expect_identical(fitted(fit, draw_ids = 1:10), full[-(1:2), ])
+  expect_identical(
+    dim(fitted(fit, draw_ids = 1:10, summary = FALSE)), c(10L, n - 2L)
+  )
+  expect_identical(
+    nrow(fitted(fit, draw_ids = 1:10, dpar = "sigma")), n
+  )
+})
+
+test_that("predictive_error and residuals leave out the excluded rows", {
+  skip_if_not(fits_available)
+  fit <- excluded_fit(fit_marginal)
+  n <- nrow(fit_marginal$data)
+  full <- brms::predictive_error(
+    fit_marginal,
+    method = "posterior_epred", draw_ids = 1:10
+  )
+  expect_equal(
+    brms::predictive_error(fit, method = "posterior_epred", draw_ids = 1:10),
+    full[, -(1:2)],
+    ignore_attr = TRUE
+  )
+  full <- residuals(fit_marginal, method = "posterior_epred", draw_ids = 1:10)
+  expect_equal(
+    residuals(fit, method = "posterior_epred", draw_ids = 1:10),
+    full[-(1:2), ],
+    ignore_attr = TRUE
+  )
+  expect_identical(dim(residuals(fit, ndraws = 10)), c(n - 2L, 4L))
+  pearson <- residuals(fit, type = "pearson", summary = FALSE)
+  expect_identical(ncol(pearson), n - 2L)
+  expect_true(all(is.finite(pearson)))
+  # Each subset of the data keeps its own rows.
+  some <- fit_marginal$data[1:5, ]
+  expect_identical(dim(residuals(fit, newdata = some)), c(3L, 4L))
+})
