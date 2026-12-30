@@ -273,12 +273,13 @@ As a model is not explicitly placed on <code>sigma</code>, a constant model <cod
 <span>  backend <span class="op">=</span> <span class="st">"cmdstanr"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Running MCMC with 2 parallel chains...</span></span>
-<span><span class="co">#&gt; Chain 1 finished in 10.1 seconds.</span></span>
-<span><span class="co">#&gt; Chain 2 finished in 10.8 seconds.</span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt; Chain 1 finished in 4.6 seconds.</span></span>
+<span><span class="co">#&gt; Chain 2 finished in 4.5 seconds.</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Both chains finished successfully.</span></span>
-<span><span class="co">#&gt; Mean chain execution time: 10.4 seconds.</span></span>
-<span><span class="co">#&gt; Total execution time: 10.9 seconds.</span></span></code></pre></div>
+<span><span class="co">#&gt; Mean chain execution time: 4.5 seconds.</span></span>
+<span><span class="co">#&gt; Total execution time: 4.6 seconds.</span></span></code></pre></div>
 </details><p>The <code>fit</code> object is a <a href="https://paulbuerkner.com/brms/reference/brmsfit-class.html" class="external-link"><code>brmsfit</code></a> object, and has the associated range of methods.
 See <code>methods(class = "brmsfit")</code> for more details.
 For example, we may use <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> to view information about the fitted model, including posterior estimates for the regression coefficients:</p>
@@ -294,8 +295,8 @@ For example, we may use <code><a href="https://rdrr.io/r/base/summary.html" clas
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Regression Coefficients:</span></span>
 <span><span class="co">#&gt;                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; Intercept           1.65      0.01     1.64     1.67 1.00     2039      994</span></span>
-<span><span class="co">#&gt; sigma_Intercept    -0.56      0.01    -0.58    -0.54 1.00     1755     1216</span></span>
+<span><span class="co">#&gt; Intercept           1.65      0.01     1.64     1.67 1.00     1561      910</span></span>
+<span><span class="co">#&gt; sigma_Intercept    -0.56      0.01    -0.58    -0.54 1.00     1431     1136</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Draws were sampled using sample(hmc). For each parameter, Bulk_ESS</span></span>
 <span><span class="co">#&gt; and Tail_ESS are effective sample size measures, and Rhat is the potential</span></span>
@@ -320,12 +321,13 @@ For example, we may use <code><a href="https://rdrr.io/r/base/summary.html" clas
 <span>  backend <span class="op">=</span> <span class="st">"cmdstanr"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Running MCMC with 2 parallel chains...</span></span>
-<span><span class="co">#&gt; Chain 1 finished in 20.7 seconds.</span></span>
-<span><span class="co">#&gt; Chain 2 finished in 21.3 seconds.</span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt; Chain 2 finished in 8.4 seconds.</span></span>
+<span><span class="co">#&gt; Chain 1 finished in 9.3 seconds.</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Both chains finished successfully.</span></span>
-<span><span class="co">#&gt; Mean chain execution time: 21.0 seconds.</span></span>
-<span><span class="co">#&gt; Total execution time: 21.4 seconds.</span></span></code></pre></div>
+<span><span class="co">#&gt; Mean chain execution time: 8.8 seconds.</span></span>
+<span><span class="co">#&gt; Total execution time: 9.4 seconds.</span></span></code></pre></div>
 </details><p>A summary of the model shows that males tend to have longer delays (the posterior mean of <code>sexMale</code> is 0.04) and greater delay variation (the posterior mean of <code>sigma_sexMale</code> is 0.02).
 For the <code>sexMale</code> effect, the 95% credible interval is greater than zero, whereas for the <code>sigma_sexMale</code> effect the 95% credible interval includes zero.
 It is important to note that the estimates represent an average of the observed data, and individual delays between men and women vary significantly.</p>
@@ -333,7 +335,7 @@ It is important to note that the estimates represent an average of the observed 
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit_sex</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  Family: marginal_lognormal</span></span>
 <span><span class="co">#&gt;   Links: mu = identity; sigma = log</span></span>
-<span><span class="co">#&gt; Formula: delay_lwr | weights(n) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min) ~ sex</span></span>
+<span><span class="co">#&gt; Formula: delay_lwr | weights(n) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min) ~ 1 + sex</span></span>
 <span><span class="co">#&gt;          sigma ~ 1 + sex</span></span>
 <span><span class="co">#&gt;    Data: transformed_data (Number of observations: 584)</span></span>
 <span><span class="co">#&gt;   Draws: 2 chains, each with iter = 2000; warmup = 1000; thin = 1;</span></span>
@@ -341,10 +343,10 @@ It is important to note that the estimates represent an average of the observed 
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Regression Coefficients:</span></span>
 <span><span class="co">#&gt;                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; Intercept           1.63      0.01     1.61     1.65 1.00     1854     1306</span></span>
-<span><span class="co">#&gt; sigma_Intercept    -0.57      0.01    -0.60    -0.55 1.00     2412     1600</span></span>
-<span><span class="co">#&gt; sexMale             0.04      0.01     0.01     0.07 1.00     1932     1492</span></span>
-<span><span class="co">#&gt; sigma_sexMale       0.02      0.02    -0.02     0.06 1.00     2162     1381</span></span>
+<span><span class="co">#&gt; Intercept           1.63      0.01     1.61     1.65 1.00     2466     1479</span></span>
+<span><span class="co">#&gt; sigma_Intercept    -0.58      0.01    -0.60    -0.55 1.00     2305     1481</span></span>
+<span><span class="co">#&gt; sexMale             0.04      0.01     0.01     0.07 1.00     2370     1723</span></span>
+<span><span class="co">#&gt; sigma_sexMale       0.02      0.02    -0.02     0.06 1.00     2152     1510</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Draws were sampled using sample(hmc). For each parameter, Bulk_ESS</span></span>
 <span><span class="co">#&gt; and Tail_ESS are effective sample size measures, and Rhat is the potential</span></span>
@@ -375,19 +377,20 @@ These random effects are specified by including <code>(1 | district)</code> in t
 <span>  backend <span class="op">=</span> <span class="st">"cmdstanr"</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Running MCMC with 2 parallel chains...</span></span>
-<span><span class="co">#&gt; Chain 2 finished in 277.5 seconds.</span></span>
-<span><span class="co">#&gt; Chain 1 finished in 290.3 seconds.</span></span>
+<span><span class="co">#&gt;</span></span>
+<span><span class="co">#&gt; Chain 2 finished in 112.8 seconds.</span></span>
+<span><span class="co">#&gt; Chain 1 finished in 121.2 seconds.</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Both chains finished successfully.</span></span>
-<span><span class="co">#&gt; Mean chain execution time: 283.9 seconds.</span></span>
-<span><span class="co">#&gt; Total execution time: 290.4 seconds.</span></span></code></pre></div>
+<span><span class="co">#&gt; Mean chain execution time: 117.0 seconds.</span></span>
+<span><span class="co">#&gt; Total execution time: 121.3 seconds.</span></span></code></pre></div>
 </details><p><strong>As this is a longer running model (~ 2 minutes) we have reduced the number of iterations but for real world use cases this may not be sufficient.</strong></p>
 <p>For this model, along with looking at the <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>, we may also use the <code><a href="https://rdrr.io/pkg/nlme/man/random.effects.html" class="external-link">brms::ranef()</a></code> function to look at the estimates of the random effects:</p>
 <details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit_sex_district</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  Family: marginal_lognormal</span></span>
 <span><span class="co">#&gt;   Links: mu = identity; sigma = log</span></span>
-<span><span class="co">#&gt; Formula: delay_lwr | weights(n) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min) ~ sex + (1 | district)</span></span>
+<span><span class="co">#&gt; Formula: delay_lwr | weights(n) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min) ~ 1 + sex + (1 | district)</span></span>
 <span><span class="co">#&gt;          sigma ~ 1 + sex + (1 | district)</span></span>
 <span><span class="co">#&gt;    Data: transformed_data (Number of observations: 1296)</span></span>
 <span><span class="co">#&gt;   Draws: 2 chains, each with iter = 1000; warmup = 500; thin = 1;</span></span>
@@ -396,15 +399,15 @@ These random effects are specified by including <code>(1 | district)</code> in t
 <span><span class="co">#&gt; Multilevel Hyperparameters:</span></span>
 <span><span class="co">#&gt; ~district (Number of levels: 14)</span></span>
 <span><span class="co">#&gt;                     Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; sd(Intercept)           0.16      0.04     0.10     0.26 1.00      287      334</span></span>
-<span><span class="co">#&gt; sd(sigma_Intercept)     0.20      0.06     0.13     0.33 1.01      240      272</span></span>
+<span><span class="co">#&gt; sd(Intercept)           0.16      0.04     0.10     0.25 1.01      198      233</span></span>
+<span><span class="co">#&gt; sd(sigma_Intercept)     0.20      0.05     0.13     0.34 1.01      180      424</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Regression Coefficients:</span></span>
 <span><span class="co">#&gt;                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; Intercept           1.62      0.05     1.52     1.73 1.01      208      252</span></span>
-<span><span class="co">#&gt; sigma_Intercept    -0.67      0.06    -0.79    -0.57 1.00      276      422</span></span>
-<span><span class="co">#&gt; sexMale             0.04      0.01     0.02     0.07 1.00     1137      815</span></span>
-<span><span class="co">#&gt; sigma_sexMale       0.02      0.02    -0.02     0.06 1.00     1263      740</span></span>
+<span><span class="co">#&gt; Intercept           1.63      0.05     1.52     1.73 1.01      225      360</span></span>
+<span><span class="co">#&gt; sigma_Intercept    -0.67      0.06    -0.79    -0.56 1.00      235      396</span></span>
+<span><span class="co">#&gt; sexMale             0.04      0.01     0.01     0.07 1.00     1157      490</span></span>
+<span><span class="co">#&gt; sigma_sexMale       0.02      0.02    -0.01     0.06 1.00     1306      698</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Draws were sampled using sample(hmc). For each parameter, Bulk_ESS</span></span>
 <span><span class="co">#&gt; and Tail_ESS are effective sample size measures, and Rhat is the potential</span></span>
@@ -413,39 +416,39 @@ These random effects are specified by including <code>(1 | district)</code> in t
 <span><span class="co">#&gt; $district</span></span>
 <span><span class="co">#&gt; , , Intercept</span></span>
 <span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt;                   Estimate  Est.Error        Q2.5       Q97.5</span></span>
-<span><span class="co">#&gt; Bo             0.000435444 0.06088348 -0.12109725  0.12635936</span></span>
-<span><span class="co">#&gt; Bombali        0.262122333 0.04915757  0.16805341  0.36590605</span></span>
-<span><span class="co">#&gt; Bonthe        -0.013865147 0.12806424 -0.26301306  0.23648732</span></span>
-<span><span class="co">#&gt; Kailahun       0.002682374 0.05018158 -0.10031848  0.10947034</span></span>
-<span><span class="co">#&gt; Kambia        -0.054130240 0.06372515 -0.17344768  0.07256130</span></span>
-<span><span class="co">#&gt; Kenema        -0.245227482 0.05472105 -0.35593124 -0.13998063</span></span>
-<span><span class="co">#&gt; Koinadugu      0.187057348 0.07632733  0.04417153  0.34253770</span></span>
-<span><span class="co">#&gt; Kono          -0.074462344 0.05739603 -0.19233176  0.03456067</span></span>
-<span><span class="co">#&gt; Moyamba       -0.003316082 0.06370969 -0.12734753  0.12231912</span></span>
-<span><span class="co">#&gt; Port Loko      0.150994597 0.05053845  0.05218008  0.25942854</span></span>
-<span><span class="co">#&gt; Pujehun       -0.055873026 0.10047000 -0.27009790  0.13345330</span></span>
-<span><span class="co">#&gt; Tonkolili      0.086589128 0.05174677 -0.01528469  0.19444957</span></span>
-<span><span class="co">#&gt; Western Rural -0.016885602 0.05120606 -0.12052515  0.08448223</span></span>
-<span><span class="co">#&gt; Western Urban -0.147029751 0.05010690 -0.24866998 -0.04389046</span></span>
+<span><span class="co">#&gt;                    Estimate  Est.Error        Q2.5       Q97.5</span></span>
+<span><span class="co">#&gt; Bo            -0.0003672305 0.06184325 -0.11901623  0.12424863</span></span>
+<span><span class="co">#&gt; Bombali        0.2587953727 0.05194765  0.15281312  0.36423112</span></span>
+<span><span class="co">#&gt; Bonthe        -0.0186131505 0.12675674 -0.27923519  0.23149165</span></span>
+<span><span class="co">#&gt; Kailahun      -0.0004443498 0.05236431 -0.11007345  0.11019288</span></span>
+<span><span class="co">#&gt; Kambia        -0.0557922933 0.06704102 -0.18359130  0.07226908</span></span>
+<span><span class="co">#&gt; Kenema        -0.2481723677 0.05669695 -0.36174344 -0.13409895</span></span>
+<span><span class="co">#&gt; Koinadugu      0.1843853845 0.07655317  0.04439468  0.33726548</span></span>
+<span><span class="co">#&gt; Kono          -0.0767019215 0.06056156 -0.19280709  0.04785507</span></span>
+<span><span class="co">#&gt; Moyamba       -0.0075016000 0.06413346 -0.13476927  0.12614579</span></span>
+<span><span class="co">#&gt; Port Loko      0.1458962394 0.05210878  0.03914994  0.25419055</span></span>
+<span><span class="co">#&gt; Pujehun       -0.0574222580 0.09279959 -0.24693544  0.13118163</span></span>
+<span><span class="co">#&gt; Tonkolili      0.0838234024 0.05385798 -0.02482187  0.19466515</span></span>
+<span><span class="co">#&gt; Western Rural -0.0200310111 0.05315400 -0.12195883  0.09700464</span></span>
+<span><span class="co">#&gt; Western Urban -0.1490004622 0.05297131 -0.25945762 -0.04045037</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; , , sigma_Intercept</span></span>
 <span><span class="co">#&gt;</span></span>
-<span><span class="co">#&gt;                  Estimate  Est.Error        Q2.5       Q97.5</span></span>
-<span><span class="co">#&gt; Bo             0.19412086 0.06990837  0.06386706  0.33324983</span></span>
-<span><span class="co">#&gt; Bombali       -0.22214341 0.06022252 -0.33515052 -0.09472961</span></span>
-<span><span class="co">#&gt; Bonthe        -0.13405741 0.22985842 -0.64071694  0.26990765</span></span>
-<span><span class="co">#&gt; Kailahun      -0.33102714 0.06576007 -0.46486520 -0.20290811</span></span>
-<span><span class="co">#&gt; Kambia         0.06324221 0.08003570 -0.08845973  0.22560241</span></span>
-<span><span class="co">#&gt; Kenema         0.11758957 0.06771467 -0.01445888  0.25304239</span></span>
-<span><span class="co">#&gt; Koinadugu      0.07518738 0.09710327 -0.11411968  0.27680653</span></span>
-<span><span class="co">#&gt; Kono           0.03815476 0.07323576 -0.10218529  0.18312958</span></span>
-<span><span class="co">#&gt; Moyamba        0.10316130 0.07612212 -0.03859924  0.25632108</span></span>
-<span><span class="co">#&gt; Port Loko     -0.01927734 0.06139071 -0.14042812  0.10660412</span></span>
-<span><span class="co">#&gt; Pujehun       -0.08194636 0.13992196 -0.34211119  0.21606928</span></span>
-<span><span class="co">#&gt; Tonkolili     -0.14760382 0.06368617 -0.26851921 -0.02566868</span></span>
-<span><span class="co">#&gt; Western Rural  0.07667745 0.06055470 -0.03324185  0.19790787</span></span>
-<span><span class="co">#&gt; Western Urban  0.27500923 0.05989511  0.16312849  0.39995647</span></span></code></pre></div>
+<span><span class="co">#&gt;                  Estimate  Est.Error        Q2.5        Q97.5</span></span>
+<span><span class="co">#&gt; Bo             0.19526618 0.07808959  0.05288557  0.358379398</span></span>
+<span><span class="co">#&gt; Bombali       -0.22137964 0.06583391 -0.34659186 -0.101842970</span></span>
+<span><span class="co">#&gt; Bonthe        -0.14206946 0.19685161 -0.56886023  0.207649827</span></span>
+<span><span class="co">#&gt; Kailahun      -0.32927700 0.06892781 -0.46429071 -0.188940746</span></span>
+<span><span class="co">#&gt; Kambia         0.06450039 0.08485481 -0.09734668  0.237380129</span></span>
+<span><span class="co">#&gt; Kenema         0.11645572 0.07153226 -0.01279005  0.259414121</span></span>
+<span><span class="co">#&gt; Koinadugu      0.07725918 0.09787931 -0.12506091  0.258710102</span></span>
+<span><span class="co">#&gt; Kono           0.03407991 0.07741763 -0.11868069  0.181884043</span></span>
+<span><span class="co">#&gt; Moyamba        0.10044683 0.08031997 -0.05084683  0.266214673</span></span>
+<span><span class="co">#&gt; Port Loko     -0.01950238 0.06661304 -0.14260228  0.114068935</span></span>
+<span><span class="co">#&gt; Pujehun       -0.08755631 0.14192465 -0.37207008  0.195149731</span></span>
+<span><span class="co">#&gt; Tonkolili     -0.14828167 0.06972246 -0.27722676 -0.008644044</span></span>
+<span><span class="co">#&gt; Western Rural  0.07600609 0.06827517 -0.04960074  0.212430482</span></span>
+<span><span class="co">#&gt; Western Urban  0.27311826 0.06571099  0.15361755  0.403646157</span></span></code></pre></div>
 </details>
 </div>
 </div>

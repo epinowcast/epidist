@@ -173,12 +173,12 @@ We recommend use of the <a href="https://mc-stan.org/posterior/" class="external
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">draws</span><span class="op">)</span></span></code></pre></div>
 </details><pre><code><span><span class="co">## # A draws_df: 6 iterations, 1 chains, and 2 variables</span></span>
 <span><span class="co">##   Intercept Intercept_sigma</span></span>
-<span><span class="co">## 1       1.9           -0.43</span></span>
-<span><span class="co">## 2       1.7           -0.64</span></span>
-<span><span class="co">## 3       1.7           -0.64</span></span>
-<span><span class="co">## 4       1.7           -0.59</span></span>
-<span><span class="co">## 5       1.8           -0.60</span></span>
-<span><span class="co">## 6       1.8           -0.43</span></span>
+<span><span class="co">## 1       1.8           -0.54</span></span>
+<span><span class="co">## 2       1.8           -0.60</span></span>
+<span><span class="co">## 3       1.8           -0.61</span></span>
+<span><span class="co">## 4       1.7           -0.65</span></span>
+<span><span class="co">## 5       1.8           -0.45</span></span>
+<span><span class="co">## 6       1.9           -0.52</span></span>
 <span><span class="co">## # ... hidden reserved variables {'.chain', '.iteration', '.draw'}</span></span></code></pre>
 </div>
 <div class="section level4">
@@ -194,7 +194,7 @@ This approach allows you to perform mathematical operations directly with poster
 <span><span class="co"># Look at the intercept in rvar form</span></span>
 <span><span class="va">rv</span><span class="op">$</span><span class="va">b_Intercept</span></span></code></pre></div>
 </details><pre><code><span><span class="co">## rvar&lt;500,2&gt;[1] mean ± sd:</span></span>
-<span><span class="co">## [1] 1.6 ± 0.066</span></span></code></pre>
+<span><span class="co">## [1] 1.6 ± 0.063</span></span></code></pre>
 <details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Calculate the mean delay (on natural scale) for each location</span></span>
 <span><span class="va">mean_delay_loc0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="va">rv</span><span class="op">$</span><span class="va">b_Intercept</span> <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="va">rv</span><span class="op">$</span><span class="va">b_sigma_Intercept</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span></span>
@@ -206,19 +206,19 @@ This approach allows you to perform mathematical operations directly with poster
 </details><pre><code><span><span class="co">## # A tibble: 1 × 10</span></span>
 <span><span class="co">##   variable         mean median    sd   mad    q5   q95  rhat ess_bulk ess_tail</span></span>
 <span><span class="co">##   &lt;chr&gt;           &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">## 1 mean_delay_loc0  5.53   5.47 0.453 0.400  4.91  6.36  1.00     841.     727.</span></span></code></pre>
+<span><span class="co">## 1 mean_delay_loc0  5.56   5.49 0.452 0.414  4.96  6.42 0.999     947.     595.</span></span></code></pre>
 <details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">mean_delay_loc1</span><span class="op">)</span></span></code></pre></div>
 </details><pre><code><span><span class="co">## # A tibble: 1 × 10</span></span>
 <span><span class="co">##   variable         mean median    sd   mad    q5   q95  rhat ess_bulk ess_tail</span></span>
 <span><span class="co">##   &lt;chr&gt;           &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;</span></span>
-<span><span class="co">## 1 mean_delay_loc1  14.1   11.5  11.6  3.14  8.20  25.4  1.02     179.     137.</span></span></code></pre>
+<span><span class="co">## 1 mean_delay_loc1  12.3   11.2  4.00  2.84  8.21  19.5  1.00     203.     388.</span></span></code></pre>
 <details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Calculate the difference between locations</span></span>
 <span><span class="va">delay_diff</span> <span class="op">&lt;-</span> <span class="va">mean_delay_loc1</span> <span class="op">-</span> <span class="va">mean_delay_loc0</span></span>
 <span><span class="va">delay_diff</span></span></code></pre></div>
 </details><pre><code><span><span class="co">## rvar&lt;500,2&gt;[1] mean ± sd:</span></span>
-<span><span class="co">## [1] 8.6 ± 12</span></span></code></pre>
+<span><span class="co">## [1] 6.7 ± 4</span></span></code></pre>
 <p>For more details, see the <a href="https://mc-stan.org/posterior/articles/rvar.html" class="external-link"><code>posterior</code> package documentation</a>.</p>
 </div>
 </div>
@@ -243,7 +243,7 @@ Figure 1: plot of chunk unnamed-chunk-4
 </details><pre><code><span><span class="co">## # A tibble: 1 × 8</span></span>
 <span><span class="co">##    time samples max_rhat divergent_transitions per_divergent_transitions</span></span>
 <span><span class="co">##   &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;                 &lt;dbl&gt;                     &lt;dbl&gt;</span></span>
-<span><span class="co">## 1  3.83    1000     1.01                     0                         0</span></span>
+<span><span class="co">## 1  1.57    1000     1.01                     0                         0</span></span>
 <span><span class="co">## # ℹ 3 more variables: max_treedepth &lt;dbl&gt;, no_at_max_treedepth &lt;int&gt;,</span></span>
 <span><span class="co">## #   per_at_max_treedepth &lt;dbl&gt;</span></span></code></pre>
 </div>
@@ -370,11 +370,11 @@ Figure 3: plot of chunk unnamed-chunk-9
 <details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="va">pred</span><span class="op">$</span><span class="va">mean</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.9</span>, <span class="fl">0.99</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </details><pre><code><span><span class="co">##         1%        10%        25%        50%        75%        90%        99%</span></span>
-<span><span class="co">##  0.3172760  0.8667011  1.6163277  3.2461963  6.6291746 12.0852973 34.0415723</span></span></code></pre>
+<span><span class="co">##  0.3400483  0.9114031  1.6538519  3.2141341  6.2451964 11.9516017 32.4257475</span></span></code></pre>
 <details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/quantile.html" class="external-link">quantile</a></span><span class="op">(</span><span class="va">pred</span><span class="op">$</span><span class="va">sd</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.01</span>, <span class="fl">0.1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.9</span>, <span class="fl">0.99</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </details><pre><code><span><span class="co">##         1%        10%        25%        50%        75%        90%        99%</span></span>
-<span><span class="co">##  0.1335500  0.3950604  0.7687361  1.7107506  3.9206460  8.1670947 33.4423697</span></span></code></pre>
+<span><span class="co">##  0.1344237  0.3982016  0.8058521  1.6977989  3.7244817  7.9282268 34.9766735</span></span></code></pre>
 </div>
 <div class="section level3">
 <h3 id="how-can-i-assess-how-sensitive-the-fitted-posterior-distribution-is-to-the-prior-distribution-used">How can I assess how sensitive the fitted posterior distribution is to the prior distribution used?<a class="anchor" aria-label="anchor" href="#how-can-i-assess-how-sensitive-the-fitted-posterior-distribution-is-to-the-prior-distribution-used"></a>
@@ -384,7 +384,16 @@ Figure 3: plot of chunk unnamed-chunk-9
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mc-stan.org/priorsense/" class="external-link">priorsense</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://mc-stan.org/priorsense/reference/powerscale-plots.html" class="external-link">powerscale_plot_dens</a></span><span class="op">(</span><span class="va">fit</span>, variable <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Intercept"</span>, <span class="st">"Intercept_sigma"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-</details><div class="figure">
+</details><pre><code><span><span class="co">##</span></span></code></pre>
+<pre><code><span><span class="co">## ── Power-scaling sensitivity density plot: ──</span></span></code></pre>
+<pre><code><span><span class="co">##</span></span></code></pre>
+<pre><code><span><span class="co">## The plot shows posterior density depending on the degree of power-scaling</span></span>
+<span><span class="co">## (alpha). Overlapping lines indicate low sensitivity. Wider gaps between lines</span></span>
+<span><span class="co">## indicate greater sensitivity. Estimates with high Pareto k (dashed lines) may</span></span>
+<span><span class="co">## be inaccurate.</span></span></code></pre>
+<pre><code><span><span class="co">## Disable this help text with `help_text = FALSE` or</span></span>
+<span><span class="co">## `options(priorsense.plot_help_text = FALSE)`</span></span></code></pre>
+<div class="figure">
 <span style="display:block;" id="fig:unnamed-chunk-10"></span>
 <img src="figures/faq-unnamed-chunk-10-1.png" alt="plot of chunk unnamed-chunk-10"><p class="caption">
 Figure 4: plot of chunk unnamed-chunk-10
@@ -473,7 +482,7 @@ In particular, following functions may be useful:</p>
 </ol>
 <p>To see these functions demonstrated in a vignette, see <a href="https://epidist.epinowcast.org/articles/ebola.html">“Advanced features with Ebola data”</a>.
 As a short example, to generate 4000 predictions (equal to the number of draws) of the delay that would be observed with a double censored observation process (in which the primary and secondary censoring windows are both one) then:</p>
-<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjskay.github.io/tidybayes/" class="external-link">tidybayes</a></span><span class="op">)</span></span>
 <span><span class="va">draws_pmf</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>  relative_obs_time <span class="op">=</span> <span class="cn">Inf</span>, pwindow <span class="op">=</span> <span class="fl">1</span>, swindow <span class="op">=</span> <span class="fl">1</span>, delay_upr <span class="op">=</span> <span class="cn">NA</span>,</span>
@@ -481,14 +490,14 @@ As a short example, to generate 4000 predictions (equal to the number of draws) 
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://mjskay.github.io/tidybayes/reference/add_predicted_draws.html" class="external-link">add_predicted_draws</a></span><span class="op">(</span><span class="va">fit</span><span class="op">)</span></span></code></pre></div>
 </details><pre><code><span><span class="co">## Warning: Found infinite values in the data, which may cause issues for Stan.</span></span></code></pre>
-<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">draws_pmf</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">.prediction</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html" class="external-link">geom_bar</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes_eval.html" class="external-link">after_stat</a></span><span class="op">(</span><span class="va">count</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">count</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"Delay"</span>, y <span class="op">=</span> <span class="st">"PMF"</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">scale_x_continuous</a></span><span class="op">(</span>limits <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">30</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-</details><pre><code><span><span class="co">## Warning: Removed 1 row containing missing values or values outside the scale range</span></span>
-<span><span class="co">## (`geom_bar()`).</span></span></code></pre>
+</details><pre><code><span><span class="co">## Warning: Removed 2 rows containing non-finite outside the scale range</span></span>
+<span><span class="co">## (`stat_count()`).</span></span></code></pre>
 <div class="figure">
 <span style="display:block;" id="fig:unnamed-chunk-11"></span>
 <img src="figures/faq-unnamed-chunk-11-1.png" alt="plot of chunk unnamed-chunk-11"><p class="caption">
@@ -507,7 +516,7 @@ Figure 5: plot of chunk unnamed-chunk-11
 <li>Visualise model predictions across the range of covariates</li>
 </ul>
 <p>Here’s a simple example using a model that includes location as a covariate:</p>
-<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://marginaleffects.com/" class="external-link">marginaleffects</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Compare outcomes between location categories (0 and 1)</span></span>
@@ -521,7 +530,7 @@ Figure 5: plot of chunk unnamed-chunk-11
 <span><span class="co">##   vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min This warning appears once per session.</span></span></code></pre>
 <pre><code><span><span class="co">##</span></span>
 <span><span class="co">##  Estimate 2.5 % 97.5 %</span></span>
-<span><span class="co">##      6.02  2.12   29.8</span></span>
+<span><span class="co">##      5.63  1.97   16.9</span></span>
 <span><span class="co">##</span></span>
 <span><span class="co">## Term: location</span></span>
 <span><span class="co">## Type: response</span></span>
@@ -533,7 +542,7 @@ Figure 5: plot of chunk unnamed-chunk-11
 </h3>
 <p>The <code>cmdstanr</code> backend is typically more performant than the default <code>rstan</code> backend.
 To use the <code>cmdstanr</code> backend, we first need to install CmdStan (see the README for more details). We can check we have everything we need as follows:</p>
-<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">cmdstanr</span><span class="fu">::</span><span class="fu"><a href="https://mc-stan.org/cmdstanr/reference/set_cmdstan_path.html" class="external-link">cmdstan_version</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </details><pre><code><span><span class="co">## [1] "2.40.0"</span></span></code></pre>
 </div>

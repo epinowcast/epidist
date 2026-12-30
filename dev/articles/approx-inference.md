@@ -294,9 +294,9 @@ pars
 #> # A tibble: 4 × 3
 #>   method        mu sigma
 #>   <fct>      <dbl> <dbl>
-#> 1 HMC         1.75 0.460
+#> 1 HMC         1.75 0.459
 #> 2 Laplace     1.74 0.455
-#> 3 ADVI        1.77 0.420
+#> 3 ADVI        1.68 0.495
 #> 4 Pathfinder  1.74 0.456
 ```
 
@@ -395,19 +395,19 @@ times <- list(
 times
 #> $HMC
 #>    user  system elapsed
-#>  12.128   0.180  12.348
+#>   5.498   0.459   6.148
 #>
 #> $Laplace
 #>    user  system elapsed
-#>   1.212   0.100   1.486
+#>   0.946   0.301   1.367
 #>
 #> $ADVI
 #>    user  system elapsed
-#>   1.024   0.064   1.114
+#>   0.990   0.196   1.180
 #>
 #> $Pathfinder
 #>    user  system elapsed
-#>   0.407   0.061   0.522
+#>   0.509   0.201   0.770
 ```
 
 ## 4 Conclusion

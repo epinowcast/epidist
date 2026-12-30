@@ -128,8 +128,8 @@ Code
 summary(fit_growing)$fixed[
   "pgrowth_Intercept", c("Estimate", "l-95% CI", "u-95% CI")
 ]
-#>                    Estimate  l-95% CI  u-95% CI
-#> pgrowth_Intercept 0.4974416 0.3095506 0.6839937
+#>                    Estimate  l-95% CI u-95% CI
+#> pgrowth_Intercept 0.4937407 0.2976597 0.683327
 ```
 
 Both are compared against the delay used to simulate.

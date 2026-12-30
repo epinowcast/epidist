@@ -519,8 +519,8 @@ We set it here, and <code><a href="../reference/simulate_study.html">simulate_st
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Regression Coefficients:</span></span>
 <span><span class="co">#&gt;                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; Intercept           1.82      0.02     1.79     1.85 1.00      915      765</span></span>
-<span><span class="co">#&gt; sigma_Intercept    -0.74      0.02    -0.78    -0.69 1.00      774      619</span></span>
+<span><span class="co">#&gt; Intercept           1.81      0.01     1.79     1.84 1.00      869      598</span></span>
+<span><span class="co">#&gt; sigma_Intercept    -0.74      0.02    -0.78    -0.70 1.00      787      726</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Draws were sampled using sample(hmc). For each parameter, Bulk_ESS</span></span>
 <span><span class="co">#&gt; and Tail_ESS are effective sample size measures, and Rhat is the potential</span></span>
@@ -536,8 +536,8 @@ We set it here, and <code><a href="../reference/simulate_study.html">simulate_st
 <span><span class="co">#&gt; # A tibble: 2 × 7</span></span>
 <span><span class="co">#&gt;   parameter value .lower .upper .width .point .interval</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 mu        1.82   1.79   1.85    0.95 median qi</span></span>
-<span><span class="co">#&gt; 2 sigma     0.477  0.458  0.499   0.95 median qi</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 mu        1.81   1.79   1.84    0.95 median qi</span></span>
+<span><span class="co">#&gt; 2 sigma     0.476  0.458  0.498   0.95 median qi</span></span></code></pre></div>
 </details><p>Even though every study is individually biased, the meta model recovers the simulated log mean of 1.8 and log standard deviation of 0.5 closely.</p>
 </div>
 <div class="section level3" number="4.2">
@@ -565,7 +565,7 @@ The between study standard deviations get <code>normal(0, 0.25)</code> priors ra
 <code class="sourceCode R"><span><span class="va">fit_meta_summary_study</span></span>
 <span><span class="co">#&gt;  Family: meta_lognormal</span></span>
 <span><span class="co">#&gt;   Links: mu = identity; sigma = log</span></span>
-<span><span class="co">#&gt; Formula: delay_lwr | weights(n) + vint(obs_type, study_n, trunc_adjusted, cens_adjusted, trunc_design, group_start, group_len, chol_start, n_quad, growth_known) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min, report_se, quantile_p, growth_rate) ~ (1 | study)</span></span>
+<span><span class="co">#&gt; Formula: delay_lwr | weights(n) + vint(obs_type, study_n, trunc_adjusted, cens_adjusted, trunc_design, group_start, group_len, chol_start, n_quad, growth_known) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min, report_se, quantile_p, growth_rate) ~ 1 + (1 | study)</span></span>
 <span><span class="co">#&gt;          sigma ~ 1 + (1 | study)</span></span>
 <span><span class="co">#&gt;    Data: transformed_data (Number of observations: 10)</span></span>
 <span><span class="co">#&gt;   Draws: 2 chains, each with iter = 1000; warmup = 500; thin = 1;</span></span>
@@ -574,13 +574,13 @@ The between study standard deviations get <code>normal(0, 0.25)</code> priors ra
 <span><span class="co">#&gt; Multilevel Hyperparameters:</span></span>
 <span><span class="co">#&gt; ~study (Number of levels: 10)</span></span>
 <span><span class="co">#&gt;                     Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; sd(Intercept)           0.03      0.02     0.00     0.09 1.02      220      494</span></span>
-<span><span class="co">#&gt; sd(sigma_Intercept)     0.08      0.05     0.00     0.21 1.00      297      444</span></span>
+<span><span class="co">#&gt; sd(Intercept)           0.03      0.03     0.00     0.10 1.00      256      175</span></span>
+<span><span class="co">#&gt; sd(sigma_Intercept)     0.08      0.06     0.00     0.22 1.01      163      213</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Regression Coefficients:</span></span>
 <span><span class="co">#&gt;                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; Intercept           1.82      0.02     1.78     1.86 1.00      868      676</span></span>
-<span><span class="co">#&gt; sigma_Intercept    -0.72      0.04    -0.81    -0.62 1.00      644      583</span></span>
+<span><span class="co">#&gt; Intercept           1.82      0.02     1.77     1.86 1.00      750      578</span></span>
+<span><span class="co">#&gt; sigma_Intercept    -0.72      0.05    -0.81    -0.62 1.00      406      461</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Draws were sampled using sample(hmc). For each parameter, Bulk_ESS</span></span>
 <span><span class="co">#&gt; and Tail_ESS are effective sample size measures, and Rhat is the potential</span></span>
@@ -675,8 +675,8 @@ Figure 4.1: The delay distribution implied by the fits with and without a study 
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Regression Coefficients:</span></span>
 <span><span class="co">#&gt;                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; Intercept           1.76      0.01     1.74     1.79 1.00      597      589</span></span>
-<span><span class="co">#&gt; sigma_Intercept    -0.83      0.02    -0.87    -0.79 1.00      732      604</span></span>
+<span><span class="co">#&gt; Intercept           1.76      0.01     1.74     1.79 1.00      716      596</span></span>
+<span><span class="co">#&gt; sigma_Intercept    -0.83      0.02    -0.87    -0.79 1.00      663      592</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Draws were sampled using sample(hmc). For each parameter, Bulk_ESS</span></span>
 <span><span class="co">#&gt; and Tail_ESS are effective sample size measures, and Rhat is the potential</span></span>
@@ -729,8 +729,8 @@ Individual records keep any <code>study</code> column they arrive with, and are 
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Regression Coefficients:</span></span>
 <span><span class="co">#&gt;                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; Intercept           1.82      0.01     1.79     1.84 1.00      975      632</span></span>
-<span><span class="co">#&gt; sigma_Intercept    -0.73      0.02    -0.76    -0.69 1.00      943      541</span></span>
+<span><span class="co">#&gt; Intercept           1.82      0.01     1.79     1.85 1.00      755      597</span></span>
+<span><span class="co">#&gt; sigma_Intercept    -0.73      0.02    -0.77    -0.69 1.00      916      598</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Draws were sampled using sample(hmc). For each parameter, Bulk_ESS</span></span>
 <span><span class="co">#&gt; and Tail_ESS are effective sample size measures, and Rhat is the potential</span></span>
@@ -983,18 +983,18 @@ Studies may differ by about a quarter on the log scale, so the between study sta
 <span>  formula <span class="op">=</span> <span class="fu"><a href="../reference/epidist_formula.html">epidist_formula</a></span><span class="op">(</span><span class="va">ebola_meta</span>, <span class="va">ebola_family</span>, formula <span class="op">=</span> <span class="va">ebola_formula</span><span class="op">)</span>,</span>
 <span>  prior <span class="op">=</span> <span class="va">ebola_prior</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt;                 prior     class coef group resp  dpar nlpar   lb   ub source</span></span>
-<span><span class="co">#&gt;  normal(log(10), 0.5) Intercept                             &lt;NA&gt; &lt;NA&gt;   user</span></span>
-<span><span class="co">#&gt;       normal(0, 0.25)        sd                             &lt;NA&gt; &lt;NA&gt;   user</span></span>
-<span><span class="co">#&gt;       normal(0, 0.25)        sd                 shape       &lt;NA&gt; &lt;NA&gt;   user</span></span>
-<span><span class="co">#&gt;   normal(log(2), 0.5) Intercept                 shape       &lt;NA&gt; &lt;NA&gt;   user</span></span>
-<span><span class="co">#&gt;        normal(0, 0.5)         b                             &lt;NA&gt; &lt;NA&gt;   user</span></span>
-<span><span class="co">#&gt;   tag</span></span>
-<span><span class="co">#&gt;  &lt;NA&gt;</span></span>
-<span><span class="co">#&gt;  &lt;NA&gt;</span></span>
-<span><span class="co">#&gt;  &lt;NA&gt;</span></span>
-<span><span class="co">#&gt;  &lt;NA&gt;</span></span>
-<span><span class="co">#&gt;  &lt;NA&gt;</span></span></code></pre></div>
+<span><span class="co">#&gt;                 prior     class coef group resp  dpar nlpar   lb   ub tag</span></span>
+<span><span class="co">#&gt;  normal(log(10), 0.5) Intercept                             &lt;NA&gt; &lt;NA&gt;</span></span>
+<span><span class="co">#&gt;       normal(0, 0.25)        sd                             &lt;NA&gt; &lt;NA&gt;</span></span>
+<span><span class="co">#&gt;       normal(0, 0.25)        sd                 shape       &lt;NA&gt; &lt;NA&gt;</span></span>
+<span><span class="co">#&gt;   normal(log(2), 0.5) Intercept                 shape       &lt;NA&gt; &lt;NA&gt;</span></span>
+<span><span class="co">#&gt;        normal(0, 0.5)         b                             &lt;NA&gt; &lt;NA&gt;</span></span>
+<span><span class="co">#&gt;  source</span></span>
+<span><span class="co">#&gt;    user</span></span>
+<span><span class="co">#&gt;    user</span></span>
+<span><span class="co">#&gt;    user</span></span>
+<span><span class="co">#&gt;    user</span></span>
+<span><span class="co">#&gt;    user</span></span></code></pre></div>
 </details><p><code>init = 0.5</code> is passed for the same reason as above.</p>
 <details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_ebola</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/epidist.html">epidist</a></span><span class="op">(</span></span>
@@ -1012,7 +1012,7 @@ Studies may differ by about a quarter on the log scale, so the between study sta
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">fit_ebola</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  Family: meta_gamma</span></span>
 <span><span class="co">#&gt;   Links: mu = log; shape = log</span></span>
-<span><span class="co">#&gt; Formula: delay_lwr | weights(n) + vint(obs_type, study_n, trunc_adjusted, cens_adjusted, trunc_design, group_start, group_len, chol_start, n_quad, growth_known) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min, report_se, quantile_p, growth_rate) ~ phase + (1 | study)</span></span>
+<span><span class="co">#&gt; Formula: delay_lwr | weights(n) + vint(obs_type, study_n, trunc_adjusted, cens_adjusted, trunc_design, group_start, group_len, chol_start, n_quad, growth_known) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min, report_se, quantile_p, growth_rate) ~ 1 + phase + (1 | study)</span></span>
 <span><span class="co">#&gt;          shape ~ 1 + (1 | study)</span></span>
 <span><span class="co">#&gt;    Data: transformed_data (Number of observations: 29)</span></span>
 <span><span class="co">#&gt;   Draws: 2 chains, each with iter = 1000; warmup = 500; thin = 1;</span></span>
@@ -1021,15 +1021,15 @@ Studies may differ by about a quarter on the log scale, so the between study sta
 <span><span class="co">#&gt; Multilevel Hyperparameters:</span></span>
 <span><span class="co">#&gt; ~study (Number of levels: 29)</span></span>
 <span><span class="co">#&gt;                     Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; sd(Intercept)           0.14      0.03     0.08     0.21 1.01      251      629</span></span>
-<span><span class="co">#&gt; sd(shape_Intercept)     0.52      0.10     0.35     0.74 1.00      385      623</span></span>
+<span><span class="co">#&gt; sd(Intercept)           0.14      0.03     0.08     0.22 1.00      362      519</span></span>
+<span><span class="co">#&gt; sd(shape_Intercept)     0.52      0.10     0.35     0.76 1.00      570      727</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Regression Coefficients:</span></span>
 <span><span class="co">#&gt;                     Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS</span></span>
-<span><span class="co">#&gt; Intercept               2.24      0.06     2.12     2.36 1.00      534      616</span></span>
-<span><span class="co">#&gt; shape_Intercept         1.27      0.15     0.97     1.58 1.00      487      543</span></span>
-<span><span class="co">#&gt; phaseduringoutbreak     0.06      0.13    -0.19     0.32 1.01      576      401</span></span>
-<span><span class="co">#&gt; phaseunrecorded        -0.01      0.07    -0.16     0.13 1.00      569      480</span></span>
+<span><span class="co">#&gt; Intercept               2.24      0.06     2.12     2.36 1.00      438      415</span></span>
+<span><span class="co">#&gt; shape_Intercept         1.26      0.14     0.97     1.56 1.00      530      493</span></span>
+<span><span class="co">#&gt; phaseduringoutbreak     0.06      0.12    -0.19     0.29 1.01      569      496</span></span>
+<span><span class="co">#&gt; phaseunrecorded        -0.01      0.08    -0.16     0.13 1.01      410      610</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Draws were sampled using sample(hmc). For each parameter, Bulk_ESS</span></span>
 <span><span class="co">#&gt; and Tail_ESS are effective sample size measures, and Rhat is the potential</span></span>
@@ -1065,10 +1065,10 @@ We report the Gamma shape and scale alongside the mean and standard deviation th
 <span><span class="co">#&gt; # A tibble: 4 × 7</span></span>
 <span><span class="co">#&gt;   parameter value .lower .upper .width .point .interval</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;     &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;</span></span>
-<span><span class="co">#&gt; 1 mean       9.36   8.30  10.6    0.95 median qi</span></span>
-<span><span class="co">#&gt; 2 scale      2.64   1.90   3.65   0.95 median qi</span></span>
-<span><span class="co">#&gt; 3 sd         4.96   4.08   5.98   0.95 median qi</span></span>
-<span><span class="co">#&gt; 4 shape      3.55   2.63   4.88   0.95 median qi</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 mean       9.38   8.31  10.6    0.95 median qi</span></span>
+<span><span class="co">#&gt; 2 scale      2.65   1.92   3.65   0.95 median qi</span></span>
+<span><span class="co">#&gt; 3 sd         4.99   4.13   6.02   0.95 median qi</span></span>
+<span><span class="co">#&gt; 4 shape      3.52   2.64   4.77   0.95 median qi</span></span></code></pre></div>
 </details><p>The phase bias is the contrast between each phase and the retrospective reference.
 <code><a href="https://rdrr.io/pkg/marginaleffects/man/comparisons.html" class="external-link">marginaleffects::comparisons()</a></code> gives it as a ratio of mean delays, and its draws give the posterior probability that estimates made during an outbreak are shorter.</p>
 <details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
@@ -1082,8 +1082,8 @@ We report the Gamma shape and scale alongside the mean and standard deviation th
 <span><span class="va">phase_ratio</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt;                         Contrast Estimate 2.5 % 97.5 %</span></span>
-<span><span class="co">#&gt;  during outbreak / post outbreak    1.064 0.831   1.37</span></span>
-<span><span class="co">#&gt;  unrecorded / post outbreak         0.988 0.854   1.14</span></span>
+<span><span class="co">#&gt;  during outbreak / post outbreak    1.062 0.826   1.34</span></span>
+<span><span class="co">#&gt;  unrecorded / post outbreak         0.989 0.854   1.14</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; Term: phase</span></span>
 <span><span class="co">#&gt; Type: response</span></span>
@@ -1095,8 +1095,8 @@ We report the Gamma shape and scale alongside the mean and standard deviation th
 <span>    .by <span class="op">=</span> <span class="st">"contrast"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="co">#&gt;                          contrast P(shorter) P(shorter by over 10%)</span></span>
-<span><span class="co">#&gt; 1 during outbreak / post outbreak      0.302                  0.095</span></span>
-<span><span class="co">#&gt; 2      unrecorded / post outbreak      0.571                  0.097</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 during outbreak / post outbreak      0.311                  0.085</span></span>
+<span><span class="co">#&gt; 2      unrecorded / post outbreak      0.553                  0.106</span></span></code></pre></div>
 </details>
 </div>
 <div class="section level3" number="5.3">
@@ -1127,16 +1127,16 @@ We compare the population level delay at the post outbreak reference level.</p>
 <span><span class="co">#&gt; # A tibble: 10 × 5</span></span>
 <span><span class="co">#&gt;    study            summary difference difference_lower difference_upper</span></span>
 <span><span class="co">#&gt;    &lt;chr&gt;            &lt;chr&gt;        &lt;dbl&gt;            &lt;dbl&gt;            &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt;  1 Faye 2015 (b)    mean       0.00792           -1.11             1.35</span></span>
-<span><span class="co">#&gt;  2 Faye 2015 (b)    sd         0.0249            -0.812            1.13</span></span>
-<span><span class="co">#&gt;  3 Aylward 2014     mean      -0.0287            -1.27             1.09</span></span>
-<span><span class="co">#&gt;  4 Aylward 2014     sd        -0.299             -1.07             0.581</span></span>
-<span><span class="co">#&gt;  5 Miglietta 2019   mean       0.0566            -1.08             1.24</span></span>
-<span><span class="co">#&gt;  6 Miglietta 2019   sd        -0.0443            -0.941            0.928</span></span>
-<span><span class="co">#&gt;  7 Rosello 2015 (1) mean      -0.0238            -1.20             1.41</span></span>
-<span><span class="co">#&gt;  8 Rosello 2015 (1) sd         0.0115            -0.956            1.20</span></span>
-<span><span class="co">#&gt;  9 Khan 1999        mean      -0.134             -1.41             1.24</span></span>
-<span><span class="co">#&gt; 10 Khan 1999        sd        -0.0439            -0.927            1.08</span></span></code></pre></div>
+<span><span class="co">#&gt;  1 Faye 2015 (b)    mean       -0.0430           -1.07             1.22</span></span>
+<span><span class="co">#&gt;  2 Faye 2015 (b)    sd         -0.0446           -0.810            0.887</span></span>
+<span><span class="co">#&gt;  3 Aylward 2014     mean       -0.0140           -1.10             1.31</span></span>
+<span><span class="co">#&gt;  4 Aylward 2014     sd         -0.281            -1.06             0.613</span></span>
+<span><span class="co">#&gt;  5 Miglietta 2019   mean        0.0165           -1.00             1.03</span></span>
+<span><span class="co">#&gt;  6 Miglietta 2019   sd         -0.0958           -0.981            1.04</span></span>
+<span><span class="co">#&gt;  7 Rosello 2015 (1) mean        0.0276           -1.18             1.46</span></span>
+<span><span class="co">#&gt;  8 Rosello 2015 (1) sd          0.0150           -0.944            1.19</span></span>
+<span><span class="co">#&gt;  9 Khan 1999        mean       -0.0923           -1.27             1.08</span></span>
+<span><span class="co">#&gt; 10 Khan 1999        sd         -0.0784           -1.00             1.01</span></span></code></pre></div>
 </details><details class="chunk-details" open><summary class="chunk-summary"><span class="chunk-summary-text">Code</span></summary><div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">ebola_leave_one_out</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fl">0</span>, linetype <span class="op">=</span> <span class="st">"dashed"</span><span class="op">)</span> <span class="op">+</span></span>
@@ -1213,8 +1213,8 @@ It reports onset to death as a convolution of its fitted onset to admission and 
 <span><span class="co">#&gt;   source                          mean                sd</span></span>
 <span><span class="co">#&gt;   &lt;chr&gt;                           &lt;chr&gt;               &lt;chr&gt;</span></span>
 <span><span class="co">#&gt; 1 as reported by Rosello 2015 (3) 11.37               5.41</span></span>
-<span><span class="co">#&gt; 2 Rosello 2015 (3), study level   10.65 (9.29, 12.51) 5.22 (4.07, 7.11)</span></span>
-<span><span class="co">#&gt; 3 meta model, population level    9.36 (8.30, 10.61)  4.96 (4.08, 5.98)</span></span>
+<span><span class="co">#&gt; 2 Rosello 2015 (3), study level   10.67 (9.39, 12.29) 5.21 (4.06, 6.97)</span></span>
+<span><span class="co">#&gt; 3 meta model, population level    9.38 (8.31, 10.56)  4.99 (4.13, 6.02)</span></span>
 <span><span class="co">#&gt; 4 re-analysis of the line list    11.76 (9.31, 15.06) 6.57 (4.88, 9.44)</span></span></code></pre></div>
 </details><details><summary>
 Click to expand for code to prepare the comparison plot

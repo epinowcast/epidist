@@ -295,9 +295,9 @@ Click to expand for code to extract posterior draws
 <span><span class="co">#&gt; # A tibble: 4 × 3</span></span>
 <span><span class="co">#&gt;   method        mu sigma</span></span>
 <span><span class="co">#&gt;   &lt;fct&gt;      &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 HMC         1.75 0.460</span></span>
+<span><span class="co">#&gt; 1 HMC         1.75 0.459</span></span>
 <span><span class="co">#&gt; 2 Laplace     1.74 0.455</span></span>
-<span><span class="co">#&gt; 3 ADVI        1.77 0.420</span></span>
+<span><span class="co">#&gt; 3 ADVI        1.68 0.495</span></span>
 <span><span class="co">#&gt; 4 Pathfinder  1.74 0.456</span></span></code></pre></div>
 </details><p>More comprehensively, the estimated posterior distributions are shown in Figure <a href="#fig:posterior">3.1</a>.</p>
 <details><summary>
@@ -367,19 +367,19 @@ That said, even for HMC the computation time in this case is unlikely to be proh
 <span><span class="va">times</span></span>
 <span><span class="co">#&gt; $HMC</span></span>
 <span><span class="co">#&gt;    user  system elapsed</span></span>
-<span><span class="co">#&gt;  12.128   0.180  12.348</span></span>
+<span><span class="co">#&gt;   5.498   0.459   6.148</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; $Laplace</span></span>
 <span><span class="co">#&gt;    user  system elapsed</span></span>
-<span><span class="co">#&gt;   1.212   0.100   1.486</span></span>
+<span><span class="co">#&gt;   0.946   0.301   1.367</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; $ADVI</span></span>
 <span><span class="co">#&gt;    user  system elapsed</span></span>
-<span><span class="co">#&gt;   1.024   0.064   1.114</span></span>
+<span><span class="co">#&gt;   0.990   0.196   1.180</span></span>
 <span><span class="co">#&gt;</span></span>
 <span><span class="co">#&gt; $Pathfinder</span></span>
 <span><span class="co">#&gt;    user  system elapsed</span></span>
-<span><span class="co">#&gt;   0.407   0.061   0.522</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.509   0.201   0.770</span></span></code></pre></div>
 </details>
 </div>
 </div>
