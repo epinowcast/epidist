@@ -262,6 +262,16 @@ This is the same situation as aggregated data, where one row stands for many ind
 `brms::log_lik()` and `loo::loo()` work at the row level, so their values are per group, and `pp_check()` needs the same care as described above.
 Predictions for summary rows are the reported summary itself rather than a delay, so restrict `pp_check()` to the individual level rows of a mixed fit.
 
+## Can I compare fits of the marginal model with `loo()`?
+
+Only when both fits group the data in the same way.
+The marginal and naive models put identical delays in one row with their number, and which delays are identical depends on the formula.
+`brms::log_lik()` and `loo::loo()` have one value for each row, so a fit with `mu ~ 1` can have fewer values than a fit to the same people with `mu ~ sex`.
+`loo::loo_compare()` then stops with an error.
+Fits with the same covariates have the same rows, for example two fits that differ only in their delay family.
+Each value then leaves out a whole row of people, so the estimates and standard errors are about rows and not people.
+The latent model has one row for each person.
+
 ## I'd like to run a simulation study
 
 We recommend use of the [`purrr`](https://purrr.tidyverse.org/) package for running many `epidist` models, for example as a part of a simulation study.
