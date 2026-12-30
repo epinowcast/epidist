@@ -12,6 +12,7 @@ Packages with their own custom family can add a method for it, so that `delay_su
 - `epidist_fit_args()` lets a model adjust the arguments `epidist()` and `update()` pass on to `brms`, for example to set its own initial values or to fit without threading when it cannot use it.
 - `epidist_excluded_rows()` lets a model type name rows of its data that are not observations, such as rows `brms` only uses to evaluate a distributional parameter. `log_lik()`, `posterior_predict()` and `pp_check()` on fits from `epidist()` leave them out, so `loo()` counts only the observations.
 - `epidist_family_dist()` gives the R distribution, density, quantile and random generation functions of a delay family, and maps its `brms` distributional parameters to their arguments, so packages extending `epidist` need not keep their own copies (#832).
+- `log_lik()` and `loo()` are faster for the marginal and latent models, and for individual level rows of the meta model, with a lognormal, gamma, Weibull or generalised gamma delay, with unchanged results.
 
 ## Bug fixes
 
@@ -35,6 +36,10 @@ Before, it stopped with an error that `A` was not found.
 - `update()` with a `prior` keeps the default priors of the model and family for the parameters `prior` does not set, as `epidist()` does.
 Before, these went back to the `brms` defaults.
 - Merging priors keeps the `tag` of each prior, so tagged priors can be used with `priorsense`.
+- The latent model finds the observations whose primary and secondary windows overlap from the rows it is fitted to.
+Before, `update()` with `newdata`, `kfold()` and `reloo()` used the row numbers of the original data, as did a first fit where rows had been removed from the model data or `brms` dropped rows with a missing covariate.
+Such a fit could fail to start or have divergent transitions (#869).
+- The latent model can be fitted when exactly one observation has overlapping windows.
 - `update()` on an `epidist` fit keeps the `primarycensored` C++ header when it recompiles with `rstan`, so the refit runs as fast as the original. `epidist_fit` is now the first class of a fit, so its methods come before those of `brmsfit`. See epinowcast/primarycensored#456.
 - `epidist_family()` keeps the `brms` default link of `sigma` and `shape` when the family is given as a name, such as `"lognormal"`, or as a `stats` family, such as `Gamma(link = "log")`. Before, these took the link of `mu`, so `family = "lognormal"` fitted `sigma` on the identity scale. Closes #831.
 - The marginal, meta and latent models compile against `primarycensored` 1.6.0.1000 again, and the marginal and meta models compile with its C++ header on both backends through `primarycensored::pcd_stan_compile_args()`, which halves the time per gradient (#830).

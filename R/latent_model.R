@@ -228,9 +228,7 @@ epidist_family_model.epidist_latent_model <- function(
       "vreal2",
       "vreal3",
       "pwindow_raw",
-      "swindow_raw",
-      "woverlap",
-      "wN"
+      "swindow_raw"
     ),
     loop = FALSE,
     log_lik = epidist_gen_log_lik(family),
@@ -413,19 +411,6 @@ epidist_stancode.epidist_latent_model <- function(
     fixed = TRUE
   )
 
-  stanvars_data <- stanvar(
-    block = "data",
-    scode = "int wN;",
-    x = sum(data$woverlap > 0, na.rm = TRUE),
-    name = "wN"
-  ) +
-    stanvar(
-      block = "data",
-      scode = "array[wN] int woverlap;",
-      x = filter(data, woverlap > 0)$.row_id,
-      name = "woverlap"
-    )
-
   stanvars_parameters <- stanvar(
     block = "parameters",
     scode = "vector<lower=0,upper=1>[N] pwindow_raw;"
@@ -437,7 +422,6 @@ epidist_stancode.epidist_latent_model <- function(
 
   stanvars_all <- stanvars_version +
     stanvars_functions +
-    stanvars_data +
     stanvars_parameters
 
   family_stanvars <- .family_stanvars(family)
