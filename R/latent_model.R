@@ -347,7 +347,7 @@ epidist_model_prior.epidist_latent_model <- function(data, formula, ...) {
 epidist_stancode.epidist_latent_model <- function(
   data,
   family = epidist_family(data),
-  formula = epidist_formula(data),
+  formula = epidist_formula(data, family, mu ~ 1),
   ...
 ) {
   stanvars_version <- .version_stanvar()

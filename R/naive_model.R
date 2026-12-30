@@ -230,7 +230,7 @@ epidist_transform_data_model.epidist_naive_model <- function(
 epidist_stancode.epidist_naive_model <- function(
   data,
   family = epidist_family(data),
-  formula = epidist_formula(data),
+  formula = epidist_formula(data, family, mu ~ 1),
   ...
 ) {
   family_stanvars <- .family_stanvars(family)
