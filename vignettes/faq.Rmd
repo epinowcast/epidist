@@ -113,12 +113,12 @@ head(draws)
 ```
 ## # A draws_df: 6 iterations, 1 chains, and 2 variables
 ##   Intercept Intercept_sigma
-## 1       1.9           -0.43
-## 2       1.7           -0.64
-## 3       1.7           -0.64
-## 4       1.7           -0.59
-## 5       1.8           -0.60
-## 6       1.8           -0.43
+## 1       1.8           -0.54
+## 2       1.8           -0.60
+## 3       1.8           -0.61
+## 4       1.7           -0.65
+## 5       1.8           -0.45
+## 6       1.9           -0.52
 ## # ... hidden reserved variables {'.chain', '.iteration', '.draw'}
 ```
 
@@ -139,7 +139,7 @@ rv$b_Intercept
 
 ```
 ## rvar<500,2>[1] mean ± sd:
-## [1] 1.6 ± 0.066
+## [1] 1.6 ± 0.063
 ```
 
 ``` r
@@ -156,7 +156,7 @@ summary(mean_delay_loc0)
 ## # A tibble: 1 × 10
 ##   variable         mean median    sd   mad    q5   q95  rhat ess_bulk ess_tail
 ##   <chr>           <dbl>  <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>    <dbl>    <dbl>
-## 1 mean_delay_loc0  5.53   5.47 0.453 0.400  4.91  6.36  1.00     841.     727.
+## 1 mean_delay_loc0  5.56   5.49 0.452 0.414  4.96  6.42 0.999     947.     595.
 ```
 
 ``` r
@@ -167,7 +167,7 @@ summary(mean_delay_loc1)
 ## # A tibble: 1 × 10
 ##   variable         mean median    sd   mad    q5   q95  rhat ess_bulk ess_tail
 ##   <chr>           <dbl>  <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>    <dbl>    <dbl>
-## 1 mean_delay_loc1  14.1   11.5  11.6  3.14  8.20  25.4  1.02     179.     137.
+## 1 mean_delay_loc1  12.3   11.2  4.00  2.84  8.21  19.5  1.00     203.     388.
 ```
 
 ``` r
@@ -178,7 +178,7 @@ delay_diff
 
 ```
 ## rvar<500,2>[1] mean ± sd:
-## [1] 8.6 ± 12
+## [1] 6.7 ± 4
 ```
 
 For more details, see the [`posterior` package documentation](https://mc-stan.org/posterior/articles/rvar.html).
@@ -211,7 +211,7 @@ epidist_diagnostics(fit)
 ## # A tibble: 1 × 8
 ##    time samples max_rhat divergent_transitions per_divergent_transitions
 ##   <dbl>   <dbl>    <dbl>                 <dbl>                     <dbl>
-## 1  3.83    1000     1.01                     0                         0
+## 1  1.10    1000     1.01                     0                         0
 ## # ℹ 3 more variables: max_treedepth <dbl>, no_at_max_treedepth <int>,
 ## #   per_at_max_treedepth <dbl>
 ```
@@ -359,7 +359,7 @@ quantile(pred$mean, c(0.01, 0.1, 0.25, 0.5, 0.75, 0.9, 0.99))
 
 ```
 ##         1%        10%        25%        50%        75%        90%        99%
-##  0.3172760  0.8667011  1.6163277  3.2461963  6.6291746 12.0852973 34.0415723
+##  0.3400483  0.9114031  1.6538519  3.2141341  6.2451964 11.9516017 32.4257475
 ```
 
 ``` r
@@ -368,7 +368,7 @@ quantile(pred$sd, c(0.01, 0.1, 0.25, 0.5, 0.75, 0.9, 0.99))
 
 ```
 ##         1%        10%        25%        50%        75%        90%        99%
-##  0.1335500  0.3950604  0.7687361  1.7107506  3.9206460  8.1670947 33.4423697
+##  0.1344237  0.3982016  0.8058521  1.6977989  3.7244817  7.9282268 34.9766735
 ```
 
 ## How can I assess how sensitive the fitted posterior distribution is to the prior distribution used?
@@ -380,6 +380,30 @@ We recommend use of the [`priorsense`](https://github.com/stan-dev/priorsense) p
 library(priorsense)
 powerscale_plot_dens(fit, variable = c("Intercept", "Intercept_sigma")) +
   theme_minimal()
+```
+
+```
+##
+```
+
+```
+## ── Power-scaling sensitivity density plot: ──
+```
+
+```
+##
+```
+
+```
+## The plot shows posterior density depending on the degree of power-scaling
+## (alpha). Overlapping lines indicate low sensitivity. Wider gaps between lines
+## indicate greater sensitivity. Estimates with high Pareto k (dashed lines) may
+## be inaccurate.
+```
+
+```
+## Disable this help text with `help_text = FALSE` or
+## `options(priorsense.plot_help_text = FALSE)`
 ```
 
 <div class="figure">
@@ -444,8 +468,8 @@ ggplot(draws_pmf, aes(x = .prediction)) +
 ```
 
 ```
-## Warning: Removed 1 row containing missing values or values outside the scale range
-## (`geom_bar()`).
+## Warning: Removed 2 rows containing non-finite outside the scale range
+## (`stat_count()`).
 ```
 
 <div class="figure">
@@ -488,7 +512,7 @@ avg_comparisons(
 ```
 ##
 ##  Estimate 2.5 % 97.5 %
-##      6.02  2.12   29.8
+##      5.63  1.97   16.9
 ##
 ## Term: location
 ## Type: response

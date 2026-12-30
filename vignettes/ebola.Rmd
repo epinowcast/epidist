@@ -235,12 +235,13 @@ fit <- epidist(
   backend = "cmdstanr"
 )
 #> Running MCMC with 2 parallel chains...
-#> Chain 1 finished in 10.1 seconds.
-#> Chain 2 finished in 10.8 seconds.
+#>
+#> Chain 2 finished in 3.0 seconds.
+#> Chain 1 finished in 3.1 seconds.
 #>
 #> Both chains finished successfully.
-#> Mean chain execution time: 10.4 seconds.
-#> Total execution time: 10.9 seconds.
+#> Mean chain execution time: 3.0 seconds.
+#> Total execution time: 3.2 seconds.
 ```
 
 The `fit` object is a [`brmsfit`](https://paulbuerkner.com/brms/reference/brmsfit-class.html) object, and has the associated range of methods.
@@ -260,8 +261,8 @@ summary(fit)
 #>
 #> Regression Coefficients:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept           1.65      0.01     1.64     1.67 1.00     2039      994
-#> sigma_Intercept    -0.56      0.01    -0.58    -0.54 1.00     1755     1216
+#> Intercept           1.65      0.01     1.64     1.67 1.00     1561      910
+#> sigma_Intercept    -0.56      0.01    -0.58    -0.54 1.00     1431     1136
 #>
 #> Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -286,12 +287,13 @@ fit_sex <- epidist(
   backend = "cmdstanr"
 )
 #> Running MCMC with 2 parallel chains...
-#> Chain 1 finished in 20.7 seconds.
-#> Chain 2 finished in 21.3 seconds.
+#>
+#> Chain 2 finished in 5.8 seconds.
+#> Chain 1 finished in 6.6 seconds.
 #>
 #> Both chains finished successfully.
-#> Mean chain execution time: 21.0 seconds.
-#> Total execution time: 21.4 seconds.
+#> Mean chain execution time: 6.2 seconds.
+#> Total execution time: 6.6 seconds.
 ```
 
 A summary of the model shows that males tend to have longer delays (the posterior mean of `sexMale` is 0.04) and greater delay variation (the posterior mean of `sigma_sexMale` is 0.02).
@@ -303,7 +305,7 @@ It is important to note that the estimates represent an average of the observed 
 summary(fit_sex)
 #>  Family: marginal_lognormal
 #>   Links: mu = identity; sigma = log
-#> Formula: delay_lwr | weights(n) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min) ~ sex
+#> Formula: delay_lwr | weights(n) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min) ~ 1 + sex
 #>          sigma ~ 1 + sex
 #>    Data: transformed_data (Number of observations: 584)
 #>   Draws: 2 chains, each with iter = 2000; warmup = 1000; thin = 1;
@@ -311,10 +313,10 @@ summary(fit_sex)
 #>
 #> Regression Coefficients:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept           1.63      0.01     1.61     1.65 1.00     1854     1306
-#> sigma_Intercept    -0.57      0.01    -0.60    -0.55 1.00     2412     1600
-#> sexMale             0.04      0.01     0.01     0.07 1.00     1932     1492
-#> sigma_sexMale       0.02      0.02    -0.02     0.06 1.00     2162     1381
+#> Intercept           1.63      0.01     1.61     1.65 1.00     2466     1479
+#> sigma_Intercept    -0.58      0.01    -0.60    -0.55 1.00     2305     1481
+#> sexMale             0.04      0.01     0.01     0.07 1.00     2370     1723
+#> sigma_sexMale       0.02      0.02    -0.02     0.06 1.00     2152     1510
 #>
 #> Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -345,12 +347,13 @@ fit_sex_district <- epidist(
   backend = "cmdstanr"
 )
 #> Running MCMC with 2 parallel chains...
-#> Chain 2 finished in 277.5 seconds.
-#> Chain 1 finished in 290.3 seconds.
+#>
+#> Chain 2 finished in 79.6 seconds.
+#> Chain 1 finished in 84.7 seconds.
 #>
 #> Both chains finished successfully.
-#> Mean chain execution time: 283.9 seconds.
-#> Total execution time: 290.4 seconds.
+#> Mean chain execution time: 82.2 seconds.
+#> Total execution time: 84.8 seconds.
 ```
 
 **As this is a longer running model (~ 2 minutes) we have reduced the number of iterations but for real world use cases this may not be sufficient.**
@@ -362,7 +365,7 @@ For this model, along with looking at the `summary()`, we may also use the `brms
 summary(fit_sex_district)
 #>  Family: marginal_lognormal
 #>   Links: mu = identity; sigma = log
-#> Formula: delay_lwr | weights(n) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min) ~ sex + (1 | district)
+#> Formula: delay_lwr | weights(n) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min) ~ 1 + sex + (1 | district)
 #>          sigma ~ 1 + sex + (1 | district)
 #>    Data: transformed_data (Number of observations: 1296)
 #>   Draws: 2 chains, each with iter = 1000; warmup = 500; thin = 1;
@@ -371,15 +374,15 @@ summary(fit_sex_district)
 #> Multilevel Hyperparameters:
 #> ~district (Number of levels: 14)
 #>                     Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> sd(Intercept)           0.16      0.04     0.10     0.26 1.00      287      334
-#> sd(sigma_Intercept)     0.20      0.06     0.13     0.33 1.01      240      272
+#> sd(Intercept)           0.16      0.04     0.10     0.25 1.01      198      233
+#> sd(sigma_Intercept)     0.20      0.05     0.13     0.34 1.01      180      424
 #>
 #> Regression Coefficients:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept           1.62      0.05     1.52     1.73 1.01      208      252
-#> sigma_Intercept    -0.67      0.06    -0.79    -0.57 1.00      276      422
-#> sexMale             0.04      0.01     0.02     0.07 1.00     1137      815
-#> sigma_sexMale       0.02      0.02    -0.02     0.06 1.00     1263      740
+#> Intercept           1.63      0.05     1.52     1.73 1.01      225      360
+#> sigma_Intercept    -0.67      0.06    -0.79    -0.56 1.00      235      396
+#> sexMale             0.04      0.01     0.01     0.07 1.00     1157      490
+#> sigma_sexMale       0.02      0.02    -0.01     0.06 1.00     1306      698
 #>
 #> Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -388,39 +391,39 @@ ranef(fit_sex_district)
 #> $district
 #> , , Intercept
 #>
-#>                   Estimate  Est.Error        Q2.5       Q97.5
-#> Bo             0.000435444 0.06088348 -0.12109725  0.12635936
-#> Bombali        0.262122333 0.04915757  0.16805341  0.36590605
-#> Bonthe        -0.013865147 0.12806424 -0.26301306  0.23648732
-#> Kailahun       0.002682374 0.05018158 -0.10031848  0.10947034
-#> Kambia        -0.054130240 0.06372515 -0.17344768  0.07256130
-#> Kenema        -0.245227482 0.05472105 -0.35593124 -0.13998063
-#> Koinadugu      0.187057348 0.07632733  0.04417153  0.34253770
-#> Kono          -0.074462344 0.05739603 -0.19233176  0.03456067
-#> Moyamba       -0.003316082 0.06370969 -0.12734753  0.12231912
-#> Port Loko      0.150994597 0.05053845  0.05218008  0.25942854
-#> Pujehun       -0.055873026 0.10047000 -0.27009790  0.13345330
-#> Tonkolili      0.086589128 0.05174677 -0.01528469  0.19444957
-#> Western Rural -0.016885602 0.05120606 -0.12052515  0.08448223
-#> Western Urban -0.147029751 0.05010690 -0.24866998 -0.04389046
+#>                    Estimate  Est.Error        Q2.5       Q97.5
+#> Bo            -0.0003672305 0.06184325 -0.11901623  0.12424863
+#> Bombali        0.2587953727 0.05194765  0.15281312  0.36423112
+#> Bonthe        -0.0186131505 0.12675674 -0.27923519  0.23149165
+#> Kailahun      -0.0004443498 0.05236431 -0.11007345  0.11019288
+#> Kambia        -0.0557922933 0.06704102 -0.18359130  0.07226908
+#> Kenema        -0.2481723677 0.05669695 -0.36174344 -0.13409895
+#> Koinadugu      0.1843853845 0.07655317  0.04439468  0.33726548
+#> Kono          -0.0767019215 0.06056156 -0.19280709  0.04785507
+#> Moyamba       -0.0075016000 0.06413346 -0.13476927  0.12614579
+#> Port Loko      0.1458962394 0.05210878  0.03914994  0.25419055
+#> Pujehun       -0.0574222580 0.09279959 -0.24693544  0.13118163
+#> Tonkolili      0.0838234024 0.05385798 -0.02482187  0.19466515
+#> Western Rural -0.0200310111 0.05315400 -0.12195883  0.09700464
+#> Western Urban -0.1490004622 0.05297131 -0.25945762 -0.04045037
 #>
 #> , , sigma_Intercept
 #>
-#>                  Estimate  Est.Error        Q2.5       Q97.5
-#> Bo             0.19412086 0.06990837  0.06386706  0.33324983
-#> Bombali       -0.22214341 0.06022252 -0.33515052 -0.09472961
-#> Bonthe        -0.13405741 0.22985842 -0.64071694  0.26990765
-#> Kailahun      -0.33102714 0.06576007 -0.46486520 -0.20290811
-#> Kambia         0.06324221 0.08003570 -0.08845973  0.22560241
-#> Kenema         0.11758957 0.06771467 -0.01445888  0.25304239
-#> Koinadugu      0.07518738 0.09710327 -0.11411968  0.27680653
-#> Kono           0.03815476 0.07323576 -0.10218529  0.18312958
-#> Moyamba        0.10316130 0.07612212 -0.03859924  0.25632108
-#> Port Loko     -0.01927734 0.06139071 -0.14042812  0.10660412
-#> Pujehun       -0.08194636 0.13992196 -0.34211119  0.21606928
-#> Tonkolili     -0.14760382 0.06368617 -0.26851921 -0.02566868
-#> Western Rural  0.07667745 0.06055470 -0.03324185  0.19790787
-#> Western Urban  0.27500923 0.05989511  0.16312849  0.39995647
+#>                  Estimate  Est.Error        Q2.5        Q97.5
+#> Bo             0.19526618 0.07808959  0.05288557  0.358379398
+#> Bombali       -0.22137964 0.06583391 -0.34659186 -0.101842970
+#> Bonthe        -0.14206946 0.19685161 -0.56886023  0.207649827
+#> Kailahun      -0.32927700 0.06892781 -0.46429071 -0.188940746
+#> Kambia         0.06450039 0.08485481 -0.09734668  0.237380129
+#> Kenema         0.11645572 0.07153226 -0.01279005  0.259414121
+#> Koinadugu      0.07725918 0.09787931 -0.12506091  0.258710102
+#> Kono           0.03407991 0.07741763 -0.11868069  0.181884043
+#> Moyamba        0.10044683 0.08031997 -0.05084683  0.266214673
+#> Port Loko     -0.01950238 0.06661304 -0.14260228  0.114068935
+#> Pujehun       -0.08755631 0.14192465 -0.37207008  0.195149731
+#> Tonkolili     -0.14828167 0.06972246 -0.27722676 -0.008644044
+#> Western Rural  0.07600609 0.06827517 -0.04960074  0.212430482
+#> Western Urban  0.27311826 0.06571099  0.15361755  0.403646157
 ```
 
 ## Posterior expectations {#posterior-expectation}
