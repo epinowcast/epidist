@@ -25,6 +25,8 @@ navbar:
         href: articles/left-truncation.html
       - text: Primary event distributions
         href: articles/primary-events.html
+      - text: When to use the latent model
+        href: articles/when-latent.html
       - text: Extending epidist
         href: articles/extending-epidist.html
       - text: Fitting to published estimates
