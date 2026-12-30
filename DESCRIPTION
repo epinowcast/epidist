@@ -72,7 +72,7 @@ Suggests:
     roxyglobals,
     scales (>= 1.3.0),
     spelling,
-    testthat (>= 3.0.0),
+    testthat (>= 3.2.0),
     tidybayes,
     withr
 Remotes:

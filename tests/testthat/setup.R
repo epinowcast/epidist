@@ -575,6 +575,14 @@ lockstep_estimates <- suppressMessages(as_epidist_estimates_data(
 # skipped and the tests that use them call `skip_if_no_fits()`. See #687.
 fits_available <- FALSE
 
+# Compile each distinct Stan model once in a test run, as many fits and Stan
+# function checks share their code. The tests of recompiling mock `brm()`, so
+# they do not depend on this.
+local_mocked_bindings(
+  stan_model = once(rstan::stan_model),
+  .package = "rstan", .env = teardown_env()
+)
+
 if (not_on_cran()) {
   set.seed(1)
   cli::cli_alert_info("Compiling the latent model")
