@@ -82,6 +82,13 @@
 
 ### Bug fixes
 
+- The function from
+  [`epidist_gen_posterior_epred()`](https://epidist.epinowcast.org/dev/reference/epidist_gen_posterior_epred.md)
+  works when it is called on the output of
+  [`brms::prepare_predictions()`](https://paulbuerkner.com/brms/reference/prepare_predictions.html).
+  Before, it gave an error for a lognormal delay and an unevaluated
+  object for the others
+  ([\#463](https://github.com/epinowcast/epidist/issues/463)).
 - [`posterior_epred()`](https://mc-stan.org/rstantools/reference/posterior_epred.html),
   [`fitted()`](https://rdrr.io/r/stats/fitted.values.html),
   [`predictive_error()`](https://mc-stan.org/rstantools/reference/predictive_error.html)

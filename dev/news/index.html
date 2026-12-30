@@ -86,7 +86,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
-<ul><li>
+<ul><li>The function from <code><a href="../reference/epidist_gen_posterior_epred.html">epidist_gen_posterior_epred()</a></code> works when it is called on the output of <code><a href="https://paulbuerkner.com/brms/reference/prepare_predictions.html" class="external-link">brms::prepare_predictions()</a></code>. Before, it gave an error for a lognormal delay and an unevaluated object for the others (<a href="https://github.com/epinowcast/epidist/issues/463" class="external-link">#463</a>).</li>
+<li>
 <code><a href="https://mc-stan.org/rstantools/reference/posterior_epred.html" class="external-link">posterior_epred()</a></code>, <code><a href="https://rdrr.io/r/stats/fitted.values.html" class="external-link">fitted()</a></code>, <code><a href="https://mc-stan.org/rstantools/reference/predictive_error.html" class="external-link">predictive_error()</a></code> and <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> leave out the rows named by <code><a href="../reference/epidist_excluded_rows.html">epidist_excluded_rows()</a></code>, as <code><a href="https://mc-stan.org/rstantools/reference/posterior_predict.html" class="external-link">posterior_predict()</a></code> does. Before, the first two kept them and <code><a href="https://rdrr.io/r/stats/residuals.html" class="external-link">residuals()</a></code> stopped with an error (<a href="https://github.com/epinowcast/epidist/issues/868" class="external-link">#868</a>).</li>
 <li>
 <code><a href="../reference/epidist_stancode.html">epidist_stancode()</a></code> works without a <code>formula</code>, which it takes as <code>mu ~ 1</code>. Before, the latent model gave an error (<a href="https://github.com/epinowcast/epidist/issues/853" class="external-link">#853</a>).</li>
