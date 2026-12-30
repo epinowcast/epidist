@@ -355,8 +355,8 @@ summary(fit_meta_summary)
 #>
 #> Regression Coefficients:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept           1.82      0.02     1.79     1.85 1.00      915      765
-#> sigma_Intercept    -0.74      0.02    -0.78    -0.69 1.00      774      619
+#> Intercept           1.81      0.01     1.79     1.84 1.00      869      598
+#> sigma_Intercept    -0.74      0.02    -0.78    -0.70 1.00      787      726
 #>
 #> Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -376,8 +376,8 @@ delay_parameter_draws(fit_meta_summary) |>
 #> # A tibble: 2 × 7
 #>   parameter value .lower .upper .width .point .interval
 #>   <chr>     <dbl>  <dbl>  <dbl>  <dbl> <chr>  <chr>
-#> 1 mu        1.82   1.79   1.85    0.95 median qi
-#> 2 sigma     0.477  0.458  0.499   0.95 median qi
+#> 1 mu        1.81   1.79   1.84    0.95 median qi
+#> 2 sigma     0.476  0.458  0.498   0.95 median qi
 ```
 
 Even though every study is individually biased, the meta model recovers the simulated log mean of 1.8 and log standard deviation of 0.5 closely.
@@ -410,7 +410,7 @@ fit_meta_summary_study <- epidist(
 fit_meta_summary_study
 #>  Family: meta_lognormal
 #>   Links: mu = identity; sigma = log
-#> Formula: delay_lwr | weights(n) + vint(obs_type, study_n, trunc_adjusted, cens_adjusted, trunc_design, group_start, group_len, chol_start, n_quad, growth_known) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min, report_se, quantile_p, growth_rate) ~ (1 | study)
+#> Formula: delay_lwr | weights(n) + vint(obs_type, study_n, trunc_adjusted, cens_adjusted, trunc_design, group_start, group_len, chol_start, n_quad, growth_known) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min, report_se, quantile_p, growth_rate) ~ 1 + (1 | study)
 #>          sigma ~ 1 + (1 | study)
 #>    Data: transformed_data (Number of observations: 10)
 #>   Draws: 2 chains, each with iter = 1000; warmup = 500; thin = 1;
@@ -419,13 +419,13 @@ fit_meta_summary_study
 #> Multilevel Hyperparameters:
 #> ~study (Number of levels: 10)
 #>                     Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> sd(Intercept)           0.03      0.02     0.00     0.09 1.02      220      494
-#> sd(sigma_Intercept)     0.08      0.05     0.00     0.21 1.00      297      444
+#> sd(Intercept)           0.03      0.03     0.00     0.10 1.00      256      175
+#> sd(sigma_Intercept)     0.08      0.06     0.00     0.22 1.01      163      213
 #>
 #> Regression Coefficients:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept           1.82      0.02     1.78     1.86 1.00      868      676
-#> sigma_Intercept    -0.72      0.04    -0.81    -0.62 1.00      644      583
+#> Intercept           1.82      0.02     1.77     1.86 1.00      750      578
+#> sigma_Intercept    -0.72      0.05    -0.81    -0.62 1.00      406      461
 #>
 #> Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -538,8 +538,8 @@ summary(fit_meta_wrong_flags)
 #>
 #> Regression Coefficients:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept           1.76      0.01     1.74     1.79 1.00      597      589
-#> sigma_Intercept    -0.83      0.02    -0.87    -0.79 1.00      732      604
+#> Intercept           1.76      0.01     1.74     1.79 1.00      716      596
+#> sigma_Intercept    -0.83      0.02    -0.87    -0.79 1.00      663      592
 #>
 #> Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -600,8 +600,8 @@ summary(fit_meta_mixed)
 #>
 #> Regression Coefficients:
 #>                 Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept           1.82      0.01     1.79     1.84 1.00      975      632
-#> sigma_Intercept    -0.73      0.02    -0.76    -0.69 1.00      943      541
+#> Intercept           1.82      0.01     1.79     1.85 1.00      755      597
+#> sigma_Intercept    -0.73      0.02    -0.77    -0.69 1.00      916      598
 #>
 #> Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -879,18 +879,18 @@ epidist_prior(
   formula = epidist_formula(ebola_meta, ebola_family, formula = ebola_formula),
   prior = ebola_prior
 )
-#>                 prior     class coef group resp  dpar nlpar   lb   ub source
-#>  normal(log(10), 0.5) Intercept                             <NA> <NA>   user
-#>       normal(0, 0.25)        sd                             <NA> <NA>   user
-#>       normal(0, 0.25)        sd                 shape       <NA> <NA>   user
-#>   normal(log(2), 0.5) Intercept                 shape       <NA> <NA>   user
-#>        normal(0, 0.5)         b                             <NA> <NA>   user
-#>   tag
-#>  <NA>
-#>  <NA>
-#>  <NA>
-#>  <NA>
-#>  <NA>
+#>                 prior     class coef group resp  dpar nlpar   lb   ub tag
+#>  normal(log(10), 0.5) Intercept                             <NA> <NA>
+#>       normal(0, 0.25)        sd                             <NA> <NA>
+#>       normal(0, 0.25)        sd                 shape       <NA> <NA>
+#>   normal(log(2), 0.5) Intercept                 shape       <NA> <NA>
+#>        normal(0, 0.5)         b                             <NA> <NA>
+#>  source
+#>    user
+#>    user
+#>    user
+#>    user
+#>    user
 ```
 
 `init = 0.5` is passed for the same reason as above.
@@ -915,7 +915,7 @@ fit_ebola <- epidist(
 summary(fit_ebola)
 #>  Family: meta_gamma
 #>   Links: mu = log; shape = log
-#> Formula: delay_lwr | weights(n) + vint(obs_type, study_n, trunc_adjusted, cens_adjusted, trunc_design, group_start, group_len, chol_start, n_quad, growth_known) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min, report_se, quantile_p, growth_rate) ~ phase + (1 | study)
+#> Formula: delay_lwr | weights(n) + vint(obs_type, study_n, trunc_adjusted, cens_adjusted, trunc_design, group_start, group_len, chol_start, n_quad, growth_known) + vreal(relative_obs_time, pwindow, swindow, delay_upr, delay_min, report_se, quantile_p, growth_rate) ~ 1 + phase + (1 | study)
 #>          shape ~ 1 + (1 | study)
 #>    Data: transformed_data (Number of observations: 29)
 #>   Draws: 2 chains, each with iter = 1000; warmup = 500; thin = 1;
@@ -924,15 +924,15 @@ summary(fit_ebola)
 #> Multilevel Hyperparameters:
 #> ~study (Number of levels: 29)
 #>                     Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> sd(Intercept)           0.14      0.03     0.08     0.21 1.01      251      629
-#> sd(shape_Intercept)     0.52      0.10     0.35     0.74 1.00      385      623
+#> sd(Intercept)           0.14      0.03     0.08     0.22 1.00      362      519
+#> sd(shape_Intercept)     0.52      0.10     0.35     0.76 1.00      570      727
 #>
 #> Regression Coefficients:
 #>                     Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
-#> Intercept               2.24      0.06     2.12     2.36 1.00      534      616
-#> shape_Intercept         1.27      0.15     0.97     1.58 1.00      487      543
-#> phaseduringoutbreak     0.06      0.13    -0.19     0.32 1.01      576      401
-#> phaseunrecorded        -0.01      0.07    -0.16     0.13 1.00      569      480
+#> Intercept               2.24      0.06     2.12     2.36 1.00      438      415
+#> shape_Intercept         1.26      0.14     0.97     1.56 1.00      530      493
+#> phaseduringoutbreak     0.06      0.12    -0.19     0.29 1.01      569      496
+#> phaseunrecorded        -0.01      0.08    -0.16     0.13 1.01      410      610
 #>
 #> Draws were sampled using sample(hmc). For each parameter, Bulk_ESS
 #> and Tail_ESS are effective sample size measures, and Rhat is the potential
@@ -970,10 +970,10 @@ population_draws |>
 #> # A tibble: 4 × 7
 #>   parameter value .lower .upper .width .point .interval
 #>   <chr>     <dbl>  <dbl>  <dbl>  <dbl> <chr>  <chr>
-#> 1 mean       9.36   8.30  10.6    0.95 median qi
-#> 2 scale      2.64   1.90   3.65   0.95 median qi
-#> 3 sd         4.96   4.08   5.98   0.95 median qi
-#> 4 shape      3.55   2.63   4.88   0.95 median qi
+#> 1 mean       9.38   8.31  10.6    0.95 median qi
+#> 2 scale      2.65   1.92   3.65   0.95 median qi
+#> 3 sd         4.99   4.13   6.02   0.95 median qi
+#> 4 shape      3.52   2.64   4.77   0.95 median qi
 ```
 
 The phase bias is the contrast between each phase and the retrospective reference.
@@ -991,8 +991,8 @@ phase_ratio <- marginaleffects::comparisons(
 phase_ratio
 #>
 #>                         Contrast Estimate 2.5 % 97.5 %
-#>  during outbreak / post outbreak    1.064 0.831   1.37
-#>  unrecorded / post outbreak         0.988 0.854   1.14
+#>  during outbreak / post outbreak    1.062 0.826   1.34
+#>  unrecorded / post outbreak         0.989 0.854   1.14
 #>
 #> Term: phase
 #> Type: response
@@ -1004,8 +1004,8 @@ marginaleffects::get_draws(phase_ratio) |>
     .by = "contrast"
   )
 #>                          contrast P(shorter) P(shorter by over 10%)
-#> 1 during outbreak / post outbreak      0.302                  0.095
-#> 2      unrecorded / post outbreak      0.571                  0.097
+#> 1 during outbreak / post outbreak      0.311                  0.085
+#> 2      unrecorded / post outbreak      0.553                  0.106
 ```
 
 ## Does any one study drive the estimate? {#leave-one-out}
@@ -1040,16 +1040,16 @@ ebola_leave_one_out |>
 #> # A tibble: 10 × 5
 #>    study            summary difference difference_lower difference_upper
 #>    <chr>            <chr>        <dbl>            <dbl>            <dbl>
-#>  1 Faye 2015 (b)    mean       0.00792           -1.11             1.35
-#>  2 Faye 2015 (b)    sd         0.0249            -0.812            1.13
-#>  3 Aylward 2014     mean      -0.0287            -1.27             1.09
-#>  4 Aylward 2014     sd        -0.299             -1.07             0.581
-#>  5 Miglietta 2019   mean       0.0566            -1.08             1.24
-#>  6 Miglietta 2019   sd        -0.0443            -0.941            0.928
-#>  7 Rosello 2015 (1) mean      -0.0238            -1.20             1.41
-#>  8 Rosello 2015 (1) sd         0.0115            -0.956            1.20
-#>  9 Khan 1999        mean      -0.134             -1.41             1.24
-#> 10 Khan 1999        sd        -0.0439            -0.927            1.08
+#>  1 Faye 2015 (b)    mean       -0.0430           -1.07             1.22
+#>  2 Faye 2015 (b)    sd         -0.0446           -0.810            0.887
+#>  3 Aylward 2014     mean       -0.0140           -1.10             1.31
+#>  4 Aylward 2014     sd         -0.281            -1.06             0.613
+#>  5 Miglietta 2019   mean        0.0165           -1.00             1.03
+#>  6 Miglietta 2019   sd         -0.0958           -0.981            1.04
+#>  7 Rosello 2015 (1) mean        0.0276           -1.18             1.46
+#>  8 Rosello 2015 (1) sd          0.0150           -0.944            1.19
+#>  9 Khan 1999        mean       -0.0923           -1.27             1.08
+#> 10 Khan 1999        sd         -0.0784           -1.00             1.01
 ```
 
 
@@ -1133,8 +1133,8 @@ bind_rows(
 #>   source                          mean                sd
 #>   <chr>                           <chr>               <chr>
 #> 1 as reported by Rosello 2015 (3) 11.37               5.41
-#> 2 Rosello 2015 (3), study level   10.65 (9.29, 12.51) 5.22 (4.07, 7.11)
-#> 3 meta model, population level    9.36 (8.30, 10.61)  4.96 (4.08, 5.98)
+#> 2 Rosello 2015 (3), study level   10.67 (9.39, 12.29) 5.21 (4.06, 6.97)
+#> 3 meta model, population level    9.38 (8.31, 10.56)  4.99 (4.13, 6.02)
 #> 4 re-analysis of the line list    11.76 (9.31, 15.06) 6.57 (4.88, 9.44)
 ```
 
