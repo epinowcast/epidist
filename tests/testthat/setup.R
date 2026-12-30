@@ -632,7 +632,7 @@ if (fits_available) {
     cores = 2,
     silent = 2,
     refresh = 0,
-    iter = 1000
+    iter = 2000
   )
 
   cli::cli_alert_info(

@@ -852,9 +852,14 @@ test_that("epidist.epidist_meta_model with an expgrowth primary event recovers t
     simulate_secondary(meanlog = meanlog, sdlog = sdlog) |>
     simulate_dates(outbreak_start_date = as.Date("2024-01-01"))
   linelist <- suppressMessages(as_epidist_linelist_data(obs))
+  growth_prior <- brms::prior(
+    normal(0.5, 0.1),
+    class = "Intercept", dpar = "pgrowth"
+  )
   fit_meta_growth <- suppressMessages(epidist(
     data = as_epidist_meta_model(linelist, primary = "expgrowth"),
     formula = bf(mu ~ 1, pgrowth ~ 1),
+    prior = growth_prior,
     seed = 1,
     chains = 2,
     cores = 2,
@@ -865,6 +870,7 @@ test_that("epidist.epidist_meta_model with an expgrowth primary event recovers t
   fit_marginal_growth <- suppressMessages(epidist(
     data = as_epidist_marginal_model(linelist, primary = "expgrowth"),
     formula = bf(mu ~ 1, pgrowth ~ 1),
+    prior = growth_prior,
     seed = 1,
     chains = 2,
     cores = 2,
