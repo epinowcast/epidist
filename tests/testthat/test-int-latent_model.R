@@ -178,6 +178,18 @@ test_that("epidist.epidist_latent_model recovers a sex effect", { # nolint: line
   expect_convergence(fit_sex)
 })
 
+test_that("the latent model refits to some of its rows when windows overlap", {
+  skip_on_cran()
+  skip_if_no_fits()
+  rows <- fit_overlap$data[-(1:10), ]
+  refit <- update(
+    fit_overlap,
+    newdata = rows, chains = 1, iter = 500, seed = 1, refresh = 0
+  )
+  expect_identical(nrow(refit$data), nrow(rows))
+  expect_identical(as.integer(brms::ndraws(refit)), 250L)
+})
+
 test_that("the latent and marginal models agree when censoring windows overlap", { # nolint: line_length_linter.
   # Note: this test is stochastic. See note at the top of this script
   # The latent model bounds the primary event offset by the sampled secondary

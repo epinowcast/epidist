@@ -221,3 +221,48 @@ test_that("a second update keeps the priors of the first and the defaults", {
     prior = sigma
   )
 })
+
+test_that("the latent model has the overlaps of the rows it is fitted to", {
+  # The windows of the first rows overlap in some and not in others, so
+  # leaving them out moves the rest.
+  dropped <- 1:10
+  kept <- prep_obs_overlap[-dropped, ]
+  kept$.row_id <- seq_len(nrow(kept))
+  first <- brms::standata(empty_fit(kept))
+
+  # An update() to some of the rows, as in kfold().
+  fit <- empty_fit(prep_obs_overlap)
+  refit <- capture_recompile(fit, newdata = fit$data[-dropped, ])$seen$args
+  refit <- brms::make_standata(
+    refit$formula,
+    data = refit$data, stanvars = refit$stanvars
+  )
+  expect_equal(refit, first, ignore_attr = TRUE)
+
+  # Rows left out of the model data before the fit.
+  subset <- brms::standata(empty_fit(prep_obs_overlap[-dropped, ]))
+  expect_equal(subset, first, ignore_attr = TRUE)
+
+  # Rows brms drops as a covariate is missing.
+  model <- prep_obs_overlap
+  model$x <- rep_len(0:1, nrow(model))
+  kept$x <- model$x[-dropped]
+  model$x[dropped] <- NA
+  missing <- suppressWarnings(empty_fit(model, formula = mu ~ x))
+  first <- empty_fit(kept, formula = mu ~ x)
+  expect_equal(
+    brms::standata(missing), brms::standata(first),
+    ignore_attr = TRUE
+  )
+})
+
+test_that("update() uses the stanvars it is given", {
+  # A package that extends epidist can rebuild them for the new data.
+  fit <- empty_fit(prep_obs_overlap)
+  own <- fit$stanvars + brms::stanvar(3, name = "extra", scode = "int extra;")
+  args <- capture_recompile(
+    fit,
+    newdata = fit$data[-(1:10), ], stanvars = own
+  )$seen$args
+  expect_identical(args$stanvars, own)
+})
