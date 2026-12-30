@@ -1326,7 +1326,7 @@ epidist_transform_data_model.epidist_meta_model <- function(
 epidist_stancode.epidist_meta_model <- function(
   data,
   family = epidist_family(data),
-  formula = epidist_formula(data),
+  formula = epidist_formula(data, family, mu ~ 1),
   ...
 ) {
   assert_epidist.epidist_meta_model(data)

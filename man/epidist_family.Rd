@@ -56,6 +56,7 @@ epidist_family(family = lognormal())$dpars
 }
 \seealso{
 Other family:
+\code{\link[=epidist_brmsfamily]{epidist_brmsfamily()}},
 \code{\link[=epidist_family_model]{epidist_family_model()}},
 \code{\link[=epidist_family_model.default]{epidist_family_model.default()}},
 \code{\link[=epidist_family_param]{epidist_family_param()}},

@@ -89,6 +89,30 @@
   return(out)
 }
 
+#' Convert a family to a `brms` family
+#'
+#' Gives a family as the `brmsfamily` object [epidist_family()] starts from,
+#' without the distributional parameters and Stan parameterisation that
+#' [epidist_family()] adds. Packages that build their own models on `epidist`
+#' can use it to attach further elements to a family, which a name or a
+#' function cannot hold.
+#'
+#' @param family A family function, such as [brms::lognormal()], a `brms` or
+#'  `stats` family, or the name of a `brms` or `epidist` family, such as
+#'  `"gengamma"`.
+#'
+#' @family family
+#' @returns A `brmsfamily` object, with the link of `family` where it has one.
+#'  A `brmsfamily` is returned unchanged.
+#'
+#' @export
+#' @examples
+#' epidist_brmsfamily("lognormal")
+#' epidist_brmsfamily(Gamma(link = "log"))
+epidist_brmsfamily <- function(family) {
+  return(.validate_family(family))
+}
+
 #' Check that a family is one the `epidist` helpers support
 #'
 #' @param family A `brmsfamily` object.

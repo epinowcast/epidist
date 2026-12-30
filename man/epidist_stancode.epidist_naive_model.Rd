@@ -7,7 +7,7 @@
 \method{epidist_stancode}{epidist_naive_model}(
   data,
   family = epidist_family(data),
-  formula = epidist_formula(data),
+  formula = epidist_formula(data, family, mu ~ 1),
   ...
 )
 }

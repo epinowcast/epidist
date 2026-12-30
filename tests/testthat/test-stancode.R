@@ -267,3 +267,27 @@ test_that("epidist() passes the merged prior to epidist_stancode()", { # nolint:
   expect_s3_class(seen$prior, "brmsprior")
   expect_identical(seen$prior, merged)
 })
+
+test_that("epidist_stancode takes mu ~ 1 as the default formula", {
+  models <- list(
+    prep_obs, prep_naive_obs, prep_marginal_obs, prep_meta_individual
+  )
+  for (model in models) {
+    family <- epidist_family(model)
+    formula <- epidist_formula(model, family, mu ~ 1)
+    expect_equal(
+      epidist_stancode(model), epidist_stancode(model, family, formula),
+      ignore_formula_env = TRUE
+    )
+    # The default of each method can be evaluated.
+    method <- utils::getS3method("epidist_stancode", class(model)[1])
+    env <- list2env(
+      list(data = model, family = family),
+      parent = asNamespace("epidist")
+    )
+    expect_equal(
+      eval(formals(method)$formula, env), formula,
+      ignore_formula_env = TRUE
+    )
+  }
+})

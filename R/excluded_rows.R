@@ -1,6 +1,7 @@
 #' Rows a model type leaves out of its pointwise summaries
 #'
-#' This function is used by the `log_lik()`, `posterior_predict()` and
+#' This function is used by the `log_lik()`, `posterior_predict()`,
+#' `posterior_epred()`, `fitted()`, `predictive_error()`, `residuals()` and
 #' `pp_check()` methods for fits from [epidist()] to drop rows of the data
 #' that are not observations. The default method leaves out none.
 #'
@@ -101,6 +102,110 @@ log_lik.epidist_fit <- function(object, newdata = NULL, ...) {
 posterior_predict.epidist_fit <- function(object, newdata = NULL, ...) {
   out <- NextMethod()
   return(.drop_excluded_cols(out, .excluded_rows(object, newdata)))
+}
+
+#' Expected values of a fit from [epidist()]
+#'
+#' Call the `brms` methods and leave out the rows the model type does not
+#' count as observations (see [epidist_excluded_rows()]). All rows are kept
+#' with `dpar` or `nlpar`, as a model can use those rows to evaluate a
+#' parameter.
+#'
+#' @inheritParams log_lik.epidist_fit
+#' @param dpar,nlpar The distributional or non-linear parameter to return in
+#'   place of the expected values, as in [brms::posterior_epred()].
+#' @param summary Whether to summarise the draws, as in
+#'   [brms::fitted.brmsfit()].
+#' @param ... Passed to the `brms` method.
+#' @family fit
+#' @returns As [brms::posterior_epred()] and [brms::fitted.brmsfit()],
+#'   without the left out rows.
+#' @importFrom brms posterior_epred
+#' @export
+posterior_epred.epidist_fit <- function(object, newdata = NULL, dpar = NULL,
+                                        nlpar = NULL, ...) {
+  out <- NextMethod()
+  if (!is.null(dpar) || !is.null(nlpar)) {
+    return(out)
+  }
+  return(.drop_excluded_cols(out, .excluded_rows(object, newdata)))
+}
+
+#' @rdname posterior_epred.epidist_fit
+#' @importFrom stats fitted
+#' @export
+fitted.epidist_fit <- function(object, newdata = NULL, dpar = NULL,
+                               nlpar = NULL, summary = TRUE, ...) {
+  out <- NextMethod()
+  excluded <- .excluded_rows(object, newdata)
+  if (!is.null(dpar) || !is.null(nlpar) || length(excluded) == 0) {
+    return(out)
+  }
+  # A summary has a row for each row of the data, and draws have a column.
+  if (isTRUE(summary)) {
+    return(out[-excluded, , drop = FALSE])
+  }
+  return(.drop_excluded_cols(out, excluded))
+}
+
+#' Errors of the predictions of a fit from [epidist()]
+#'
+#' As [brms::predictive_error()] and [brms::residuals.brmsfit()]. When the
+#' model type leaves rows out (see [epidist_excluded_rows()]), the errors are
+#' those of the rows that are kept.
+#'
+#' @inheritParams log_lik.epidist_fit
+#' @param method The method that gives the predictions,
+#'   `"posterior_predict"`, the default, or `"posterior_epred"`.
+#' @param type The type of residuals, `"ordinary"`, the default, or
+#'   `"pearson"`, which divides them by the standard deviation of the
+#'   predictions.
+#' @param summary Whether to summarise the draws.
+#' @param robust Whether to summarise with the median and the median absolute
+#'   deviation in place of the mean and standard deviation.
+#' @param probs The quantiles of the summary.
+#' @param ... Passed to the `brms` method, or to `method` when rows are left
+#'   out.
+#' @family fit
+#' @returns As the `brms` methods, without the left out rows.
+#' @importFrom brms predictive_error
+#' @export
+predictive_error.epidist_fit <- function(object, newdata = NULL,
+                                         method = "posterior_predict", ...) {
+  excluded <- .excluded_rows(object, newdata)
+  if (length(excluded) == 0) {
+    return(NextMethod())
+  }
+  method <- match.arg(method, c("posterior_predict", "posterior_epred"))
+  predict_fn <- switch(method,
+    posterior_predict = brms::posterior_predict,
+    posterior_epred = brms::posterior_epred
+  )
+  y <- brms::get_y(object, newdata = newdata)[-excluded]
+  return(-sweep(predict_fn(object, newdata = newdata, ...), 2, y))
+}
+
+#' @rdname predictive_error.epidist_fit
+#' @importFrom stats residuals
+#' @export
+residuals.epidist_fit <- function(object, newdata = NULL,
+                                  method = "posterior_predict",
+                                  type = c("ordinary", "pearson"),
+                                  summary = TRUE, robust = FALSE,
+                                  probs = c(0.025, 0.975), ...) {
+  if (length(.excluded_rows(object, newdata)) == 0) {
+    return(NextMethod())
+  }
+  type <- match.arg(type)
+  out <- predictive_error(object, newdata = newdata, method = method, ...)
+  if (type == "pearson") {
+    predicted <- brms::posterior_predict(object, newdata = newdata, ...)
+    out <- sweep(out, 2, apply(predicted, 2, stats::sd), "/")
+  }
+  if (isTRUE(summary)) {
+    out <- brms::posterior_summary(out, probs = probs, robust = robust)
+  }
+  return(out)
 }
 
 #' Posterior predictive checks of a fit from [epidist()]

@@ -19,7 +19,8 @@ class of the model type's family.}
 An integer vector of rows of \code{data} to leave out.
 }
 \description{
-This function is used by the \code{log_lik()}, \code{posterior_predict()} and
+This function is used by the \code{log_lik()}, \code{posterior_predict()},
+\code{posterior_epred()}, \code{fitted()}, \code{predictive_error()}, \code{residuals()} and
 \code{pp_check()} methods for fits from \code{\link[=epidist]{epidist()}} to drop rows of the data
 that are not observations. The default method leaves out none.
 }
@@ -43,8 +44,10 @@ Other fit:
 \code{\link[=epidist_fit_args]{epidist_fit_args()}},
 \code{\link[=epidist_fit_args.default]{epidist_fit_args.default()}},
 \code{\link[=log_lik.epidist_fit]{log_lik.epidist_fit()}},
+\code{\link[=posterior_epred.epidist_fit]{posterior_epred.epidist_fit()}},
 \code{\link[=posterior_predict.epidist_fit]{posterior_predict.epidist_fit()}},
 \code{\link[=pp_check.epidist_fit]{pp_check.epidist_fit()}},
+\code{\link[=predictive_error.epidist_fit]{predictive_error.epidist_fit()}},
 \code{\link[=update.epidist_fit]{update.epidist_fit()}}
 }
 \concept{fit}

@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref }}
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
 
 name: R-CMD-check
@@ -58,6 +58,15 @@ jobs:
           # RcppEigen 0.5 breaks rstan compiles with AVX (stan-dev/rstan#1204).
           extra-packages: any::rcmdcheck, RcppEigen@0.3.4.0.2
           needs: check
+
+      # Debug symbols make up most of the size of a compiled Stan model, and
+      # the tests keep many models in memory at once.
+      - name: Compile Stan models without debug symbols
+        run: |
+          makevars="${RUNNER_TEMP//\\//}/Makevars"
+          echo "CXX17FLAGS += -g0" > "$makevars"
+          echo "R_MAKEVARS_USER=$makevars" >> "$GITHUB_ENV"
+        shell: bash
 
       - uses: r-lib/actions/check-r-package@v2
         with:

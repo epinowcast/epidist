@@ -2,6 +2,8 @@
 
 ## New features
 
+- `epidist_brmsfamily()` converts a family name, function or `stats` family to a `brms` family, for packages that attach their own elements to a family (#854).
+- `epidist_family_dpars()` gives the `brms` parameters of a lognormal, gamma, Weibull or exponential delay from its mean and standard deviation (#851).
 - `epidist_family()` takes `data = NULL` to resolve a family's distributional parameters, links and Stan parameterisation without a model, for packages that build their own models on the `epidist` families.
 - `add_summaries()` summarises the exponential family analytically rather than by simulation.
 - `theme_epidist()`, `epidist_palette()` and `scale_colour_epidist()` (or `scale_color_epidist()`) export the theme, palette and colour scale the package plots use, so packages extending `epidist` can draw plots in the same style.
@@ -16,6 +18,10 @@ Packages with their own custom family can add a method for it, so that `delay_su
 
 ## Bug fixes
 
+- `posterior_epred()`, `fitted()`, `predictive_error()` and `residuals()` leave out the rows named by `epidist_excluded_rows()`, as `posterior_predict()` does.
+Before, the first two kept them and `residuals()` stopped with an error (#868).
+- `epidist_stancode()` works without a `formula`, which it takes as `mu ~ 1`.
+Before, the latent model gave an error (#853).
 - The growth rate `pgrowth` has a `normal(0, 0.25)` prior by default in every model fitted with `primary = "expgrowth"`.
 Before, it was flat unless the model had summary rows, and a fit could take very long (#874).
 - `plot_delays()` stops for a fit of a model from another package, whose response may not be a delay.
