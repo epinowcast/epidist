@@ -36,7 +36,9 @@ as_epidist_latent_model <- function(data, ...) {
 #' @param primary The distribution of the primary event within its
 #'  censoring window. `"uniform"`, the default, assumes it is equally
 #'  likely at any point. `"expgrowth"` tilts it, with the growth rate
-#'  estimated as the `pgrowth` distributional parameter.
+#'  estimated as the `pgrowth` distributional parameter. Its default prior is
+#'  `normal(0, 0.25)` per day. Give your own where the rate is known from case
+#'  counts.
 #'
 #' @param ... Not used in this method.
 #'
@@ -102,7 +104,9 @@ as_epidist_latent_model.epidist_linelist_data <- function(
 #' @param primary The distribution of the primary event within its censoring
 #'  window. `"uniform"`, the default, assumes it is equally likely at any
 #'  point. `"expgrowth"` tilts it, with the growth rate estimated as the
-#'  `pgrowth` distributional parameter.
+#'  `pgrowth` distributional parameter. Its default prior is
+#'  `normal(0, 0.25)` per day. Give your own where the rate is known from case
+#'  counts.
 #'
 #' @param ... Not used in this method.
 #' @method as_epidist_latent_model epidist_aggregate_data
@@ -137,7 +141,9 @@ as_epidist_latent_model.epidist_aggregate_data <- function(
 #' @param primary The distribution of the primary event within its censoring
 #'  window. `"uniform"`, the default, assumes it is equally likely at any
 #'  point. `"expgrowth"` tilts it, with the growth rate estimated as the
-#'  `pgrowth` distributional parameter.
+#'  `pgrowth` distributional parameter. Its default prior is
+#'  `normal(0, 0.25)` per day. Give your own where the rate is known from case
+#'  counts.
 #'
 #'
 #' @param ... Additional arguments passed to methods.
@@ -261,7 +267,9 @@ epidist_formula_model.epidist_latent_model <- function(
 #' Model specific prior distributions for latent models
 #'
 #' Defines prior distributions for the latent model parameters `pwindow_raw` and
-#' `swindow_raw` which control the width of the observation windows.
+#' `swindow_raw` which control the width of the observation windows. With
+#' `primary = "expgrowth"` the growth rate `pgrowth` gets the same prior as in
+#' the marginal model, see [epidist_model_prior.epidist_marginal_model()].
 #'
 #' @inheritParams epidist
 #'
@@ -282,7 +290,7 @@ epidist_model_prior.epidist_latent_model <- function(data, formula, ...) {
       dpar = "swindow_raw",
       check = FALSE
     )
-  return(priors)
+  return(c(priors, .growth_prior(formula)))
 }
 
 # nolint start: object_length_linter.

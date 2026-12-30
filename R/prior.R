@@ -272,6 +272,44 @@ epidist_model_prior.default <- function(data, formula, ...) {
   return(NULL)
 }
 
+#' Model specific prior distributions for the marginal model
+#'
+#' With `primary = "expgrowth"` the coefficients and intercept of the growth
+#' rate `pgrowth` get a `normal(0, 0.25)` prior per day. The `brms` default is
+#' flat, and delays say little about the rate, so a fit could otherwise reach
+#' rates no epidemic has. A rate estimated from case counts makes a better
+#' prior where there is one. No other priors are added.
+#'
+#' @inheritParams epidist
+#' @method epidist_model_prior epidist_marginal_model
+#' @family prior
+#' @family marginal_model
+#' @returns A `brmsprior` object, or `NULL` when the model adds no priors.
+#'
+#' @export
+epidist_model_prior.epidist_marginal_model <- function(data, formula, ...) {
+  return(.growth_prior(formula))
+}
+
+#' Prior distributions for an estimated growth rate
+#'
+#' @param formula A `brmsformula` object whose `family$dpars` say whether
+#'  the model estimates `pgrowth`.
+#'
+#' @returns A `brmsprior` object, or `NULL` where the model has no `pgrowth`
+#'  parameter.
+#'
+#' @keywords internal
+.growth_prior <- function(formula) {
+  if (!"pgrowth" %in% formula$family$dpars) {
+    return(NULL)
+  }
+  return(
+    set_prior("normal(0, 0.25)", class = "b", dpar = "pgrowth") +
+      set_prior("normal(0, 0.25)", class = "Intercept", dpar = "pgrowth")
+  )
+}
+
 #' Model specific prior distributions for the meta model
 #'
 #' The response column of a meta model is a placeholder on every summary row,
@@ -289,8 +327,8 @@ epidist_model_prior.default <- function(data, formula, ...) {
 #' studies disagree. The prior is added where `mu` is on the log scale, which
 #' is the lognormal family, whose `mu` is the log of the median under an
 #' identity link, and any family with a log link. Nothing is added for other
-#' links, and a model with individual level rows only adds no prior, so the
-#' family or `brms` default applies as it does for the marginal model.
+#' links or for a model with individual level rows only, so the family or
+#' `brms` default applies as it does for the marginal model.
 #'
 #' The between study spread of any group level term, such as `(1 | study)`,
 #' gets a half normal prior with a standard deviation of 0.25 on the scale of
@@ -299,11 +337,11 @@ epidist_model_prior.default <- function(data, formula, ...) {
 #' formula has no group level term. The prior on the intercept of the other
 #' distributional parameters is left to the family or to `brms`.
 #'
-#' Where a summary row estimates its growth rate as the `pgrowth`
+#' Where the model estimates a growth rate as the `pgrowth`
 #' distributional parameter, see [as_epidist_meta_model()], the coefficients
 #' and intercept of `pgrowth` get a `normal(0, 0.25)` prior, which is weakly
 #' informative for a delay measured in days, because the `brms` default is
-#' flat and the summaries carry little information about the rate. A study
+#' flat and the data carry little information about the rate. A study
 #' that reported its rate with a `growth_rate_sd` gets a normal prior with
 #' that centre and spread on its own coefficient, which exists under the
 #' default `pgrowth ~ 0 + study` formula, or on the intercept of `pgrowth`
@@ -358,7 +396,7 @@ epidist_model_prior.epidist_meta_model <- function(
   )))
 }
 
-#' Prior distributions for the growth rate of summary rows
+#' Prior distributions for the growth rate of a meta model
 #'
 #' See [epidist_model_prior.epidist_meta_model()].
 #'
@@ -373,8 +411,8 @@ epidist_model_prior.epidist_meta_model <- function(
 #'
 #' @param data2 The `data2` to compute `default` with, or `NULL`.
 #'
-#' @returns A `brmsprior` object, or `NULL` where no summary row estimates
-#'  its growth rate.
+#' @returns A `brmsprior` object, or `NULL` where the model has no `pgrowth`
+#'  parameter.
 #'
 #' @keywords internal
 .meta_growth_prior <- function(
@@ -383,14 +421,8 @@ epidist_model_prior.epidist_meta_model <- function(
   default = NULL,
   data2 = NULL
 ) {
-  if (
-    !"pgrowth" %in% formula$family$dpars || !.meta_growth_estimated(data)
-  ) {
-    return(NULL)
-  }
-  prior <- set_prior("normal(0, 0.25)", class = "b", dpar = "pgrowth") +
-    set_prior("normal(0, 0.25)", class = "Intercept", dpar = "pgrowth")
-  if (!all(hasName(data, c("study", "growth_rate_sd")))) {
+  prior <- .growth_prior(formula)
+  if (is.null(prior) || !all(hasName(data, c("study", "growth_rate_sd")))) {
     return(prior)
   }
   plain <- tibble::as_tibble(unclass(data))

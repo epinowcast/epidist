@@ -14,7 +14,9 @@ observations with primary and secondary event times. See
 \item{primary}{The distribution of the primary event within its
 censoring window. \code{"uniform"}, the default, assumes it is equally
 likely at any point. \code{"expgrowth"} tilts it, with the growth rate
-estimated as the \code{pgrowth} distributional parameter.}
+estimated as the \code{pgrowth} distributional parameter. Its default prior is
+\code{normal(0, 0.25)} per day. Give your own where the rate is known from case
+counts.}
 
 \item{...}{Not used in this method.}
 }
