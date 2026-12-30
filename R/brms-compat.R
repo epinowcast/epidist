@@ -476,10 +476,13 @@ epidist_brmsfamily <- function(family) {
 #'
 #' @keywords internal
 .brms_family_posterior_epred <- function(family, prep) {
+  # brms::posterior_epred() evaluates the parameters before it calls this, but
+  # brms::prepare_predictions() does not.
+  mu <- brms::get_dpar(prep, "mu")
   if (identical(family, "lognormal")) {
-    return(exp(prep$dpars$mu + prep$dpars$sigma^2 / 2))
+    return(exp(mu + brms::get_dpar(prep, "sigma")^2 / 2))
   }
-  return(prep$dpars$mu)
+  return(mu)
 }
 
 #' The post-processing functions of a delay family
