@@ -180,18 +180,13 @@
 #'
 #' @param i The observation index.
 #'
-#' @param draw The posterior draw index, or `NULL` for all draws.
-#'
-#' @returns A named list of arguments for `spec$ddist` and `spec$rdist`.
+#' @returns A named list of arguments for `spec$ddist` and `spec$rdist`, with
+#'   a value for each draw.
 #'
 #' @keywords internal
-.primary_args <- function(spec, prep, i, draw = NULL) {
+.primary_args <- function(spec, prep, i) {
   values <- lapply(spec$dpars, function(dpar) {
-    value <- brms::get_dpar(prep, dpar, i = i)
-    if (!is.null(draw)) {
-      value <- value[[min(draw, length(value))]]
-    }
-    return(value)
+    return(brms::get_dpar(prep, dpar, i = i))
   })
   names(values) <- spec$args
   return(values)

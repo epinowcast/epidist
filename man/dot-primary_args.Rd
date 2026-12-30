@@ -4,7 +4,7 @@
 \alias{.primary_args}
 \title{Primary event arguments for post-processing}
 \usage{
-.primary_args(spec, prep, i, draw = NULL)
+.primary_args(spec, prep, i)
 }
 \arguments{
 \item{spec}{A registry entry, as returned by \code{\link[=.primary_spec]{.primary_spec()}}.}
@@ -12,11 +12,10 @@
 \item{prep}{A \code{brms} prep object.}
 
 \item{i}{The observation index.}
-
-\item{draw}{The posterior draw index, or \code{NULL} for all draws.}
 }
 \value{
-A named list of arguments for \code{spec$ddist} and \code{spec$rdist}.
+A named list of arguments for \code{spec$ddist} and \code{spec$rdist}, with
+a value for each draw.
 }
 \description{
 The post-processing functions read distributional parameters by name, so
