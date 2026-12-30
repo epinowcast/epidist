@@ -190,6 +190,8 @@ With a uniform primary event, which is the default, there is one for the lognorm
 The latent model samples where in its window each event happened.
 `pwindow_raw` and `swindow_raw` hold these positions for the primary and secondary events, from 0 at the start of the window to 1 at its end.
 Multiplying by the width of the window, `pwindow` or `swindow` in the model data, gives a time in days.
+The exception is a primary event whose window overlaps the secondary window, such as when both are recorded on the same day.
+The primary event can then be no later than the secondary event, so its position is a share of the time up to the secondary event, or of its window if that is shorter.
 
 Most people's dates say little about the time of day (Figure \@ref(fig:event-times)).
 For people whose two events are recorded a day apart, the delay distribution favours an early primary event.
