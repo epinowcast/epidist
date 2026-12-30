@@ -22,6 +22,7 @@ Default method for defining a model specific family
 }
 \seealso{
 Other family:
+\code{\link[=epidist_brmsfamily]{epidist_brmsfamily()}},
 \code{\link[=epidist_family]{epidist_family()}},
 \code{\link[=epidist_family_model]{epidist_family_model()}},
 \code{\link[=epidist_family_param]{epidist_family_param()}},

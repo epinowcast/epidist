@@ -81,6 +81,7 @@ S3method(epidist_transform_data_model,default)
 S3method(epidist_transform_data_model,epidist_marginal_model)
 S3method(epidist_transform_data_model,epidist_meta_model)
 S3method(epidist_transform_data_model,epidist_naive_model)
+S3method(fitted,epidist_fit)
 S3method(ggplot2::autoplot,epidist_delay_draws)
 S3method(group_by,epidist_data)
 S3method(group_by,epidist_delay_draws)
@@ -90,9 +91,12 @@ S3method(plot_delays,default)
 S3method(plot_delays,epidist_fit)
 S3method(plot_delays,epidist_linelist_data)
 S3method(plot_delays,list)
+S3method(posterior_epred,epidist_fit)
 S3method(posterior_predict,epidist_fit)
+S3method(predictive_error,epidist_fit)
 S3method(print,epidist_multivariate)
 S3method(rbind,epidist_data)
+S3method(residuals,epidist_fit)
 S3method(ungroup,epidist_data)
 S3method(ungroup,epidist_delay_draws)
 S3method(update,epidist_fit)
@@ -113,6 +117,7 @@ export(bf)
 export(delay_parameter_draws)
 export(delay_summary_draws)
 export(epidist)
+export(epidist_brmsfamily)
 export(epidist_delay_family)
 export(epidist_diagnostics)
 export(epidist_draw_index)
@@ -122,6 +127,7 @@ export(epidist_estimates_summaries)
 export(epidist_excluded_rows)
 export(epidist_family)
 export(epidist_family_dist)
+export(epidist_family_dpars)
 export(epidist_family_model)
 export(epidist_family_prior)
 export(epidist_fit_args)
@@ -179,7 +185,9 @@ importFrom(brms,
   log_lik,
   lognormal,
   make_stancode,
+  posterior_epred,
   posterior_predict,
+  predictive_error,
   prior,
   set_prior,
   stanvar,
@@ -239,6 +247,8 @@ importFrom(purrr,
 importFrom(stats,
   Gamma,
   as.formula,
+  fitted,
+  residuals,
   setNames,
   update,
   vcov

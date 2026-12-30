@@ -773,3 +773,51 @@ test_that("epidist_draw_index numbers every draw of a fit by default", {
   expect_identical(index$.chain, c(1L, 1L, 2L, 2L))
   expect_identical(index$.iteration, c(1L, 2L, 1L, 2L))
 })
+
+test_that("epidist_family_dpars gives a delay with the mean and sd asked for", {
+  moments <- function(family, mean, sd) {
+    delay <- epidist_family_dist(family)
+    pars <- delay$args(epidist_family_dpars(family, mean, sd))
+    # Integrate over probabilities, which suits a delay of any scale.
+    moment <- function(k) {
+      return(stats::integrate(
+        function(p) do.call(delay$q, c(list(p), pars))^k, 0, 1,
+        rel.tol = 1e-8, subdivisions = 2000
+      )$value)
+    }
+    return(c(moment(1), sqrt(moment(2) - moment(1)^2)))
+  }
+  for (family in c("lognormal", "gamma", "weibull")) {
+    expect_equal(moments(family, 5, 2), c(5, 2), tolerance = 1e-4)
+    expect_equal(moments(family, 0.5, 0.6), c(0.5, 0.6), tolerance = 1e-3)
+  }
+  expect_identical(epidist_family_dpars("exponential", 4), list(mu = 4))
+  # A family with a link gives the same natural scale parameters.
+  expect_identical(
+    epidist_family_dpars(Gamma(link = "log"), 5, 2),
+    list(mu = 5, shape = 6.25)
+  )
+  # The Weibull with a shape of one is the exponential.
+  expect_equal(
+    epidist_family_dpars("weibull", 3, 3)$shape, 1,
+    tolerance = 1e-8
+  )
+})
+
+test_that("epidist_family_dpars finds a Weibull shape far from one", {
+  for (shape in c(0.05, 0.3, 20, 1000)) {
+    ratio <- lgamma(1 + 2 / shape) - 2 * lgamma(1 + 1 / shape)
+    cv <- sqrt(expm1(ratio))
+    expect_equal(
+      epidist_family_dpars("weibull", 1, cv)$shape, shape,
+      tolerance = 1e-5
+    )
+  }
+})
+
+test_that("epidist_family_dpars stops for what it cannot give", {
+  expect_error(epidist_family_dpars("gengamma", 5, 2), "gengamma")
+  expect_error(epidist_family_dpars("gamma", -1, 2), "mean")
+  expect_error(epidist_family_dpars("gamma", 5, 0), "sd")
+  expect_error(epidist_family_dpars("gamma", 5), "sd")
+})

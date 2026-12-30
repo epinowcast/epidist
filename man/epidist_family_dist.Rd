@@ -55,6 +55,7 @@ Other postprocess:
 \code{\link{epidist_delay_draws}},
 \code{\link[=epidist_delay_family]{epidist_delay_family()}},
 \code{\link[=epidist_draw_index]{epidist_draw_index()}},
+\code{\link[=epidist_family_dpars]{epidist_family_dpars()}},
 \code{\link[=epidist_strata]{epidist_strata()}}
 }
 \concept{postprocess}

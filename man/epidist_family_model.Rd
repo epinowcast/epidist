@@ -22,6 +22,7 @@ The model-specific parts of an \code{epidist_family()} call
 }
 \seealso{
 Other family:
+\code{\link[=epidist_brmsfamily]{epidist_brmsfamily()}},
 \code{\link[=epidist_family]{epidist_family()}},
 \code{\link[=epidist_family_model.default]{epidist_family_model.default()}},
 \code{\link[=epidist_family_param]{epidist_family_param()}},

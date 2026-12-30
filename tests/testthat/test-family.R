@@ -231,3 +231,20 @@ test_that("epidist_family keeps the default links for a name or stats family", {
   }
   expect_identical(epidist_family(NULL, "lognormal")$other_links, "log")
 })
+
+test_that("epidist_brmsfamily gives a brms family with the link it was given", {
+  families <- list("lognormal", brms::lognormal, brms::lognormal())
+  for (family in families) {
+    out <- epidist_brmsfamily(family)
+    expect_s3_class(out, "brmsfamily")
+    expect_identical(out$family, "lognormal")
+  }
+  out <- epidist_brmsfamily(Gamma(link = "log"))
+  expect_s3_class(out, "brmsfamily")
+  expect_identical(out$link, "log")
+  expect_identical(
+    epidist_family(NULL, epidist_brmsfamily("gengamma"))$dpars,
+    epidist_family(NULL, "gengamma")$dpars
+  )
+  expect_error(epidist_brmsfamily(1), "invalid")
+})

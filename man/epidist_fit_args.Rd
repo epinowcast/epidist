@@ -47,8 +47,10 @@ Other fit:
 \code{\link[=epidist_excluded_rows.default]{epidist_excluded_rows.default()}},
 \code{\link[=epidist_fit_args.default]{epidist_fit_args.default()}},
 \code{\link[=log_lik.epidist_fit]{log_lik.epidist_fit()}},
+\code{\link[=posterior_epred.epidist_fit]{posterior_epred.epidist_fit()}},
 \code{\link[=posterior_predict.epidist_fit]{posterior_predict.epidist_fit()}},
 \code{\link[=pp_check.epidist_fit]{pp_check.epidist_fit()}},
+\code{\link[=predictive_error.epidist_fit]{predictive_error.epidist_fit()}},
 \code{\link[=update.epidist_fit]{update.epidist_fit()}}
 }
 \concept{fit}

@@ -910,6 +910,86 @@ epidist_family_dist <- function(family) {
   ))
 }
 
+#' The parameters of a delay family from its mean and standard deviation
+#'
+#' Gives the `brms` distributional parameters of the delay distribution with a
+#' given mean and standard deviation, for example to simulate from it. The
+#' parameters are on their natural scale and not on the scale of a link. They
+#' can be passed to the `args` function of [epidist_family_dist()].
+#'
+#' @param family A delay family, as for [epidist_family_dist()]. One of the
+#'  lognormal, gamma, Weibull and exponential families. The mean and standard
+#'  deviation do not fix the parameters of a generalised gamma.
+#'
+#' @param mean,sd The mean and standard deviation of the delay, each a single
+#'  positive number. The exponential has one parameter, so `sd` is not used
+#'  for it and can be left out.
+#'
+#' @returns A named list of the `brms` parameters.
+#'
+#' @family postprocess
+#' @export
+#' @examples
+#' dpars <- epidist_family_dpars("weibull", mean = 5, sd = 2)
+#' dpars
+#'
+#' dist <- epidist_family_dist("weibull")
+#' do.call(dist$r, c(list(10), dist$args(dpars)))
+epidist_family_dpars <- function(family, mean, sd) {
+  if (inherits(family, "brmsfit")) {
+    family <- family$family
+  }
+  name <- epidist_delay_family(family)$name
+  assert_number(mean, lower = .Machine$double.xmin, finite = TRUE)
+  if (name != "exponential") {
+    assert_number(sd, lower = .Machine$double.xmin, finite = TRUE)
+  }
+  return(switch(name,
+    lognormal = {
+      log_sd <- sqrt(log1p((sd / mean)^2))
+      list(mu = log(mean) - log_sd^2 / 2, sigma = log_sd)
+    },
+    gamma = list(mu = mean, shape = (mean / sd)^2),
+    weibull = list(mu = mean, shape = .weibull_shape_from_cv(sd / mean)),
+    exponential = list(mu = mean),
+    cli_abort(c(
+      "A mean and standard deviation do not give the parameters of {.val {name}}.", # nolint: line_length_linter.
+      i = "Supported families are lognormal, gamma, Weibull and exponential."
+    ))
+  ))
+}
+
+#' The Weibull shape with a given coefficient of variation
+#'
+#' The coefficient of variation falls as the shape rises, so the shape is the
+#' only root of the difference of its log from `log(cv)`. The search is on the
+#' log of the shape and widens until it holds the root.
+#'
+#' @param cv The coefficient of variation, a positive number.
+#'
+#' @returns The Weibull shape.
+#'
+#' @keywords internal
+.weibull_shape_from_cv <- function(cv) {
+  log_cv <- function(log_shape) {
+    shape <- exp(log_shape)
+    # The log of E[X^2] / E[X]^2, which is large for a small shape and near
+    # zero for a large one. Each form keeps its digits at its own end.
+    ratio <- lgamma(1 + 2 / shape) - 2 * lgamma(1 + 1 / shape)
+    if (ratio > 1) {
+      return((ratio + log1p(-exp(-ratio))) / 2)
+    }
+    return(log(expm1(ratio)) / 2)
+  }
+  root <- stats::uniroot(
+    function(log_shape) {
+      return(log_cv(log_shape) - log(cv))
+    },
+    interval = log(c(0.1, 50)), extendInt = "downX", tol = 1e-12
+  )
+  return(exp(root$root))
+}
+
 #' Resolve the delay distribution family of a `data.frame` of draws
 #'
 #' @inheritParams add_summaries
