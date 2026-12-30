@@ -134,6 +134,24 @@ test_that("epidist_gen_posterior_epred returns a function that creates arrays wi
   test_epred(fit_marginal_gamma, 6.56)
 })
 
+test_that("the posterior_epred function works on prepared predictions", {
+  skip_on_cran()
+  skip_if_no_fits()
+  fits <- list(
+    list(fit = fit, family = lognormal()),
+    list(fit = fit_marginal, family = lognormal()),
+    list(fit = fit_gamma, family = Gamma())
+  )
+  for (x in fits) {
+    epred_fn <- epidist_gen_posterior_epred(x$family)
+    expect_equal(
+      unname(epred_fn(brms::prepare_predictions(x$fit))),
+      unname(brms::posterior_epred(x$fit)),
+      tolerance = 1e-12
+    )
+  }
+})
+
 test_that( # nolint: line_length_linter.
   "epidist_gen_log_lik returns a function that produces valid log likelihoods",
   {
